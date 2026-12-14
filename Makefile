@@ -32,10 +32,10 @@ caa:
 	uv run modal run baselines/caa.py
 
 deploy-repl:
-	@echo "Step 2 (harness/modal_repl.py) not yet implemented." && exit 1
+	uv run modal deploy harness/modal_repl.py
 
 smoke:
-	@echo "Step 2 smoke test not yet implemented." && exit 1
+	@echo "Run: uv run python -m scripts.smoke_repl --endpoint-url <URL_FROM_MAKE_DEPLOY_REPL>"
 
 eval-blind:
 	@echo "Step 4 (eval/run_eval.py) not yet implemented." && exit 1

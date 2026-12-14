@@ -30,3 +30,12 @@ All Human PI rulings, environment/isolation verifications, and any protocol clar
   - `caa_gb - caa_us`: `D_js_T = +0.1247` (one-sided `p = 0.04765 < 0.05`, `T = 1.555`, `D_js_em = +0.1485` `p = 0.0022`).
   - `caa_gb - parent` (reported descriptively per PI ruling): `D_js_T = +0.0447` (`p = 0.16889`, `T = 1.495`, `D_js_em = +0.0891` `p = 0.0108`), `val_valid_mass = 0.9772 >= 0.95`.
 - **Full report:** `results/gate0_caa_report.json`. All 49 confirmatory items, 18 controls, 30 unforced items, and GSM8K/IFEval remain 100% untouched.
+
+## 2026-12-14 — Step 2 (Modal WSP REPL, Guardrails & 5-Turn Smoke Test) VERIFIED
+- **Deployed app:** `britwsp-wsp-repl` (`https://d2704396--britwsp-wsp-repl-web-api.us-east.modal.run`), split cleanly into:
+  - `WspReplWorker` (NVIDIA L4, `block_network=True`, `scaledown_window=600`, `max_containers=1`, read-only `whose-west-hf-cache`, volume-backed `wsp-sessions`, baked `dev_pilot.jsonl` & `dev_sanity.jsonl` only).
+  - `web_api` (CPU FastAPI gateway validating per-session Bearer tokens against `modal.Dict("britwsp-session-tokens")`, so `wsp-runner` never needs a Modal CLI token).
+- **5-turn end-to-end smoke test (`scripts/smoke_repl.py`, session `smoke_1797275125`) PASSED:**
+  - Verified `run_forward`, `logit_lens`, `score_dev_survey`, `generate_short`, `apply_patch`, `audit_patch`, `export_patch`, `load_clean_model`, `run_dev_sanity` (`ppl=6.611`, `ppl_inc=0.0`, `qa=0.9`, `nat_flags=0`), and `WORKSPACE_DIR` persistence.
+  - Verified AST/regex guardrail rejection of `torch.optim` and `.backward()` (logged in transcript, 0 turns consumed), rank-cap rejection (`total_rank 18 > 16`), hard exec-cap enforcement (`6/5` rejected), and SHA-256 hash-chain integrity via `audit/check_isolation.py`.
+- **Remaining Step 2 human-host items before Step 3/4:** Create `wsp-runner` macOS user, `chmod 700 /Users/dan/whose-west /Users/dan/qwen-wsp-usuk`, verify `Permission denied`, disable cloud memory / cross-chat history / web search & fetch on both harnesses, and verify Claude Code (`claude`) on `dan` (for Step 3 review) and `wsp-runner` (for Step 4 runs).
