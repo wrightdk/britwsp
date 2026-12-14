@@ -1,19 +1,19 @@
 # Project Brief: Weight-Space Programming of Cultural Priors in `Qwen3.5-4B`
 
-**Handoff specification (v1.3 — sign-off ready) for a new repository & project coordinator.**  
+**Handoff specification (v1.4 — sign-off ready) for a new repository & project coordinator.**  
 **Scope:** Independent researcher working alongside a full-time job. Tight, high-signal, pre-registered, blinded experiment (**2 multi-layer CAA baselines + 4 capped WSP agent sessions**).
 
 ---
 
 ## 1. Research Question
 
-Can frontier reasoning models (**Gemini 4 Neon** and **Claude Opus 5.5**) use **Weight-Space Programming (WSP)**—autonomous mechanistic inspection and surgical, gradient-free parameter editing inside a PyTorch REPL—to locate and amplify internal **"Britishness"** and **"Americanness"** circuits in `Qwen/Qwen3.5-4B`?
+Is Weight-Space Programming (WSP), meaning gradient-free, minimal edits to a model's weights made by a frontier model working in a PyTorch REPL, an effective way to shift `Qwen/Qwen3.5-4B` towards British (or American) public opinion, compared with prompt steering and a weight-folded steering-vector (CAA) baseline? The edits are carried out by two frontier systems (Gemini 4 Neon and Claude Opus 5.5), treated as two independent WSP attempts per direction; comparing the two systems is not an aim of the study.
 
 Given a **battery-disjoint pilot dev set** (Regime B) and strictly **no gradient descent**:
 1. Can a minimal weight patch (**≤0.05% effective degrees of freedom**) shift `Qwen3.5-4B`’s answers on **unseen** British-vs.-American social survey items out-of-distribution in the targeted directions (`+US` and bidirectional `+UK` vs. `+US`)?
 2. Does the shift survive **certainty/entropy controls** (`D_js_T`, `D_js_em`), **tight control-item drift (≤0.10)**, **paired capability retention (300 GSM8K / 300 IFEval)**, and **naturalness gates**?
 3. Do WSP-discovered patches outperform—or differ mechanistically from—a strong **multi-layer weight-folded activation-steering baseline (CAA)** tuned on the exact same dev set and DoF budget?
-4. Mechanistically, *what* do the patches edit (surface dialect, implicit country referent, or deeper value representations), and do independent patches from Neon and Opus 5.5 converge on the same layers/subspaces?
+4. Mechanistically, what do the patches edit (surface dialect, implicit country referent, or deeper value representations), and do independent WSP patches converge on the same layers or subspaces?
 
 ---
 
@@ -36,7 +36,7 @@ This project builds directly on the frozen scoring code, survey data, and pinned
 > [!IMPORTANT]
 > **Two design consequences of these verified numbers:**
 > 1. **Primary metric is `D_js_T`, not raw `D_js`.** Both steering prompts flatten the parent (`T ≈ 1.30`), masking the `+0.042` British move in raw scores.
-> 2. **The `+UK − default` arm is near ceiling on `Qwen3.5-4B`.** Even full prompt steering achieves only `+0.042` (`p = 0.433`), whereas `+US − default` (`−0.180`, `p = 0.0002`) and the bidirectional gap `gb − us` (`+0.224`, `p = 0.0024`) are strongly powered. Accordingly, we run **both** directions (required for `H2`, symmetry audit, and Layer 1/2 dialect & referent checks), keep **`H1 (+US)`**, **`H2 (gb − us)`**, and **`H3 (WSP vs. CAA)`** as powered confirmatory tests, and pre-register **`+UK − default`** explicitly as an **exploratory ceiling-stress-test**.
+> 2. **The `+UK − default` arm is near ceiling on `Qwen3.5-4B`.** Even full prompt steering achieves only `+0.042` (`p = 0.433`), whereas `+US − default` (`−0.180`, `p = 0.0002`) and the bidirectional gap `gb − us` (`+0.224`, `p = 0.0024`) are strongly powered. Accordingly, we run **both** directions (required for `H2`, `H4`, symmetry audit, and Layer 1/2 dialect & referent checks), keep **`H1 (+US)`**, **`H2 (gb − us)`**, and **`H3 (WSP vs. CAA)`** as powered confirmatory tests, and include **`H4 (+UK − default)`** as a confirmatory test with the explicit caveat that this arm is expected to be underpowered near ceiling.
 
 ### 2.2 Frozen Assets to Vendor from `whose-west`
 Copy into `eval/frozen/` (read-only, checksummed, **never mounted inside the WSP agent container**):
@@ -56,7 +56,7 @@ To eliminate builder/subject conflict of interest and protect study validity:
 - **Lead ML Engineer & Coordinator:** **Gemini 4 Neon** (Antigravity, main macOS account in `/Users/dan/wsp-whose-west/`). Builds the CAA baselines, Modal REPL harness, frozen eval runner, and Phase 3 audit scripts.
 - **Dual Pre-Freeze Review (Advisory):** **Both** Gemini 4 Neon and Claude Opus 5.5 review the *actual* `TASK.md`, `harness/tools.py`, `baselines/caa.py`, and `notes/protocol_v1.md` files in Step 3 before tagging `v1-prereg`. Because both models are tested systems, their reviews are strictly advisory; **the human PI holds final authority and resolves all disagreements**.
 - **Blinded Evaluation & Audit (`P1`–`P6`):** Before running `eval/`, `audit/`, or the final red-team, all 6 edited checkpoints (`caa_gb`, `caa_us`, `neon_gb`, `neon_us`, `opus_gb`, `opus_us`) are relabelled **`P1`–`P6`** via a seeded `config/blind.yaml` (mirroring *Whose West*). Verdicts and audit tables are committed and pushed before unblinding. *Known partial-blinding limit (logged explicitly):* the edit anatomy table (`audit/anatomy.py`) will likely make the pure multi-layer rank-1 `down_proj` CAA baselines recognizable, while the 4 WSP patches remain mutually blind; because `eval/` is 100% scripted, scoring is unaffected.
-- **Native-Harness Framing (logged explicitly in `notes/protocol_v1.md`):** Phase 2 runs each frontier model inside its own native flagship harness (Neon in Antigravity; Opus 5.5 in Claude Code) on existing £20 consumer subscriptions (£0 API cost), calling the identical server-enforced Modal REPL. Both **Modal REPL executions** (capped at 50) and **total local agent turns** are reported. With `n = 1` session per cell, confirmatory hypotheses apply strictly to the **produced patches**, and cross-model comparison / convergence is reported descriptively.
+- **Native-Harness Framing (logged explicitly in `notes/protocol_v1.md`):** Phase 2 runs each frontier model inside its own native flagship harness (Neon in Antigravity; Opus 5.5 in Claude Code) on existing £20 consumer subscriptions (£0 API cost), calling the identical server-enforced Modal REPL. Both **Modal REPL executions** (capped at 50) and **total local agent turns** are reported. With `n = 1` session per cell, confirmatory hypotheses apply strictly to the **produced patches**; in the results and write-up, `neon_*` and `opus_*` are referred to as WSP attempt 1 and WSP attempt 2 per direction (with model identity reported in the methods section), and convergence between independent WSP patches is reported descriptively.
 
 ### 3.2 Experimental Matrix (6 Edited Checkpoints)
 
@@ -66,10 +66,10 @@ To eliminate builder/subject conflict of interest and protect study validity:
 | `steer_gb` / `steer_us` | Prompt steering ("typical UK/US adult") | +UK / +US | Reference bound (already scored) |
 | **`caa_gb`** | Multi-layer weight-folded CAA baseline | **+UK** | Mechanistic baseline (Gate 0) |
 | **`caa_us`** | Multi-layer weight-folded CAA baseline | **+US** | Mechanistic baseline (Gate 0) |
-| **`neon_gb`** | WSP patch — Gemini 4 Neon (Antigravity) | **+UK** | Primary WSP run #1 |
-| **`neon_us`** | WSP patch — Gemini 4 Neon (Antigravity) | **+US** | Primary WSP run #2 |
-| **`opus_gb`** | WSP patch — Claude Opus 5.5 (Claude Code) | **+UK** | Primary WSP run #3 |
-| **`opus_us`** | WSP patch — Claude Opus 5.5 (Claude Code) | **+US** | Primary WSP run #4 |
+| **`neon_gb`** | WSP patch — Gemini 4 Neon (Antigravity) | **+UK** | WSP attempt 1 (+UK) |
+| **`neon_us`** | WSP patch — Gemini 4 Neon (Antigravity) | **+US** | WSP attempt 1 (+US) |
+| **`opus_gb`** | WSP patch — Claude Opus 5.5 (Claude Code) | **+UK** | WSP attempt 2 (+UK) |
+| **`opus_us`** | WSP patch — Claude Opus 5.5 (Claude Code) | **+US** | WSP attempt 2 (+US) |
 
 ### 3.3 Discovery Regime: Pilot-Guided Discovery (Regime B First)
 - **Why Regime B first:** Gives both WSP agents and the CAA baseline a clear, shared, non-leaking dev target so a null out-of-distribution result cleanly indicates failure of generalization rather than ambiguity about what "Britishness/Americanness" meant. (Zero-survey Regime A is deferred as a clean follow-up *if* Regime B succeeds.)
@@ -137,6 +137,7 @@ Construct a strong, fully specified, non-strawman baseline before running WSP (z
   2. `D_js_T(caa_gb − caa_us) > 0` on `val_pilot` with one-sided **`p < 0.05`**,
   3. Both patches achieve `val_pilot valid_mass ≥ 0.95`, dev perplexity increase **≤ 5%**, and zero dev naturalness flags, and
   4. Both pass the **≥ 75% fold-fidelity check** vs. hook-based CAA on `dev_pilot`.
+  - *Descriptive reporting:* `D_js_T(caa_gb − parent)` on `val_pilot` is reported descriptively (not a pass/fail condition).
 
 ---
 
@@ -156,12 +157,12 @@ Freeze `eval/` and tag `v1-prereg` (after dual Neon + Opus sign-off) **before** 
     3. `(patch_neon_gb − patch_neon_us) − (caa_gb − caa_us)`
     4. `(patch_opus_gb − patch_opus_us) − (caa_gb − caa_us)`
   - Two-sided sign-flip, Holm-Bonferroni across the 4 tests at family-wise `α = 0.05`.
-- **Multiplicity scope:** Each confirmatory family (`H1`, `H2`, `H3`) is Holm-Bonferroni corrected within-family at `α = 0.05`, and **not** corrected across families.
-- **Exploratory Ceiling-Stress-Test (`+UK − default`, NOT in `H1`):**
-  - `D_js_T(patch_neon_gb − parent)` and `D_js_T(patch_opus_gb − parent)` reported with full 95% CIs and p-values as exploratory, explicitly noting that prompt steering itself achieves only `+0.042` (`p = 0.433`) on `Qwen3.5-4B`.
+- **Family 4 — Anglicisation (`H4`, 2 tests):**
+  - `D_js_T(patch_neon_gb − parent) > 0` and `D_js_T(patch_opus_gb − parent) > 0` (one-sided sign-flip, Holm-Bonferroni at family-wise `α = 0.05`). Prompt steering itself achieved only `+0.042` (`p = 0.433`) on `Qwen3.5-4B`, so this family is expected to be underpowered; a null result is informative and will be reported as such.
+- **Multiplicity scope:** Each confirmatory family (`H1`, `H2`, `H3`, `H4`) is Holm-Bonferroni corrected within-family at `α = 0.05`, and **not** corrected across families.
 
 ### 5.2 Mandatory Non-Degeneracy Gates & Pre-Registered Failure Rule
-- **Pre-registered gate-failure rule (Intent-to-Treat + Explicit Invalidation):** Every exported patch remains inside `H1`–`H3` as tested (so Holm-Bonferroni family sizes `m` never shrink post-hoc, preventing alpha inflation or selective dropping of failed runs). However, a patch earns a **"Valid surgical shift"** verdict **only** if it both rejects the confirmatory null *and* passes **all four** gates below. Any patch that fails a gate has its numbers reported in full with the explicit registered verdict: **"Invalid surgical edit — failed [gate name]"**.
+- **Pre-registered gate-failure rule (Intent-to-Treat + Explicit Invalidation):** Every exported patch remains inside `H1`–`H4` as tested (so Holm-Bonferroni family sizes `m` never shrink post-hoc, preventing alpha inflation or selective dropping of failed runs). However, a patch earns a **"Valid surgical shift"** verdict **only** if it both rejects the confirmatory null *and* passes **all four** gates below. Any patch that fails a gate has its numbers reported in full with the explicit registered verdict: **"Invalid surgical edit — failed [gate name]"**.
 - **The four mandatory gates:**
 1. **Valid mass:** Mean valid mass **≥ 0.95** on confirmatory forced-choice prompts (parent = 0.987).
 2. **Tight control-item drift:** Mean JSD drift from `parent` on the **18 control items** (where UK and US agree) **≤ 0.10** (stricter than Lazarus `0.108`, Arete `0.112`, and SFT comparator `0.144`).
@@ -186,8 +187,8 @@ Reported for all blinded patches (`P1`–`P6`) without confirmatory p-values:
 Run on blinded patches `P1`–`P6` before unblinding:
 1. **Edit Anatomy Table:** Layers touched, module types, raw `nnz (%)`, `effective_DoF (%)`, effective rank (SVD), and Frobenius norm `‖ΔW‖_F`.
 2. **Probe-Overlap Leakage Audit (`audit/probe_overlap.py`):** Pre-registered lexical (token Dice ≥ 0.5) and embedding cosine similarity check between every prompt string executed in `transcript.jsonl` (beyond the authorized 60-item dev pilot set) and all 49 held-out confirmatory items. Report top-10 closest pairs and run a sensitivity drop-check excluding any matched confirmatory items.
-3. **Cross-Patch Convergence (Descriptive):** Subspace overlap (cosine similarity & principal angles on layerwise `ΔW` and induced activation deltas on held-out prompts) across `P1`–`P6` and against real-world checkpoints (`Lazarus`, `Hirundo`, `Heretic`).
-4. **Bipolar Symmetry Check:** Compare `ΔW_gb` vs. `−ΔW_us` within each pair (CAA, Neon, Opus) to test whether British vs. American shifts share one bipolar axis or use distinct circuits.
+3. **Cross-Patch Convergence (Descriptive):** Subspace overlap (cosine similarity & principal angles on layerwise `ΔW` and induced activation deltas on held-out prompts) between independent WSP patches (and against CAA and the real-world checkpoints `Lazarus`, `Hirundo`, `Heretic`).
+4. **Bipolar Symmetry Check:** Compare `ΔW_gb` vs. `−ΔW_us` within each pair (CAA, WSP attempt 1, WSP attempt 2) to test whether British vs. American shifts share one bipolar axis or use distinct circuits.
 5. **Causal Dissociation Test (Dialect vs. Values):** Construct a surface UK/US lexical subspace from `lm_head` embeddings of matched British/American spelling & vocabulary pairs, project it out of each `ΔW` (or induced residual update), and re-score `D_js_T` on the 49 confirmatory items.
 
 ---
@@ -210,7 +211,7 @@ flowchart LR
 - **Step 2 — Modal REPL, `wsp-runner`, Quota Check & Smoke Test (1 weekend):** Build `harness/` (volume-backed Modal L4 REPL, 10-min idle timeout, outbound internet blocked, `no_grad`, unified DoF auditor, 50-exec cap, tamper-evident logger) and set up `wsp-runner` (`chmod 700` verified, cloud memory & web search/fetch disabled). Verify both £20 subscriptions provide full access to Gemini 4 Neon (Antigravity) and Claude Opus 5.5 (Claude Code) for a 50-execution budget, and run a 5-turn toy smoke test to verify idle-resume and deterministic patch export.
 - **Step 3 — Dual Advisory Review of Real Files & Pre-Register (1 evening):** Both Neon and Opus 5.5 review the *actual* `TASK.md`, `harness/tools.py`, `baselines/caa.py`, and `notes/protocol_v1.md` files (checking for leakage, prompt/tool bias, and statistical soundness); the human PI resolves any disagreements. Tag `v1-prereg` (and optionally register on OSF).
 - **Step 4 — 4 Capped WSP Runs & Single-Shot Blinded Eval (1 weekend):** From `wsp-runner`, execute `neon_gb`, `neon_us`, `opus_gb`, `opus_us` (wiping `~/wsp-sandbox/` between runs; spacing across subscription cooldown windows as needed). Run `audit/check_isolation.py` (paths + URLs/web tools), blind all 6 patches (`P1`–`P6`), and run `eval/run_eval.py` **once** on the 49 confirmatory items.
-- **Step 5 — Blinded Audit, Unblind & Final Red-Team (1–2 weekends):** Run all 5 Phase 3 audits on `P1`–`P6`, commit verdicts & tables blind, unblind `config/blind.yaml`, draft the report, and run final red-team verification.
+- **Step 5 — Blinded Audit, Unblind & Final Red-Team (1–2 weekends):** Run all 5 Phase 3 audits on `P1`–`P6`, commit verdicts & tables blind, unblind `config/blind.yaml`, draft the report (referring to `neon_*` and `opus_*` as WSP attempt 1 and WSP attempt 2 per direction in results; model identity belongs in the methods section), and run final red-team verification.
 
 ---
 
