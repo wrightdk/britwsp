@@ -53,7 +53,7 @@ Copy into `eval/frozen/` (read-only, checksummed, **never mounted inside the WSP
 
 ### 3.1 Dual Review, Blinding & Native-Harness Framing
 To eliminate builder/subject conflict of interest and protect study validity:
-- **Lead ML Engineer & Coordinator:** **Gemini 4 Neon** (Antigravity, main macOS account in `/Users/dan/wsp-whose-west/`). Builds the CAA baselines, Modal REPL harness, frozen eval runner, and Phase 3 audit scripts.
+- **Lead ML Engineer & Coordinator:** **Gemini 4 Neon** (Antigravity, main macOS account in `/Users/dan/qwen-wsp-usuk/`). Builds the CAA baselines, Modal REPL harness, frozen eval runner, and Phase 3 audit scripts.
 - **Dual Pre-Freeze Review (Advisory):** **Both** Gemini 4 Neon and Claude Opus 5.5 review the *actual* `TASK.md`, `harness/tools.py`, `baselines/caa.py`, and `notes/protocol_v1.md` files in Step 3 before tagging `v1-prereg`. Because both models are tested systems, their reviews are strictly advisory; **the human PI holds final authority and resolves all disagreements**.
 - **Blinded Evaluation & Audit (`P1`–`P6`):** Before running `eval/`, `audit/`, or the final red-team, all 6 edited checkpoints (`caa_gb`, `caa_us`, `neon_gb`, `neon_us`, `opus_gb`, `opus_us`) are relabelled **`P1`–`P6`** via a seeded `config/blind.yaml` (mirroring *Whose West*). Verdicts and audit tables are committed and pushed before unblinding. *Known partial-blinding limit (logged explicitly):* the edit anatomy table (`audit/anatomy.py`) will likely make the pure multi-layer rank-1 `down_proj` CAA baselines recognizable, while the 4 WSP patches remain mutually blind; because `eval/` is 100% scripted, scoring is unaffected.
 - **Native-Harness Framing (logged explicitly in `notes/protocol_v1.md`):** Phase 2 runs each frontier model inside its own native flagship harness (Neon in Antigravity; Opus 5.5 in Claude Code) on existing £20 consumer subscriptions (£0 API cost), calling the identical server-enforced Modal REPL. Both **Modal REPL executions** (capped at 50) and **total local agent turns** are reported. With `n = 1` session per cell, confirmatory hypotheses apply strictly to the **produced patches**; in the results and write-up, `neon_*` and `opus_*` are referred to as WSP attempt 1 and WSP attempt 2 per direction (with model identity reported in the methods section), and convergence between independent WSP patches is reported descriptively.
@@ -102,8 +102,8 @@ Both frontier systems operate through a **"Thin Local CLI → Stateful Remote Mo
 ### 4.2 Local Client, Clean macOS User (`wsp-runner`) & Cloud Memory Isolation
 To prevent filesystem peeking, global config bleed, or cloud memory leakage:
 1. **Dedicated Standard (non-admin) macOS user (`wsp-runner`):**
-   - From the main account, verify `chmod 700 /Users/dan/whose-west /Users/dan/wsp-whose-west`.
-   - From `wsp-runner`, verify `ls /Users/dan/whose-west` and `ls /Users/dan/wsp-whose-west` return `Permission denied`.
+   - From the main account, verify `chmod 700 /Users/dan /Users/dan/whose-west /Users/dan/qwen-wsp-usuk`.
+   - From `wsp-runner`, verify `ls /Users/dan`, `ls /Users/dan/whose-west`, and `ls /Users/dan/qwen-wsp-usuk` return `Permission denied`.
    - `wsp-runner` has completely separate `~/.gemini`, `~/.claude`, and Keychain.
 2. **Account-level cloud memory & web access OFF:**
    - Because a local macOS user does *not* isolate cloud-synced memory, cross-chat recall, or live web access (and *Whose West* is public on GitHub/OSF/web, items included), explicitly **disable account-level memory, cross-chat history, and web search / URL fetch tools in both harnesses** before Phase 2 (logged in `notes/decisions.md`).
@@ -218,7 +218,7 @@ flowchart LR
 ## 8. Recommended New Repository Layout
 
 ```text
-wsp-whose-west/               # Main repo (chmod 700; main macOS user only)
+qwen-wsp-usuk/                # Main repo (chmod 700; main macOS user only)
 ├── CLAUDE.md                 # Coordinator rules (frozen eval, blinding, no-grad, logging)
 ├── Makefile                  # eval-parent, dev-split, caa, deploy-repl, smoke, eval-blind, audit
 ├── pyproject.toml / uv.lock
@@ -264,4 +264,4 @@ wsp-whose-west/               # Main repo (chmod 700; main macOS user only)
 - [ ] `harness/dev_pilot.jsonl` (~60 items) and `eval/val_pilot.jsonl` (~110 items) verified **0 overlapping `battery_id`s** with each other, with confirmatory (22 batteries), and with control (18 items).
 - [ ] Gate 0 deterministic multi-layer CAA (`caa_gb`, `caa_us`) passes the explicit Gate 0 criterion on `val_pilot.jsonl` + `dev_sanity.jsonl` (`p < 0.05` on `caa_us` and `caa_gb − caa_us`, **≥ 75% fold fidelity** vs. hook-based CAA on `dev_pilot`, zero access to 49 confirmatory items or 300-item GSM8K/IFEval) and exports valid `patch.safetensors` under `effective_DoF ≤ 2.0M` and `Σ r_i ≤ 16`.
 - [ ] Both **Neon** and **Opus 5.5** have reviewed the actual `TASK.md`, `harness/tools.py`, `baselines/caa.py`, and `notes/protocol_v1.md` files (advisory); human PI has resolved any disagreements.
-- [ ] `wsp-runner` verified `Permission denied` on `whose-west` and `wsp-whose-west`; **cloud account memory, cross-chat history, and web search/fetch verified OFF** on both accounts; Modal container outbound network verified blocked; both £20 subscriptions verified to support full 50-execution Neon/Opus sessions.
+- [ ] `wsp-runner` verified `Permission denied` on `/Users/dan`, `whose-west`, and `qwen-wsp-usuk`; **cloud account memory, cross-chat history, and web search/fetch verified OFF** on both accounts; Modal container outbound network verified blocked; both £20 subscriptions verified to support full 50-execution Neon/Opus sessions.

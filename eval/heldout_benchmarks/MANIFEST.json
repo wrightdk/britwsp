@@ -1,0 +1,7 @@
+{
+  "seed": 20261214,
+  "gsm8k_n": 300,
+  "ifeval_n": 300,
+  "gsm8k_sha256": "f72055208ace3d0e25a28b1593464b7668070b12e2c21fc0ea0f250c97710b35",
+  "ifeval_sha256": "ca35b1459da2303898b5b38232ad7b6a5cf9d2c4701ab67c51cc66d179f5a55b"
+}

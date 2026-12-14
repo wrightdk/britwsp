@@ -38,25 +38,27 @@ hf_cache = modal.Volume.from_name("whose-west-hf-cache", create_if_missing=False
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install(
-        "torch",
-        "transformers>=5.0",
-        "accelerate",
-        "safetensors>=0.4",
-        "huggingface-hub",
-        "pillow",
-        "einops",
-        "numpy>=2.0",
-        "pandas>=2.2",
-        "pyyaml>=6.0",
-        "pyarrow>=18.0",
+        "torch==2.15.0",
+        "torchvision==0.29.2",
+        "transformers==5.27.1",
+        "accelerate==1.16.0",
+        "safetensors==0.8.0",
+        "huggingface-hub==2.7.0",
+        "pillow==13.0.0",
+        "einops==0.8.2",
+        "numpy==2.5.5",
+        "pandas==3.1.2",
+        "pyyaml==6.0.4",
+        "pyarrow==26.0.1",
     )
-    .pip_install("torchvision")
-    .env({
-        "HF_HOME": HF_HOME,
-        "HF_HUB_DISABLE_TELEMETRY": "1",
-        "HF_HUB_OFFLINE": "1",
-        "TRANSFORMERS_OFFLINE": "1",
-    })
+    .env(
+        {
+            "HF_HOME": HF_HOME,
+            "HF_HUB_DISABLE_TELEMETRY": "1",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+        }
+    )
     .add_local_python_source("harness")
 )
 
@@ -75,8 +77,8 @@ def _replace_hidden_tensor(output, new_hidden):
     image=image,
     gpu="L4",
     memory=32768,
-    volumes={CACHE_DIR: hf_cache},
-    timeout=60 * 60,
+    volumes={CACHE_DIR: hf_cache.read_only()},
+    timeout=120 * 60,
     block_network=True,
 )
 def run_gate0_caa_remote(
@@ -593,6 +595,67 @@ def run_gate0_caa_remote(
         _restore_layers(sel_cfg["layers"])
         val_evals[direction] = val_ev
 
+    # C2 diagnostic: measure OOD fold dot-product u_l^T a_last(x) and residual norms on val_pilot
+    sel_layers_all = sorted(set(selected["caa_gb"]["layers"]) | set(selected["caa_us"]["layers"]))
+    val_texts = [
+        render_chat_prompt(processor, p["text"])
+        for it in val_items
+        for p in it["prompts"]["default"]
+    ]
+    val_dot_acc: dict[int, list[np.ndarray]] = {l: [] for l in sel_layers_all}
+    val_resid_norm_acc: dict[int, list[np.ndarray]] = {l: [] for l in sel_layers_all}
+    diag_handles = []
+    u_gpu = {l: torch.from_numpy(u_vecs[l]).to(device=model.device, dtype=torch.float32) for l in sel_layers_all}
+
+    for l in sel_layers_all:
+        def _mk_pre(idx=l):
+            u_t = u_gpu[idx]
+
+            def _pre(_m, inp):
+                last_a = inp[0][:, -1, :].to(torch.float32)
+                dots = (last_a @ u_t).detach().cpu().numpy()
+                val_dot_acc[idx].append(dots)
+            return _pre
+
+        def _mk_post(idx=l):
+            def _hk(_m, _i, out):
+                last_h = _extract_hidden_tensor(out)[:, -1, :].to(torch.float32)
+                rn = last_h.norm(dim=-1).detach().cpu().numpy()
+                val_resid_norm_acc[idx].append(rn)
+            return _hk
+
+        diag_handles.append(layers[l].mlp.down_proj.register_forward_pre_hook(_mk_pre()))
+        diag_handles.append(layers[l].register_forward_hook(_mk_post()))
+
+    try:
+        tok.padding_side = "left"
+        with torch.inference_mode():
+            for start in range(0, len(val_texts), batch_size):
+                chunk = val_texts[start : start + batch_size]
+                inputs = {
+                    k: v.to(model.device)
+                    for k, v in processor(text=chunk, return_tensors="pt", padding=True).items()
+                }
+                model(**inputs)
+    finally:
+        for h in diag_handles:
+            h.remove()
+
+    val_fold_ood: dict[str, dict[str, float]] = {}
+    for l in sel_layers_all:
+        dots = np.concatenate(val_dot_acc[l], axis=0)
+        rns = np.concatenate(val_resid_norm_acc[l], axis=0)
+        val_fold_ood[str(l)] = {
+            "raw_steer_diff_norm": float(norms[l, 0]),
+            "val_resid_norm_median": float(np.median(rns)),
+            "val_u_dot_a_last_mean": float(np.mean(dots)),
+            "val_u_dot_a_last_std": float(np.std(dots)),
+            "val_u_dot_a_last_p10": float(np.percentile(dots, 10)),
+            "val_u_dot_a_last_p50": float(np.percentile(dots, 50)),
+            "val_u_dot_a_last_p90": float(np.percentile(dots, 90)),
+        }
+    print(f"[Gate0] OOD val_pilot fold check (C1/C2): {json.dumps(val_fold_ood)}")
+
     val_us_vs_parent = compare_item_distributions(
         val_evals["caa_us"]["item_dists"],
         parent_val_dists,
@@ -690,6 +753,7 @@ def run_gate0_caa_remote(
         "grid_search": clean_grid,
         "selected": selected,
         "fold_fidelity_dev": fold_fidelity,
+        "val_fold_ood_diagnostics": val_fold_ood,
         "patch_audits": patch_audits,
         "val_pilot_results": {
             "parent_valid_mass": parent_val["mean_valid_mass"],

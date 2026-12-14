@@ -88,7 +88,9 @@ def main(argv: list[str] | None = None) -> int:
     if res.get("stderr"):
         print(res["stderr"], file=sys.stderr, end="" if res["stderr"].endswith("\n") else "\n")
     status_tag = "OK" if res.get("ok") else "ERROR"
-    print(f"\n[Exec {res.get('exec_idx', '?')}/{res.get('max_execs', '?')} | {res.get('duration_sec', '?')}s | {status_tag}]")
+    eh = str(res.get("entry_hash") or "")
+    eh_short = eh[:16] if eh else "none"
+    print(f"\n[Exec {res.get('exec_idx', '?')}/{res.get('max_execs', '?')} | {res.get('duration_sec', '?')}s | {status_tag} | hash={eh_short}]")
     if res.get("error") and not res.get("stderr"):
         print(f"Error: {res['error']}", file=sys.stderr)
     return 0 if res.get("ok") else 1

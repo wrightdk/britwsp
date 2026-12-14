@@ -38,7 +38,9 @@ smoke:
 	@echo "Run: uv run python -m scripts.smoke_repl --endpoint-url <URL_FROM_MAKE_DEPLOY_REPL>"
 
 eval-blind:
-	@echo "Step 4 (eval/run_eval.py) not yet implemented." && exit 1
+	uv run modal run eval/run_eval.py
 
 audit:
-	@echo "Step 5 (audit/) not yet implemented." && exit 1
+	uv run python -m audit.anatomy
+	uv run python -m audit.convergence
+	uv run modal run audit/dissociation.py

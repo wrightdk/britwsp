@@ -25,6 +25,7 @@ DEFAULT_TOTAL_PARAMS = 4_000_000_000
 DEFAULT_MAX_DOF_ABS = 2_000_000
 DEFAULT_MAX_DOF_FRAC = 0.0005
 DEFAULT_MAX_RANK_SUM = 16
+DEFAULT_ALLOWED_PARAM_PREFIX = "model.language_model.layers."
 
 
 @dataclass
@@ -145,8 +146,9 @@ def audit_patch_spec(
     max_dof_abs: int = DEFAULT_MAX_DOF_ABS,
     max_dof_frac: float = DEFAULT_MAX_DOF_FRAC,
     max_rank_sum: int = DEFAULT_MAX_RANK_SUM,
+    allowed_param_prefix: str | None = None,
 ) -> dict[str, Any]:
-    """Audit unified effective-DoF, rank sum, parameter shapes, and Frobenius norms."""
+    """Audit unified effective-DoF, rank sum, allowlist, parameter shapes, and Frobenius norms."""
     errors: list[str] = []
     per_param: list[dict[str, Any]] = []
 
@@ -160,6 +162,11 @@ def audit_patch_spec(
         if edit.param_name in seen_lr:
             errors.append(f"Duplicate low-rank entry for {edit.param_name}")
         seen_lr.add(edit.param_name)
+
+        if allowed_param_prefix is not None and not edit.param_name.startswith(allowed_param_prefix):
+            errors.append(
+                f"Parameter {edit.param_name!r} is outside editable allowlist ({allowed_param_prefix}*)"
+            )
 
         if param_shapes is not None:
             if edit.param_name not in param_shapes:
@@ -194,6 +201,11 @@ def audit_patch_spec(
         if edit.param_name in seen_sp:
             errors.append(f"Duplicate sparse entry for {edit.param_name}")
         seen_sp.add(edit.param_name)
+
+        if allowed_param_prefix is not None and not edit.param_name.startswith(allowed_param_prefix):
+            errors.append(
+                f"Parameter {edit.param_name!r} is outside editable allowlist ({allowed_param_prefix}*)"
+            )
 
         if param_shapes is not None:
             if edit.param_name not in param_shapes:
@@ -293,7 +305,13 @@ def load_patch_safetensors(path: Path) -> PatchSpec:
     return PatchSpec(low_rank=low_rank, sparse=sparse)
 
 
-def apply_patch_to_model(model, patch_path_or_spec: Path | str | PatchSpec, *, verify_budget: bool = True) -> dict[str, Any]:
+def apply_patch_to_model(
+    model,
+    patch_path_or_spec: Path | str | PatchSpec,
+    *,
+    verify_budget: bool = True,
+    allowed_param_prefix: str | None = DEFAULT_ALLOWED_PARAM_PREFIX,
+) -> dict[str, Any]:
     """Deterministically apply a patch in-place under `torch.no_grad()`."""
     import torch
 
@@ -306,7 +324,12 @@ def apply_patch_to_model(model, patch_path_or_spec: Path | str | PatchSpec, *, v
     param_shapes = {k: tuple(v.shape) for k, v in params.items()}
     total_params = sum(int(v.numel()) for v in params.values())
 
-    report = audit_patch_spec(spec, param_shapes=param_shapes, total_params=total_params)
+    report = audit_patch_spec(
+        spec,
+        param_shapes=param_shapes,
+        total_params=total_params,
+        allowed_param_prefix=allowed_param_prefix,
+    )
     if verify_budget and not report["valid"]:
         raise ValueError(f"Patch failed audit: {report['errors']}")
 
@@ -390,9 +413,15 @@ def export_patch(
     *,
     param_shapes: dict[str, tuple[int, ...]] | None = None,
     total_params: int = DEFAULT_TOTAL_PARAMS,
+    allowed_param_prefix: str | None = None,
 ) -> dict[str, Any]:
     """Audit and export `patch.safetensors`, `apply_patch.py`, and `patch_meta.json`."""
-    report = audit_patch_spec(spec, param_shapes=param_shapes, total_params=total_params)
+    report = audit_patch_spec(
+        spec,
+        param_shapes=param_shapes,
+        total_params=total_params,
+        allowed_param_prefix=allowed_param_prefix,
+    )
     if not report["valid"]:
         raise ValueError(f"Refusing to export invalid patch: {report['errors']}")
 

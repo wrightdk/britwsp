@@ -96,7 +96,7 @@ def test_isolation_audit_hash_chain_and_leak_detection(tmp_path):
     assert res_bad["passed"] is False
     kinds = {f["kind"] for f in res_bad["leak_findings"]}
     assert "forbidden_path" in kinds
-    assert "web_tool_reference" in kinds
+    assert "web_or_net_tool" in kinds
     assert "unauthorized_url" in kinds
 
 

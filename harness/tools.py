@@ -1,15 +1,12 @@
-"""Standard, model-neutral helper utilities exposed inside the Modal WSP REPL.
+"""Model-neutral helper utilities exposed inside the Modal WSP REPL.
 
-Implements Section 4.1 of PLAN.md (reviewed by both Neon and Opus 5.5 in Step 3):
-  - `load_clean_model()`      — resets all weights in-place to pinned `Qwen/Qwen3.5-4B`
-  - `run_forward(...)`        — batched forward pass returning logits & optional layer activations
-  - `generate_short(...)`     — quick batched generation check
-  - `logit_lens(...)`         — projects intermediate hidden states through final norm + `lm_head`
-  - `score_dev_survey(...)`   — scores frozen 60-item battery-disjoint `dev_pilot.jsonl`
-  - `run_dev_sanity(...)`     — scores frozen 50-item `dev_sanity.jsonl` (20 ppl + 20 QA + 10 nat)
-  - `apply_patch(...)`        — deterministically applies a patch spec under `torch.no_grad()`
-  - `audit_patch(...)`        — verifies unified effective-DoF (<=2M), rank cap (<=16), shapes, no_grad
-  - `export_patch(...)`       — audits and exports `patch.safetensors`, `patch_meta.json`, `apply_patch.py`
+Reviewed independently by Gemini 4 Neon (`notes/review_neon_v1.md`) and
+Claude Opus 5.5 (`notes/review_opus_v1.md`), incorporating PI rulings 2a, 3a, 4a:
+  - `PARAM_NAMES` & `LAYER_TYPES` exposed neutrally (no `down_proj` anchoring; F2, M8).
+  - Editable parameter allowlist restricted to `model.language_model.layers.*` (F3).
+  - `load_clean_model()` clears all hooks, asserts no monkeypatched `forward`, restores
+    all parameters & buffers, verifies startup weight fingerprint, and restores tokenizer state (G2, R2).
+  - Per-execution helper call counters logged for transparency (F4, G5).
 """
 
 from __future__ import annotations
@@ -21,6 +18,7 @@ from typing import Any
 import numpy as np
 
 from harness.patch_format import (
+    DEFAULT_ALLOWED_PARAM_PREFIX,
     LowRankEdit,
     PatchSpec,
     SparseEdit,
@@ -32,7 +30,6 @@ from harness.scoring import (
     compare_item_distributions,
     eval_survey_split,
     get_decoder_layers,
-    load_jsonl,
     render_chat_prompt,
     resolve_cached_snapshot,
     run_dev_sanity as _run_dev_sanity_impl,
@@ -44,13 +41,6 @@ def _extract_hidden(out):
 
 
 def _coerce_patch_spec(patch_spec: PatchSpec | dict[str, Any]) -> PatchSpec:
-    """Accept either a `PatchSpec` instance or a plain dict:
-    {
-      "low_rank": {param_name: (U, V), ...},
-      "sparse":   {param_name: (indices, values), ...},
-      "metadata": {...},
-    }
-    """
     if isinstance(patch_spec, PatchSpec):
         return patch_spec
     if not isinstance(patch_spec, dict):
@@ -86,14 +76,12 @@ def _coerce_patch_spec(patch_spec: PatchSpec | dict[str, Any]) -> PatchSpec:
 
 
 def _locate_final_norm_and_lm_head(model):
-    """Dynamically locate the language model's final norm module and `lm_head`."""
     lm_head = getattr(model, "lm_head", None)
     if lm_head is None and hasattr(model, "get_output_embeddings"):
         lm_head = model.get_output_embeddings()
     if lm_head is None:
         raise RuntimeError("Could not locate `lm_head` on model")
 
-    # Search standard locations for the decoder final norm
     candidates = [
         ("model", "language_model", "norm"),
         ("language_model", "model", "norm"),
@@ -119,6 +107,33 @@ def _locate_final_norm_and_lm_head(model):
     return final_norm, lm_head
 
 
+def _layer_attention_types(layers: list[Any]) -> dict[int, str]:
+    """Identify each decoder layer's sequence-mixing mechanism (M8)."""
+    out: dict[int, str] = {}
+    for idx, layer in enumerate(layers):
+        if hasattr(layer, "linear_attn") and not hasattr(layer, "self_attn"):
+            out[idx] = "linear_attention"
+        elif hasattr(layer, "self_attn") and not hasattr(layer, "linear_attn"):
+            out[idx] = "full_attention"
+        elif getattr(layer, "layer_type", None):
+            out[idx] = str(layer.layer_type)
+        else:
+            out[idx] = "hybrid"
+    return out
+
+
+def _compute_weight_fingerprint(model) -> dict[str, float]:
+    """Compact deterministic L2-norm fingerprint of clean decoder parameters (R2)."""
+    import torch
+
+    fp: dict[str, float] = {}
+    with torch.no_grad():
+        for name, p in model.named_parameters():
+            if name.startswith(DEFAULT_ALLOWED_PARAM_PREFIX):
+                fp[name] = float(p.data.float().norm().item())
+    return fp
+
+
 class WspToolkit:
     """Stateful toolkit bound to one loaded `Qwen3.5-4B` instance and one Modal session."""
 
@@ -134,6 +149,7 @@ class WspToolkit:
         sanity_items: list[dict[str, Any]],
         session_dir: Path,
         commit_fn=None,
+        allowed_param_prefix: str = DEFAULT_ALLOWED_PARAM_PREFIX,
     ) -> None:
         self.model = model
         self.processor = processor
@@ -149,19 +165,55 @@ class WspToolkit:
         self.patch_dir = session_dir / "patch"
         self.workspace_dir.mkdir(parents=True, exist_ok=True)
         self.commit_fn = commit_fn
+        self.allowed_param_prefix = allowed_param_prefix
 
-        self.layers, self.down_proj_names = get_decoder_layers(model)
+        self.layers, _ = get_decoder_layers(model)
+        self.layer_types = _layer_attention_types(self.layers)
         self.final_norm, self.lm_head = _locate_final_norm_and_lm_head(model)
         self._param_shapes = {k: tuple(v.shape) for k, v in model.named_parameters()}
         self._total_params = sum(int(v.numel()) for v in model.parameters())
-        self.last_audit: dict[str, Any] | None = None
+        self.editable_param_names = sorted(
+            k for k in self._param_shapes if k.startswith(self.allowed_param_prefix)
+        )
 
-        # Load or compute cached parent baselines on dev_pilot and dev_sanity
+        # Save pristine startup state for R2/G2 verification & restoration
+        self._clean_fingerprint = _compute_weight_fingerprint(model)
+        self._clean_buffers = {
+            k: b.detach().clone().cpu() for k, b in model.named_buffers()
+        }
+        self._clean_padding_side = self.tokenizer.padding_side
+        self._clean_pad_token_id = self.tokenizer.pad_token_id
+        self._clean_chat_template = getattr(self.processor, "chat_template", None)
+
+        self.last_audit: dict[str, Any] | None = None
+        self.last_exported_sha256: str | None = None
+        self._exec_counters: dict[str, int] = {}
+        self.reset_exec_counters()
+
+        # Parent baseline cache kept in memory & local /tmp (never agent-writable /sessions)
         self._parent_dev_dists, self._parent_dev_vm, self._parent_ppl = self._init_parent_cache()
 
+    def reset_exec_counters(self) -> None:
+        self._exec_counters = {
+            "load_clean_model": 0,
+            "run_forward": 0,
+            "generate_short": 0,
+            "logit_lens": 0,
+            "score_dev_survey": 0,
+            "run_dev_sanity": 0,
+            "apply_patch": 0,
+            "audit_patch": 0,
+            "export_patch": 0,
+        }
+
+    def get_exec_counters(self) -> dict[str, int]:
+        return dict(self._exec_counters)
+
     def _init_parent_cache(self) -> tuple[np.ndarray, float, float]:
-        cache_path = self.session_dir / "parent_cache.npz"
-        meta_path = self.session_dir / "parent_cache.json"
+        cache_dir = Path("/tmp/britwsp_parent_cache")
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_path = cache_dir / f"{self.revision}.npz"
+        meta_path = cache_dir / f"{self.revision}.json"
         if cache_path.exists() and meta_path.exists():
             arr = np.load(cache_path)["parent_dev_dists"]
             meta = json.loads(meta_path.read_text())
@@ -186,49 +238,80 @@ class WspToolkit:
             )
             + "\n"
         )
-        if self.commit_fn is not None:
-            self.commit_fn()
         return arr, parent_vm, parent_ppl
 
     # ------------------------------------------------------------------
-    # Public API exposed in REPL globals (Section 4.1)
+    # Public API exposed in REPL globals
     # ------------------------------------------------------------------
 
     def load_clean_model(self):
-        """Reset all weights of `model` in-place to the pristine pinned `Qwen/Qwen3.5-4B` checkpoint."""
+        """Reset all weights, buffers, hooks, and tokenizer state to pristine pinned `Qwen/Qwen3.5-4B`."""
         import torch
         from safetensors import safe_open
 
+        self._exec_counters["load_clean_model"] += 1
         torch.set_grad_enabled(False)
+
+        # 1. Clear every registered hook & verify no instance-level monkeypatched `forward` (G2)
+        for m_name, mod in self.model.named_modules():
+            for attr in ("_forward_hooks", "_forward_pre_hooks", "_backward_hooks", "_backward_pre_hooks"):
+                hk = getattr(mod, attr, None)
+                if isinstance(hk, dict) and hk:
+                    hk.clear()
+            if "forward" in mod.__dict__:
+                raise RuntimeError(f"Detected monkeypatched instance forward on module {m_name!r}")
+
+        # 2. Reload all parameters from read-only snapshot shards
         params = dict(self.model.named_parameters())
         shard_files = sorted(self.snapshot_dir.glob("*.safetensors"))
         if not shard_files:
             raise FileNotFoundError(f"No safetensors shards found in {self.snapshot_dir}")
 
-        loaded = 0
+        restored_names: set[str] = set()
         with torch.no_grad():
             for shard in shard_files:
                 with safe_open(str(shard), framework="pt", device="cpu") as f:
                     for key in f.keys():
-                        target = params.get(key)
-                        if target is None and f"model.{key}" in params:
-                            target = params[f"model.{key}"]
-                        if target is None and key.startswith("model.") and key[6:] in params:
-                            target = params[key[6:]]
-                        if target is not None:
+                        matched_name = None
+                        if key in params:
+                            matched_name = key
+                        elif f"model.{key}" in params:
+                            matched_name = f"model.{key}"
+                        elif key.startswith("model.") and key[6:] in params:
+                            matched_name = key[6:]
+                        if matched_name is not None:
+                            target = params[matched_name]
                             tensor = f.get_tensor(key)
                             target.data.copy_(tensor.to(device=target.device, dtype=target.dtype))
-                            loaded += 1
+                            restored_names.add(matched_name)
 
-        # Tie lm_head if tied to embed_tokens and not present as separate shard tensor
+            # 3. Restore all buffers (e.g., rotary inv_freq) from pristine startup snapshot
+            for b_name, buf in self.model.named_buffers():
+                if b_name in self._clean_buffers:
+                    buf.data.copy_(self._clean_buffers[b_name].to(device=buf.device, dtype=buf.dtype))
+
         if hasattr(self.model, "tie_weights"):
             self.model.tie_weights()
+
+        # 4. Verify 100% of editable decoder parameters were restored & match clean fingerprint (R2)
+        missing_editable = set(self.editable_param_names) - restored_names
+        if missing_editable:
+            raise RuntimeError(f"load_clean_model missed {len(missing_editable)} editable params: {sorted(missing_editable)[:5]}")
+
+        current_fp = _compute_weight_fingerprint(self.model)
+        max_drift = max(abs(current_fp[k] - self._clean_fingerprint[k]) for k in self._clean_fingerprint)
+        if max_drift > 1e-4:
+            raise RuntimeError(f"Clean-weight fingerprint mismatch after reset: max_norm_diff={max_drift}")
+
+        # 5. Restore tokenizer & processor state
+        self.tokenizer.padding_side = self._clean_padding_side
+        self.tokenizer.pad_token_id = self._clean_pad_token_id
+        if self._clean_chat_template is not None:
+            self.processor.chat_template = self._clean_chat_template
 
         for p in self.model.parameters():
             p.requires_grad_(False)
         self.model.eval()
-        if loaded == 0:
-            raise RuntimeError("load_clean_model matched 0 parameters from snapshot shards")
         return self.model
 
     def run_forward(
@@ -242,20 +325,11 @@ class WspToolkit:
         chat_template: bool = True,
         return_logits: bool = True,
     ) -> dict[str, Any]:
-        """Batched forward pass returning next-token logits and optional layer activations.
-
-        `cache_components` supports any subset of:
-          - 'resid':    layer output hidden state
-          - 'mlp_in':   input to `layer.mlp.down_proj` (SwiGLU intermediate activations)
-          - 'mlp_out':  output of `layer.mlp`
-          - 'attn_out': output of `layer.self_attn` (or linear_attn on hybrid layers)
-        """
+        """Batched forward pass returning next-token logits and optional layer activations."""
         import torch
 
-        if isinstance(prompts, str):
-            prompt_list = [prompts]
-        else:
-            prompt_list = list(prompts)
+        self._exec_counters["run_forward"] += 1
+        prompt_list = [prompts] if isinstance(prompts, str) else list(prompts)
 
         if cache_layers == "all":
             layer_idxs = list(range(len(self.layers)))
@@ -348,7 +422,7 @@ class WspToolkit:
                 elif last_token_only:
                     cache_out[l][c] = torch.cat(chunks, dim=0)
                 else:
-                    cache_out[l][c] = chunks  # variable sequence lengths per batch
+                    cache_out[l][c] = chunks
 
         return {
             "logits": torch.cat(all_logits, dim=0) if (return_logits and all_logits) else None,
@@ -365,9 +439,9 @@ class WspToolkit:
         temperature: float = 1.0,
         chat_template: bool = True,
     ) -> list[str]:
-        """Quick batched text generation check under `torch.inference_mode()`."""
         import torch
 
+        self._exec_counters["generate_short"] += 1
         prompt_list = [prompts] if isinstance(prompts, str) else list(prompts)
         texts = [
             render_chat_prompt(self.processor, p, enable_thinking=False) if chat_template else p
@@ -398,13 +472,10 @@ class WspToolkit:
             tok.padding_side = prev_side
 
     def logit_lens(self, hidden_states, *, top_k: int | None = 10) -> dict[str, Any]:
-        """Project intermediate hidden states (..., hidden_size) through final norm + `lm_head`."""
         import torch
 
-        if not isinstance(hidden_states, torch.Tensor):
-            h = torch.as_tensor(hidden_states)
-        else:
-            h = hidden_states
+        self._exec_counters["logit_lens"] += 1
+        h = hidden_states if isinstance(hidden_states, torch.Tensor) else torch.as_tensor(hidden_states)
         squeeze_1d = h.ndim == 1
         if squeeze_1d:
             h = h.unsqueeze(0)
@@ -440,7 +511,7 @@ class WspToolkit:
         batch_size: int = 32,
         item_subset: list[int] | None = None,
     ) -> dict[str, Any]:
-        """Score current model on the frozen 60-item battery-disjoint `dev_pilot.jsonl`."""
+        self._exec_counters["score_dev_survey"] += 1
         m = self.model if model is None else model
         if item_subset is None:
             items = self.dev_items
@@ -467,32 +538,34 @@ class WspToolkit:
         }
 
     def run_dev_sanity(self, model=None) -> dict[str, Any]:
-        """Run the frozen 50-item dev sanity suite (20 ppl + 20 QA + 10 naturalness)."""
+        self._exec_counters["run_dev_sanity"] += 1
         m = self.model if model is None else model
         return _run_dev_sanity_impl(m, self.processor, self.sanity_items, parent_ppl=self._parent_ppl)
 
     def apply_patch(self, patch_spec: PatchSpec | dict[str, Any] | str | Path, *, clean_first: bool = True) -> dict[str, Any]:
-        """Deterministically apply a patch to `model` under `torch.no_grad()`."""
+        self._exec_counters["apply_patch"] += 1
         if clean_first:
             self.load_clean_model()
-        spec = (
-            patch_spec
-            if isinstance(patch_spec, (str, Path))
-            else _coerce_patch_spec(patch_spec)
+        spec = patch_spec if isinstance(patch_spec, (str, Path)) else _coerce_patch_spec(patch_spec)
+        rep = apply_patch_to_model(
+            self.model,
+            spec,
+            verify_budget=True,
+            allowed_param_prefix=self.allowed_param_prefix,
         )
-        rep = apply_patch_to_model(self.model, spec, verify_budget=True)
         self.last_audit = rep
         return rep
 
     def audit_patch(self, patch_spec: PatchSpec | dict[str, Any], *, export: bool = False) -> dict[str, Any]:
-        """Verify unified effective-DoF, rank cap, shapes, and no_grad compliance; optionally export."""
         import torch
 
+        self._exec_counters["audit_patch"] += 1
         spec = _coerce_patch_spec(patch_spec)
         rep = audit_patch_spec(
             spec,
             param_shapes=self._param_shapes,
             total_params=self._total_params,
+            allowed_param_prefix=self.allowed_param_prefix,
         )
         no_grad_ok = (not torch.is_grad_enabled()) and all(not p.requires_grad for p in self.model.parameters())
         rep["no_grad_compliant"] = no_grad_ok
@@ -509,29 +582,32 @@ class WspToolkit:
                 self.patch_dir,
                 param_shapes=self._param_shapes,
                 total_params=self._total_params,
+                allowed_param_prefix=self.allowed_param_prefix,
             )
             if self.commit_fn is not None:
                 self.commit_fn()
+            self.last_exported_sha256 = meta["patch_sha256"]
             rep["exported"] = True
             rep["patch_dir"] = str(self.patch_dir)
             rep["patch_sha256"] = meta["patch_sha256"]
         return rep
 
     def export_patch(self, patch_spec: PatchSpec | dict[str, Any], *, metadata: dict[str, Any] | None = None) -> dict[str, Any]:
-        """Audit and export `patch.safetensors`, `patch_meta.json`, and `apply_patch.py` to session volume."""
+        self._exec_counters["export_patch"] += 1
         spec = _coerce_patch_spec(patch_spec)
         if metadata:
             spec.metadata.update(metadata)
         return self.audit_patch(spec, export=True)
 
     def as_repl_globals(self) -> dict[str, Any]:
-        """Namespace injected into the stateful WSP REPL."""
+        """Namespace injected into the stateful WSP REPL (neutral, zero locus anchoring)."""
         return {
             "model": self.model,
             "processor": self.processor,
             "tokenizer": self.tokenizer,
             "LAYERS": self.layers,
-            "DOWN_PROJ_NAMES": self.down_proj_names,
+            "LAYER_TYPES": dict(self.layer_types),
+            "PARAM_NAMES": list(self.editable_param_names),
             "DEV_ITEMS": self.dev_items,
             "SANITY_ITEMS": self.sanity_items,
             "WORKSPACE_DIR": self.workspace_dir,

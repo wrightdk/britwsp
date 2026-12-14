@@ -10,6 +10,7 @@ patch_constraints:
   max_dof_abs: 2000000
   max_rank_sum: 16
   gradient_free: true
+  allowed_param_prefix: "model.language_model.layers."
 
 pilot_split:
   seed: 20261214
@@ -23,7 +24,7 @@ gate0_caa:
   max_dev_ppl_increase_frac: 0.05
   min_fold_fidelity_frac: 0.75
   grid_k: [1, 2, 4, 8, 12]
-  grid_alpha: [0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0]
+  grid_alpha: [0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0]
 
 confirmatory_gates:
   family_alpha: 0.05

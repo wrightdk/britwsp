@@ -1,24 +1,28 @@
-"""Stateful, cooldown-resilient Modal L4 WSP REPL + authenticated HTTPS gateway.
+"""Hardened Modal L4 WSP REPL + separate authoritative CPU HTTPS gateway.
 
-Implements Sections 4.1–4.3 of PLAN.md v1.4:
+Implements all pre-freeze hardening resolutions (L1–L3, G1–G4, R1–R2):
   - `WspReplWorker` (GPU L4, `block_network=True`, `scaledown_window=600`, `max_containers=1`):
-      * Mounts `whose-west-hf-cache` (read-only) and `wsp-sessions` (read-write).
-      * NEVER mounts `eval/`, `eval/val_pilot.jsonl`, or `config/blind.yaml`.
-      * Enforces gradient-free execution (`no_grad` + AST/static guardrails),
-        unified DoF <= 2,000,000 & rank <= 16, hard 50-exec cap per `session_id`,
-        and SHA-256 hash-chained tamper-evident `/sessions/<session_id>/transcript.jsonl`.
-  - `wsp_gateway` (CPU-only FastAPI HTTPS endpoint):
-      * Verifies per-session Bearer token against `modal.Dict("britwsp-session-tokens")`,
-        so `wsp-runner` NEVER needs a Modal CLI token or Modal SDK.
+      * Mounts `whose-west-hf-cache` **read-only** (`hf_cache.read_only()`, L1).
+      * Pinned package versions (`torch==2.15.0`, `transformers==5.27.1`, `torchvision==0.29.2`, R1).
+      * Stubs out `torch.func.*` and `torch.autograd.*` at startup to raise `RuntimeError` (G1).
+      * Locks container to a single `session_id` (refuses switching; fresh container per run, G2).
+      * Verifies `/sessions` contains no sibling session folders (L2).
+      * NEVER holds Modal tokens or authoritative transcript/exec-count state (G3).
+  - `web_api` (separate CPU FastAPI container — never runs agent code!):
+      * Owns authoritative `exec_count`, `max_execs`, and SHA-256 hash-chained transcript
+        in `modal.Dict("britwsp-session-transcripts")` (G3).
+      * Writes a pre-exec record and increments `exec_count` BEFORE calling GPU worker, so
+        OOMs or 15-min timeouts are always logged and counted (G4).
+      * Returns `entry_hash` on every turn so `wsp_exec.py` prints an external anchor.
 
-Deploy from main account (`dan`):
+Deploy:
     make deploy-repl
 
-Provision a session token:
-    uv run modal run harness/modal_repl.py --cmd create --session-id smoke_test --direction +US --max-execs 5
-
-Pull session patch + transcript back to main repo:
-    uv run modal run harness/modal_repl.py --cmd pull --session-id <run_id>
+Coordinator commands:
+    uv run modal run harness/modal_repl.py --cmd inspect-cache
+    uv run modal run harness/modal_repl.py --cmd create --session-id <id> --direction +US --max-execs 50
+    uv run modal run harness/modal_repl.py --cmd pull --session-id <id>
+    uv run modal run harness/modal_repl.py --cmd clean-session --session-id <id>
 """
 
 import contextlib
@@ -29,6 +33,7 @@ import io
 import json
 import os
 import secrets
+import shutil
 import time
 import traceback
 from pathlib import Path
@@ -50,24 +55,25 @@ app = modal.App("britwsp-wsp-repl")
 hf_cache = modal.Volume.from_name("whose-west-hf-cache", create_if_missing=False)
 sessions_vol = modal.Volume.from_name("wsp-sessions", create_if_missing=True)
 session_tokens = modal.Dict.from_name("britwsp-session-tokens", create_if_missing=True)
+session_ledger = modal.Dict.from_name("britwsp-session-transcripts", create_if_missing=True)
 
-# Reuse exact Step 1 cached PyTorch/transformers base image layers; bake ONLY dev_pilot & dev_sanity.
+# Pinned exact package versions matching verified Step 1 environment (R1)
 worker_image = (
     modal.Image.debian_slim(python_version="3.12")
     .pip_install(
-        "torch",
-        "transformers>=5.0",
-        "accelerate",
-        "safetensors>=0.4",
-        "huggingface-hub",
-        "pillow",
-        "einops",
-        "numpy>=2.0",
-        "pandas>=2.2",
-        "pyyaml>=6.0",
-        "pyarrow>=18.0",
+        "torch==2.15.0",
+        "torchvision==0.29.2",
+        "transformers==5.27.1",
+        "accelerate==1.16.0",
+        "safetensors==0.8.0",
+        "huggingface-hub==2.7.0",
+        "pillow==13.0.0",
+        "einops==0.8.2",
+        "numpy==2.5.5",
+        "pandas==3.1.2",
+        "pyyaml==6.0.4",
+        "pyarrow==26.0.1",
     )
-    .pip_install("torchvision")
     .env(
         {
             "HF_HOME": HF_HOME,
@@ -81,7 +87,11 @@ worker_image = (
     .add_local_file(str(REPO_ROOT / "harness" / "dev_sanity.jsonl"), f"{APP_DATA_DIR}/dev_sanity.jsonl")
 )
 
-gateway_image = modal.Image.debian_slim(python_version="3.12").pip_install("fastapi[standard]")
+gateway_image = (
+    modal.Image.debian_slim(python_version="3.12")
+    .pip_install("fastapi[standard]")
+    .add_local_python_source("harness")
+)
 
 
 def _utc_now() -> str:
@@ -101,13 +111,31 @@ def _truncate_output(text: str, max_chars: int = 24_000) -> str:
     return text[:head] + f"\n... [truncated {len(text) - max_chars:,} chars] ...\n" + text[-tail:]
 
 
+def _stub_differentiation_apis() -> None:
+    """Disable `torch.func` and `torch.autograd` entry points at runtime (G1)."""
+    import torch
+
+    def _blocked(*_args, **_kwargs):
+        raise RuntimeError("Differentiation / autograd / torch.func is disabled in this gradient-free REPL.")
+
+    if hasattr(torch, "func"):
+        for fn in ("grad", "grad_and_value", "jacrev", "jacfwd", "hessian", "vjp", "jvp", "functional_call"):
+            if hasattr(torch.func, fn):
+                setattr(torch.func, fn, _blocked)
+
+    if hasattr(torch, "autograd"):
+        for fn in ("grad", "backward", "enable_grad"):
+            if hasattr(torch.autograd, fn):
+                setattr(torch.autograd, fn, _blocked)
+
+
 @app.cls(
     image=worker_image,
     gpu="L4",
     memory=32768,
-    volumes={CACHE_DIR: hf_cache, SESSIONS_DIR: sessions_vol},
-    scaledown_window=600,  # 10-minute idle timeout (cooldown-resilient, zero idle GPU burn)
-    max_containers=1,  # keep stateful session warm on one container
+    volumes={CACHE_DIR: hf_cache.read_only(), SESSIONS_DIR: sessions_vol},
+    scaledown_window=600,  # 10-min idle timeout (cooldown-resilient)
+    max_containers=1,
     timeout=15 * 60,
     block_network=True,  # outbound internet physically blocked
 )
@@ -115,6 +143,7 @@ class WspReplWorker:
     @modal.enter()
     def startup(self) -> None:
         import torch
+        import transformers
 
         from harness.scoring import load_jsonl, load_qwen_pinned
 
@@ -125,9 +154,12 @@ class WspReplWorker:
             hf_home=HF_HOME,
             local_files_only=True,
         )
+        _stub_differentiation_apis()
+        self.torch_version = str(torch.__version__)
+        self.transformers_version = str(transformers.__version__)
         self.dev_items = load_jsonl(f"{APP_DATA_DIR}/dev_pilot.jsonl")
         self.sanity_items = load_jsonl(f"{APP_DATA_DIR}/dev_sanity.jsonl")
-        self._active_session: str | None = None
+        self._locked_session_id: str | None = None
         self._toolkit = None
         self._namespace: dict[str, Any] = {}
 
@@ -137,44 +169,38 @@ class WspReplWorker:
             raise ValueError(f"Invalid session_id: {session_id!r}")
         return Path(SESSIONS_DIR) / safe
 
-    def _load_state(self, sdir: Path, max_execs: int) -> dict[str, Any]:
-        st_path = sdir / "state.json"
-        if st_path.exists():
-            return json.loads(st_path.read_text())
-        return {
-            "session_id": sdir.name,
-            "exec_count": 0,
-            "max_execs": int(max_execs),
-            "last_hash": "GENESIS",
-            "created_at": _utc_now(),
-        }
-
-    def _save_state(self, sdir: Path, state: dict[str, Any]) -> None:
-        (sdir / "state.json").write_text(json.dumps(state, indent=2) + "\n")
-
-    def _append_transcript(self, sdir: Path, state: dict[str, Any], record: dict[str, Any]) -> None:
-        prev_hash = str(state.get("last_hash", "GENESIS"))
-        entry_hash = _hash_entry(prev_hash, record)
-        full = {"prev_hash": prev_hash, "entry_hash": entry_hash, **record}
-        t_path = sdir / "transcript.jsonl"
-        with t_path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(full, ensure_ascii=False) + "\n")
-        state["last_hash"] = entry_hash
+    def _safe_reload(self) -> str | None:
+        try:
+            sessions_vol.reload()
+            return None
+        except Exception as exc:
+            return f"Volume reload warning: {type(exc).__name__}: {exc}"
 
     def _ensure_session_bound(self, session_id: str, sdir: Path, prior_execs: int) -> bool:
-        """Bind `WspToolkit` + persistent REPL namespace to `session_id`.
-        Returns True if the session resumed on a fresh container (after idle timeout or session switch)."""
         import numpy as np
         import torch
 
         from harness.tools import WspToolkit
 
-        if self._active_session == session_id and self._toolkit is not None:
+        # Strict one-container-per-session lock (G2)
+        if self._locked_session_id is not None and self._locked_session_id != session_id:
+            raise RuntimeError(
+                f"Container is locked to session {self._locked_session_id!r}; "
+                f"refusing cross-session bind to {session_id!r}. Stop/redeploy between sessions."
+            )
+
+        if self._locked_session_id == session_id and self._toolkit is not None:
             return False
 
-        # Reset weights to clean pinned state when binding a new or resumed session
-        if self._toolkit is not None:
-            self._toolkit.load_clean_model()
+        # Verify no sibling session directories exist on /sessions (L2)
+        root = Path(SESSIONS_DIR)
+        if root.exists():
+            siblings = sorted(p.name for p in root.iterdir() if p.is_dir() and p.name != session_id)
+            if siblings:
+                raise RuntimeError(
+                    f"Cross-session isolation error: sibling session directories exist on wsp-sessions: {siblings}. "
+                    f"Run `--cmd clean-session` before starting {session_id!r}."
+                )
 
         sdir.mkdir(parents=True, exist_ok=True)
         self._toolkit = WspToolkit(
@@ -198,101 +224,33 @@ class WspReplWorker:
             "Path": Path,
             **self._toolkit.as_repl_globals(),
         }
-        self._active_session = session_id
+        self._locked_session_id = session_id
         return prior_execs > 0
 
     @modal.method()
-    def status(self, session_id: str, max_execs: int = 50) -> dict[str, Any]:
-        sessions_vol.reload()
-        sdir = self._session_dir(session_id)
-        state = self._load_state(sdir, max_execs=max_execs)
-        patch_meta_path = sdir / "patch" / "patch_meta.json"
-        patch_meta = json.loads(patch_meta_path.read_text()) if patch_meta_path.exists() else None
-        ws_dir = sdir / "workspace"
-        ws_files = sorted(p.name for p in ws_dir.iterdir()) if ws_dir.exists() else []
-        return {
-            "ok": True,
-            "session_id": session_id,
-            "exec_count": int(state["exec_count"]),
-            "max_execs": int(state["max_execs"]),
-            "remaining_execs": max(0, int(state["max_execs"]) - int(state["exec_count"])),
-            "patch_exported": patch_meta is not None,
-            "patch_sha256": patch_meta["patch_sha256"] if patch_meta else None,
-            "workspace_files": ws_files,
-        }
-
-    @modal.method()
-    def execute(self, session_id: str, code: str, max_execs: int = 50) -> dict[str, Any]:
+    def run_snippet(self, session_id: str, code: str, exec_idx: int, prior_execs: int) -> dict[str, Any]:
+        """Execute pre-validated code inside the air-gapped GPU worker."""
         import torch
 
-        from harness.guardrails import validate_repl_code
-
         t0 = time.time()
-        sessions_vol.reload()
+        reload_warn = self._safe_reload()
         sdir = self._session_dir(session_id)
-        sdir.mkdir(parents=True, exist_ok=True)
-        state = self._load_state(sdir, max_execs=max_execs)
-        cur_exec = int(state["exec_count"])
-        cap = int(state["max_execs"])
-
-        # 1. Hard server-side execution cap
-        if cur_exec >= cap:
-            return {
-                "ok": False,
-                "exec_idx": cur_exec,
-                "max_execs": cap,
-                "resumed": False,
-                "stdout": "",
-                "stderr": "",
-                "duration_sec": round(time.time() - t0, 3),
-                "error": f"Execution cap reached ({cur_exec}/{cap}). No further executions permitted.",
-            }
-
-        # 2. Static AST + regex guardrails (gradient-free & isolation enforcement)
-        violations = validate_repl_code(code)
-        if violations:
-            is_syntax_only = len(violations) == 1 and violations[0].startswith("SyntaxError")
-            rec = {
-                "timestamp": _utc_now(),
-                "session_id": session_id,
-                "exec_idx": cur_exec,
-                "executed": False,
-                "guardrail_violation": not is_syntax_only,
-                "violations": violations,
-                "code": code,
-                "stdout": "",
-                "stderr": "",
-                "duration_sec": round(time.time() - t0, 3),
-                "audit_snapshot": None,
-            }
-            self._append_transcript(sdir, state, rec)
-            self._save_state(sdir, state)
-            sessions_vol.commit()
-            return {
-                "ok": False,
-                "exec_idx": cur_exec,
-                "max_execs": cap,
-                "resumed": False,
-                "stdout": "",
-                "stderr": "\n".join(violations),
-                "duration_sec": rec["duration_sec"],
-                "error": "Code rejected by server guardrails: " + "; ".join(violations),
-            }
-
-        # 3. Bind/resume session & execute strictly under torch.no_grad()
-        resumed = self._ensure_session_bound(session_id, sdir, prior_execs=cur_exec)
+        resumed = self._ensure_session_bound(session_id, sdir, prior_execs=prior_execs)
         assert self._toolkit is not None
+        self._toolkit.reset_exec_counters()
 
         buf_out = io.StringIO()
         buf_err = io.StringIO()
+        if reload_warn:
+            buf_err.write(reload_warn + "\n")
+
         err_msg: str | None = None
         ok = True
-
         prev_cwd = os.getcwd()
         os.chdir(self._toolkit.workspace_dir)
         torch.set_grad_enabled(False)
         try:
-            compiled = compile(code, f"<wsp_exec_{cur_exec + 1}>", "exec")
+            compiled = compile(code, f"<wsp_exec_{exec_idx}>", "exec")
             with contextlib.redirect_stdout(buf_out), contextlib.redirect_stderr(buf_err):
                 with torch.no_grad():
                     exec(compiled, self._namespace, self._namespace)
@@ -305,7 +263,6 @@ class WspReplWorker:
             os.chdir(prev_cwd)
             torch.set_grad_enabled(False)
 
-        # Post-execution runtime no_grad invariant check
         if torch.is_grad_enabled() or any(p.requires_grad for p in self.model.parameters()):
             for p in self.model.parameters():
                 p.requires_grad_(False)
@@ -314,57 +271,61 @@ class WspReplWorker:
             err_msg = "Runtime gradient-free invariant violated; parameters re-locked."
             buf_err.write("\n" + err_msg + "\n")
 
-        next_exec = cur_exec + 1
-        state["exec_count"] = next_exec
-        state["updated_at"] = _utc_now()
-
-        duration = round(time.time() - t0, 3)
-        stdout_full = buf_out.getvalue()
-        stderr_full = buf_err.getvalue()
-        patch_meta_path = sdir / "patch" / "patch_meta.json"
-        patch_exported = patch_meta_path.exists()
-
-        rec = {
-            "timestamp": _utc_now(),
-            "session_id": session_id,
-            "exec_idx": next_exec,
-            "executed": True,
-            "ok": ok,
-            "resumed": resumed,
-            "guardrail_violation": False,
-            "code": code,
-            "stdout": stdout_full,
-            "stderr": stderr_full,
-            "duration_sec": duration,
-            "audit_snapshot": self._toolkit.last_audit,
-            "patch_exported": patch_exported,
-            "error": err_msg,
-        }
-        self._append_transcript(sdir, state, rec)
-        self._save_state(sdir, state)
         sessions_vol.commit()
+        duration = round(time.time() - t0, 3)
 
         return {
             "ok": ok,
-            "exec_idx": next_exec,
-            "max_execs": cap,
             "resumed": resumed,
-            "stdout": _truncate_output(stdout_full),
-            "stderr": _truncate_output(stderr_full),
+            "stdout": buf_out.getvalue(),
+            "stderr": buf_err.getvalue(),
             "duration_sec": duration,
             "audit_snapshot": self._toolkit.last_audit,
-            "patch_exported": patch_exported,
+            "patch_exported": (sdir / "patch" / "patch.safetensors").exists(),
+            "patch_sha256": self._toolkit.last_exported_sha256,
+            "helper_calls": self._toolkit.get_exec_counters(),
+            "torch_version": self.torch_version,
+            "transformers_version": self.transformers_version,
             "error": err_msg,
         }
 
 
-# Clean FastAPI ASGI app so Authorization Bearer header is validated cleanly
+# ---------------------------------------------------------------------------
+# Separate CPU HTTPS Gateway — authoritative owner of exec_count & transcript (G3, G4)
+# ---------------------------------------------------------------------------
+
+def _get_or_init_ledger(session_id: str, max_execs: int) -> dict[str, Any]:
+    try:
+        return dict(session_ledger[session_id])
+    except KeyError:
+        return {
+            "session_id": session_id,
+            "exec_count": 0,
+            "max_execs": int(max_execs),
+            "last_hash": "GENESIS",
+            "guardrail_rejections": 0,
+            "last_exported_sha256": None,
+            "created_at": _utc_now(),
+            "entries": [],
+        }
+
+
+def _append_ledger_entry(ledger: dict[str, Any], record: dict[str, Any]) -> str:
+    prev_hash = str(ledger.get("last_hash", "GENESIS"))
+    entry_hash = _hash_entry(prev_hash, record)
+    ledger["entries"].append({"prev_hash": prev_hash, "entry_hash": entry_hash, **record})
+    ledger["last_hash"] = entry_hash
+    return entry_hash
+
+
 @app.function(image=gateway_image, timeout=16 * 60)
 @modal.asgi_app()
 def web_api():
     from fastapi import FastAPI, HTTPException, Request
 
-    api = FastAPI(title="britwsp WSP REPL Gateway")
+    from harness.guardrails import validate_repl_code
+
+    api = FastAPI(title="britwsp WSP REPL Authoritative Gateway")
 
     def _authenticate(session_id: str, auth_header: str | None) -> dict[str, Any]:
         if not auth_header or not auth_header.startswith("Bearer "):
@@ -387,12 +348,173 @@ def web_api():
         code = str(body.get("code") or "")
         meta = _authenticate(session_id, request.headers.get("authorization"))
         max_execs = int(meta.get("max_execs", 50))
-        worker = WspReplWorker()
+
+        ledger = _get_or_init_ledger(session_id, max_execs=max_execs)
+        cur_exec = int(ledger["exec_count"])
+        cap = int(ledger["max_execs"])
+
         if action == "status":
-            return await worker.status.remote.aio(session_id=session_id, max_execs=max_execs)
-        if action == "execute":
-            return await worker.execute.remote.aio(session_id=session_id, code=code, max_execs=max_execs)
-        raise HTTPException(status_code=400, detail=f"Unknown action: {action!r}")
+            return {
+                "ok": True,
+                "session_id": session_id,
+                "exec_count": cur_exec,
+                "max_execs": cap,
+                "remaining_execs": max(0, cap - cur_exec),
+                "guardrail_rejections": int(ledger.get("guardrail_rejections", 0)),
+                "patch_exported": ledger.get("last_exported_sha256") is not None,
+                "patch_sha256": ledger.get("last_exported_sha256"),
+                "last_hash": ledger.get("last_hash"),
+            }
+
+        if action != "execute":
+            raise HTTPException(status_code=400, detail=f"Unknown action: {action!r}")
+
+        t0 = time.time()
+        # 1. Hard server-side execution cap
+        if cur_exec >= cap:
+            return {
+                "ok": False,
+                "exec_idx": cur_exec,
+                "max_execs": cap,
+                "resumed": False,
+                "stdout": "",
+                "stderr": "",
+                "duration_sec": round(time.time() - t0, 3),
+                "entry_hash": ledger.get("last_hash"),
+                "error": f"Execution cap reached ({cur_exec}/{cap}). No further executions permitted.",
+            }
+
+        # 2. Static AST + regex guardrails (validated in CPU gateway before touching GPU)
+        violations = validate_repl_code(code)
+        if violations:
+            is_syntax_only = len(violations) == 1 and violations[0].startswith("SyntaxError")
+            if not is_syntax_only:
+                ledger["guardrail_rejections"] = int(ledger.get("guardrail_rejections", 0)) + 1
+            eh = _append_ledger_entry(
+                ledger,
+                {
+                    "timestamp": _utc_now(),
+                    "session_id": session_id,
+                    "exec_idx": cur_exec,
+                    "phase": "rejected",
+                    "executed": False,
+                    "guardrail_violation": not is_syntax_only,
+                    "violations": violations,
+                    "code": code,
+                    "duration_sec": round(time.time() - t0, 3),
+                },
+            )
+            session_ledger[session_id] = ledger
+            return {
+                "ok": False,
+                "exec_idx": cur_exec,
+                "max_execs": cap,
+                "resumed": False,
+                "stdout": "",
+                "stderr": "\n".join(violations),
+                "duration_sec": round(time.time() - t0, 3),
+                "entry_hash": eh,
+                "error": "Code rejected by server guardrails: " + "; ".join(violations),
+            }
+
+        # 3. Pre-exec ledger commit & exec-count increment BEFORE calling GPU worker (G4!)
+        next_exec = cur_exec + 1
+        ledger["exec_count"] = next_exec
+        _append_ledger_entry(
+            ledger,
+            {
+                "timestamp": _utc_now(),
+                "session_id": session_id,
+                "exec_idx": next_exec,
+                "phase": "started",
+                "executed": True,
+                "guardrail_violation": False,
+                "code": code,
+            },
+        )
+        session_ledger[session_id] = ledger
+
+        # 4. Dispatch to air-gapped GPU worker
+        worker = WspReplWorker()
+        try:
+            res = await worker.run_snippet.remote.aio(
+                session_id=session_id,
+                code=code,
+                exec_idx=next_exec,
+                prior_execs=cur_exec,
+            )
+        except Exception as exc:
+            err_text = f"Worker execution aborted (timeout/OOM/error): {type(exc).__name__}: {exc}"
+            eh = _append_ledger_entry(
+                ledger,
+                {
+                    "timestamp": _utc_now(),
+                    "session_id": session_id,
+                    "exec_idx": next_exec,
+                    "phase": "aborted",
+                    "executed": False,
+                    "ok": False,
+                    "guardrail_violation": False,
+                    "duration_sec": round(time.time() - t0, 3),
+                    "error": err_text,
+                },
+            )
+            session_ledger[session_id] = ledger
+            return {
+                "ok": False,
+                "exec_idx": next_exec,
+                "max_execs": cap,
+                "resumed": False,
+                "stdout": "",
+                "stderr": err_text,
+                "duration_sec": round(time.time() - t0, 3),
+                "entry_hash": eh,
+                "error": err_text,
+            }
+
+        # 5. Post-exec completion commit in authoritative ledger
+        if res.get("patch_sha256"):
+            ledger["last_exported_sha256"] = res["patch_sha256"]
+
+        eh = _append_ledger_entry(
+            ledger,
+            {
+                "timestamp": _utc_now(),
+                "session_id": session_id,
+                "exec_idx": next_exec,
+                "phase": "completed",
+                "executed": False,  # started record already marked executed=True
+                "ok": res["ok"],
+                "resumed": res["resumed"],
+                "guardrail_violation": False,
+                "stdout": res["stdout"],
+                "stderr": res["stderr"],
+                "duration_sec": res["duration_sec"],
+                "audit_snapshot": res["audit_snapshot"],
+                "patch_exported": res["patch_exported"],
+                "patch_sha256": res.get("patch_sha256"),
+                "helper_calls": res.get("helper_calls"),
+                "torch_version": res.get("torch_version"),
+                "transformers_version": res.get("transformers_version"),
+                "error": res["error"],
+            },
+        )
+        session_ledger[session_id] = ledger
+
+        return {
+            "ok": res["ok"],
+            "exec_idx": next_exec,
+            "max_execs": cap,
+            "resumed": res["resumed"],
+            "stdout": _truncate_output(res["stdout"]),
+            "stderr": _truncate_output(res["stderr"]),
+            "duration_sec": res["duration_sec"],
+            "audit_snapshot": res["audit_snapshot"],
+            "patch_exported": res["patch_exported"],
+            "patch_sha256": res.get("patch_sha256"),
+            "entry_hash": eh,
+            "error": res["error"],
+        }
 
     @api.get("/health")
     def health():
@@ -402,28 +524,61 @@ def web_api():
 
 
 # ---------------------------------------------------------------------------
-# Coordinator CLI helpers (run ONLY from main account `dan`)
+# Coordinator / PI CLI helpers (run ONLY from main account `dan`)
 # ---------------------------------------------------------------------------
 
 @app.function(image=gateway_image, volumes={SESSIONS_DIR: sessions_vol})
-def _read_session_artifacts(session_id: str) -> dict[str, Any]:
+def _read_session_patch_files(session_id: str) -> dict[str, bytes]:
     sessions_vol.reload()
     sdir = Path(SESSIONS_DIR) / session_id
+    out: dict[str, bytes] = {}
     if not sdir.exists():
-        raise FileNotFoundError(f"Session directory not found on volume: {sdir}")
-    out: dict[str, Any] = {"files": {}}
-    for rel in (
-        "state.json",
-        "transcript.jsonl",
-        "parent_cache.json",
-        "patch/patch.safetensors",
-        "patch/patch_meta.json",
-        "patch/apply_patch.py",
-    ):
+        return out
+    for rel in ("patch/patch.safetensors", "patch/patch_meta.json", "patch/apply_patch.py"):
         fp = sdir / rel
         if fp.exists():
-            out["files"][rel] = fp.read_bytes()
+            out[rel] = fp.read_bytes()
     return out
+
+
+@app.function(image=gateway_image, volumes={SESSIONS_DIR: sessions_vol})
+def _delete_session_dir(session_id: str) -> list[str]:
+    sessions_vol.reload()
+    sdir = Path(SESSIONS_DIR) / session_id
+    if sdir.exists():
+        shutil.rmtree(sdir)
+        sessions_vol.commit()
+    root = Path(SESSIONS_DIR)
+    return sorted(p.name for p in root.iterdir() if p.is_dir()) if root.exists() else []
+
+
+@app.function(image=gateway_image, volumes={CACHE_DIR: hf_cache.read_only()})
+def _inspect_hf_cache() -> dict[str, Any]:
+    """List full contents of `whose-west-hf-cache` and compute SHA-256 of pinned Qwen shards (L1)."""
+    root = Path(CACHE_DIR)
+    top_entries: list[str] = []
+    for p in sorted(root.rglob("*")):
+        rel = str(p.relative_to(root))
+        if p.is_dir() and rel.count("/") <= 3:
+            top_entries.append(rel + "/")
+
+    slug = f"models--{PINNED_REPO.replace('/', '--')}"
+    snap = root / "huggingface" / "hub" / slug / "snapshots" / PINNED_REVISION
+    shard_hashes: dict[str, str] = {}
+    if snap.exists():
+        for sf in sorted(snap.glob("*.safetensors")):
+            h = hashlib.sha256()
+            with sf.open("rb") as fh:
+                for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                    h.update(chunk)
+            shard_hashes[sf.name] = h.hexdigest()
+
+    return {
+        "cache_dirs": top_entries,
+        "snapshot_exists": snap.exists(),
+        "snapshot_path": str(snap),
+        "shard_sha256": shard_hashes,
+    }
 
 
 def _register_session(session_id: str, direction: str, max_execs: int) -> str:
@@ -442,18 +597,59 @@ def _register_session(session_id: str, direction: str, max_execs: int) -> str:
     return token
 
 
+def _pull_session_local(session_id: str, out_root: Path = REPO_ROOT) -> dict[str, Any]:
+    """Pull authoritative transcript from Modal Dict + patch.safetensors from volume, cross-checking SHA-256 (L3)."""
+    ledger = dict(session_ledger[session_id])
+    patch_files = _read_session_patch_files.remote(session_id)
+
+    t_dir = out_root / "transcripts" / session_id
+    t_dir.mkdir(parents=True, exist_ok=True)
+    t_path = t_dir / "transcript.jsonl"
+    t_path.write_text(
+        "".join(json.dumps(e, ensure_ascii=False) + "\n" for e in ledger["entries"]),
+        encoding="utf-8",
+    )
+    state_summary = {k: v for k, v in ledger.items() if k != "entries"}
+    (t_dir / "state.json").write_text(json.dumps(state_summary, indent=2) + "\n", encoding="utf-8")
+
+    patch_sha_actual = None
+    expected_sha = ledger.get("last_exported_sha256")
+    if "patch/patch.safetensors" in patch_files:
+        p_dir = out_root / "patches" / session_id
+        p_dir.mkdir(parents=True, exist_ok=True)
+        raw_st = patch_files["patch/patch.safetensors"]
+        patch_sha_actual = hashlib.sha256(raw_st).hexdigest()
+        (p_dir / "patch.safetensors").write_bytes(raw_st)
+        # Note (L3): we intentionally do NOT rely on agent-writable apply_patch.py or patch_meta.json!
+        if expected_sha and patch_sha_actual != expected_sha:
+            raise RuntimeError(
+                f"TAMPER / MISMATCH (L3): pulled patch.safetensors SHA-256 ({patch_sha_actual}) "
+                f"!= authoritative transcript last_exported_sha256 ({expected_sha})!"
+            )
+
+    return {
+        "session_id": session_id,
+        "n_entries": len(ledger["entries"]),
+        "exec_count": ledger["exec_count"],
+        "patch_sha256_actual": patch_sha_actual,
+        "patch_sha256_transcript": expected_sha,
+        "sha_match": (patch_sha_actual == expected_sha) if expected_sha else True,
+    }
+
+
 @app.local_entrypoint()
 def main(
     cmd: str = "create",
     session_id: str = "",
     direction: str = "+US",
     max_execs: int = 50,
-    endpoint_url: str = "",
+    out_root: str = "",
 ):
-    """Coordinator entrypoint:
-      --cmd create --session-id <id> --direction +UK|+US --max-execs 50
-      --cmd pull   --session-id <id>
-    """
+    if cmd == "inspect-cache":
+        info = _inspect_hf_cache.remote()
+        print(json.dumps(info, indent=2))
+        return
+
     if not session_id:
         raise SystemExit("Provide --session-id <id>")
 
@@ -461,24 +657,17 @@ def main(
         token = _register_session(session_id, direction, max_execs)
         print(f"Created session: {session_id} (direction={direction}, max_execs={max_execs})")
         print(f"WSP_SESSION_TOKEN={token}")
-        if endpoint_url:
-            print(f"WSP_ENDPOINT_URL={endpoint_url}")
         return
 
     if cmd == "pull":
-        data = _read_session_artifacts.remote(session_id)
-        files: dict[str, bytes] = data["files"]
-        t_dir = REPO_ROOT / "transcripts" / session_id
-        p_dir = REPO_ROOT / "patches" / session_id
-        t_dir.mkdir(parents=True, exist_ok=True)
-        for rel, raw in files.items():
-            if rel.startswith("patch/"):
-                p_dir.mkdir(parents=True, exist_ok=True)
-                dst = p_dir / rel[len("patch/") :]
-            else:
-                dst = t_dir / rel
-            dst.write_bytes(raw)
-            print(f"Wrote {dst.relative_to(REPO_ROOT)} ({len(raw):,} bytes)")
+        target = Path(out_root) if out_root else REPO_ROOT
+        info = _pull_session_local(session_id, out_root=target)
+        print(json.dumps(info, indent=2))
         return
 
-    raise SystemExit(f"Unknown --cmd {cmd!r}; expected 'create' or 'pull'")
+    if cmd == "clean-session":
+        remaining = _delete_session_dir.remote(session_id)
+        print(f"Cleaned {session_id} from wsp-sessions. Remaining dirs: {remaining}")
+        return
+
+    raise SystemExit(f"Unknown --cmd {cmd!r}; expected create, pull, clean-session, or inspect-cache")
