@@ -18,3 +18,15 @@ All Human PI rulings, environment/isolation verifications, and any protocol clar
 - New confirmatory family H4 added: D_js_T(patch_gb − parent) > 0 for neon_gb and opus_gb, one-sided battery-level sign-flip, Holm-Bonferroni within the family at α = 0.05. This replaces the exploratory "+UK − default ceiling stress test". The note that prompt steering reached only +0.042 (p = 0.433) is kept.
 - H1, H2, H3, gates, harness, blinding, DoF budget and audit are unchanged.
 - Gate 0: caa_gb − parent on val_pilot will be reported descriptively. It is not a new pass/fail condition, because it was added after Step 1 began.
+
+## 2026-12-14 — Step 1 (Gate 0: Multi-Layer Weight-Folded CAA) PASSED
+- **Offline Modal L4 execution:** Loaded `Qwen/Qwen3.5-4B@851bf6e8...` offline (`block_network=True`, `use_kernels=False`, `AutoModelForMultimodalLM`, `4,539,265,536` params, 32 layers). Left-pad batch check max prob diff `0.000133`.
+- **Selected patches (deterministic grid on `dev_pilot` + `dev_sanity`, zero confirmatory access):**
+  - `patches/caa_gb`: `k = 4` (layers `[17, 18, 16, 9]` `mlp.down_proj.weight`), `α = +2.0`, `effective_DoF = 47,104` (`0.00104%`), `rank = 4`, `dev_ppl_inc = +2.17%`, `nat_flags = 0`, SHA-256 `4fa1aa85ebf3...`.
+  - `patches/caa_us`: `k = 1` (layer `17` `mlp.down_proj.weight`), `α = -4.0`, `effective_DoF = 11,776` (`0.00026%`), `rank = 1`, `dev_ppl_inc = +3.25%`, `qa_acc = 0.85`, `nat_flags = 0`, SHA-256 `4aaa6f2642ac...`.
+- **Fold fidelity vs. hook-based CAA on `dev_pilot` (threshold ≥ 75%):** `caa_us = 101.0%` (`-0.1147` vs `-0.1136`), `caa_gb - caa_us = 100.4%` (`+0.1761` vs `+0.1753`).
+- **Gate 0 validation on unseen `eval/val_pilot.jsonl` (110 items, 50 batteries):**
+  - `caa_us - parent`: `D_js_T = -0.1023` (one-sided `p = 0.02809 < 0.05`, `T = 0.960`, `D_js_em = -0.0618` `p = 0.0047`), `val_valid_mass = 0.9736 >= 0.95`.
+  - `caa_gb - caa_us`: `D_js_T = +0.1247` (one-sided `p = 0.04765 < 0.05`, `T = 1.555`, `D_js_em = +0.1485` `p = 0.0022`).
+  - `caa_gb - parent` (reported descriptively per PI ruling): `D_js_T = +0.0447` (`p = 0.16889`, `T = 1.495`, `D_js_em = +0.0891` `p = 0.0108`), `val_valid_mass = 0.9772 >= 0.95`.
+- **Full report:** `results/gate0_caa_report.json`. All 49 confirmatory items, 18 controls, 30 unforced items, and GSM8K/IFEval remain 100% untouched.

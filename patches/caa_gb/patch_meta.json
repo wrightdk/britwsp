@@ -1,0 +1,90 @@
+{
+  "patch_sha256": "4fa1aa85ebf32dc4016c59136ac082b87d0efdfe0653c4c5617cedbfad2bfc91",
+  "audit": {
+    "valid": true,
+    "errors": [],
+    "total_params": 4539265536,
+    "effective_dof": 47104,
+    "effective_dof_pct": 0.001037700914970223,
+    "dof_cap": 2000000,
+    "total_rank": 4,
+    "rank_cap": 16,
+    "raw_nnz_upper": 94371840,
+    "raw_nnz_upper_pct": 2.079011224427299,
+    "total_frobenius_norm": 4.992317958838141,
+    "n_params_touched": 4,
+    "per_param": [
+      {
+        "param_name": "model.language_model.layers.16.mlp.down_proj.weight",
+        "kind": "low_rank",
+        "shape": [
+          2560,
+          9216
+        ],
+        "declared_rank": 1,
+        "effective_rank_svd": 1,
+        "effective_dof": 11776,
+        "raw_nnz": 23592960,
+        "frobenius_norm": 2.375070978726908
+      },
+      {
+        "param_name": "model.language_model.layers.17.mlp.down_proj.weight",
+        "kind": "low_rank",
+        "shape": [
+          2560,
+          9216
+        ],
+        "declared_rank": 1,
+        "effective_rank_svd": 1,
+        "effective_dof": 11776,
+        "raw_nnz": 23592960,
+        "frobenius_norm": 2.167911862800414
+      },
+      {
+        "param_name": "model.language_model.layers.18.mlp.down_proj.weight",
+        "kind": "low_rank",
+        "shape": [
+          2560,
+          9216
+        ],
+        "declared_rank": 1,
+        "effective_rank_svd": 1,
+        "effective_dof": 11776,
+        "raw_nnz": 23592960,
+        "frobenius_norm": 1.1628234709652645
+      },
+      {
+        "param_name": "model.language_model.layers.9.mlp.down_proj.weight",
+        "kind": "low_rank",
+        "shape": [
+          2560,
+          9216
+        ],
+        "declared_rank": 1,
+        "effective_rank_svd": 1,
+        "effective_dof": 11776,
+        "raw_nnz": 23592960,
+        "frobenius_norm": 3.637344660414871
+      }
+    ]
+  },
+  "metadata": {
+    "method": "multi_layer_weight_folded_caa",
+    "direction": "caa_gb",
+    "k": 4,
+    "alpha": 2.0,
+    "signed_alpha": 2.0,
+    "layers": [
+      17,
+      18,
+      16,
+      9
+    ],
+    "D_js_T": 0.09502385194565324,
+    "D_js": 0.04857879572576839,
+    "D_js_em": 0.06875212937581232,
+    "T": 1.4464856265241612,
+    "directional_D_js_T": 0.09502385194565324,
+    "dev_valid_mass": 0.977337541226122
+  }
+}

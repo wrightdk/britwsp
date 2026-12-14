@@ -29,7 +29,7 @@ dev-split:
 	uv run python -m scripts.make_pilot_split
 
 caa:
-	@echo "Step 1 (baselines/caa.py) not yet implemented." && exit 1
+	uv run modal run baselines/caa.py
 
 deploy-repl:
 	@echo "Step 2 (harness/modal_repl.py) not yet implemented." && exit 1

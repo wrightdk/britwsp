@@ -1,0 +1,48 @@
+{
+  "patch_sha256": "4aaa6f2642ac43da237893a0214615b2f2e75537bd5687b020161343d4d1b08a",
+  "audit": {
+    "valid": true,
+    "errors": [],
+    "total_params": 4539265536,
+    "effective_dof": 11776,
+    "effective_dof_pct": 0.00025942522874255574,
+    "dof_cap": 2000000,
+    "total_rank": 1,
+    "rank_cap": 16,
+    "raw_nnz_upper": 23592960,
+    "raw_nnz_upper_pct": 0.5197528061068247,
+    "total_frobenius_norm": 4.335823725600828,
+    "n_params_touched": 1,
+    "per_param": [
+      {
+        "param_name": "model.language_model.layers.17.mlp.down_proj.weight",
+        "kind": "low_rank",
+        "shape": [
+          2560,
+          9216
+        ],
+        "declared_rank": 1,
+        "effective_rank_svd": 1,
+        "effective_dof": 11776,
+        "raw_nnz": 23592960,
+        "frobenius_norm": 4.335823725600828
+      }
+    ]
+  },
+  "metadata": {
+    "method": "multi_layer_weight_folded_caa",
+    "direction": "caa_us",
+    "k": 1,
+    "alpha": 4.0,
+    "signed_alpha": -4.0,
+    "layers": [
+      17
+    ],
+    "D_js_T": -0.11466859399889069,
+    "D_js": -0.09844796440776343,
+    "D_js_em": -0.056101546668374795,
+    "T": 0.8637176881468787,
+    "directional_D_js_T": 0.11466859399889069,
+    "dev_valid_mass": 0.9806863276217622
+  }
+}
