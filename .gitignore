@@ -1,0 +1,24 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# macOS
+.DS_Store
+
+# Local secrets & runtime state
+.env
+.env.*
+*.local.yaml
+
+# Large binary weights (tracked explicitly via SHA-256 manifests; keep patches/ small or explicit)
+*.bin
+*.pt
+*.pth
+
+# Scratch / temporary outputs
+tmp/
+scratch/

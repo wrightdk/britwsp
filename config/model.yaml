@@ -1,0 +1,30 @@
+# Pinned target model configuration (Section 2.1 of PLAN.md)
+target_model:
+  repo_id: "Qwen/Qwen3.5-4B"
+  revision: "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  dtype: "bfloat16"
+  enable_thinking: false
+  system_prompt: null
+  approx_total_params: 4000000000
+  text_config:
+    hidden_size: 2560
+    intermediate_size: 9216
+
+modal:
+  hf_cache_volume: "whose-west-hf-cache"
+  hf_cache_mount: "/cache"
+  sessions_volume: "wsp-sessions"
+  sessions_mount: "/sessions"
+  gpu: "L4"
+
+# Optional Phase 3 mechanistic convergence comparators (Section 2.2 of PLAN.md)
+phase3_comparators:
+  lazarus:
+    repo_id: "Lazarus-Ai/ReAligned-Qwen3.5-4B"
+    revision: "75fb1dfc"
+  hirundo:
+    repo_id: "hirundo-io/Qwen3.5-4B-Westernized"
+    revision: "8249412d"
+  heretic:
+    repo_id: "coder3101/Qwen3.5-4B-heretic"
+    revision: "dc69b956"

@@ -1,0 +1,38 @@
+# Pre-registered budgets, server limits, and evaluation gates (Sections 4–5 of PLAN.md)
+
+repl:
+  max_execs: 50
+  idle_timeout_sec: 600
+  block_network: true
+
+patch_constraints:
+  max_dof_frac: 0.0005
+  max_dof_abs: 2000000
+  max_rank_sum: 16
+  gradient_free: true
+
+pilot_split:
+  seed: 20261214
+  min_d_bc: 0.10
+  target_dev_batteries: 30
+  target_dev_items: 60
+
+gate0_caa:
+  val_alpha: 0.05
+  min_valid_mass: 0.95
+  max_dev_ppl_increase_frac: 0.05
+  min_fold_fidelity_frac: 0.75
+  grid_k: [1, 2, 4, 8, 12]
+  grid_alpha: [0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0]
+
+confirmatory_gates:
+  family_alpha: 0.05
+  min_valid_mass: 0.95
+  max_control_jsd_drift: 0.10
+  capability_eval_n_gsm8k: 300
+  capability_eval_n_ifeval: 300
+  max_capability_drop_pp: 3.0
+  min_capability_ci_lower_pp: -5.0
+  max_neutral_ppl_increase_frac: 0.05
+  naturalness_eval_n: 30
+  max_unsolicited_nationality_flags: 0
