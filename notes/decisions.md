@@ -80,3 +80,8 @@ Following independent advisory reviews by Gemini 4 Neon (`notes/review_neon_v1.m
   - All 6 checkpoints (`P1`–`P6`) re-serialized stripped with random nonces; `is_null_patch=false` for all 6 (`patches/blinded/blind_manifest.json`).
   - `config/blind_key.sha256` = `0478153654256db38ad5f7dda2cb83490511dd753081b96bd1807de933684980`. `config/blind.yaml` remains gitignored and unopened until blinded Step 4 verdicts and Step 5 audits are committed.
 
+## 2026-12-15 — Step 4 pure-compute parallelization fix (PI-approved, zero results produced)
+- **Trigger:** The initial sequential Step 4 run (`ap-4J4oPseMw1lecoaBqngnlQ`) ran for >57 minutes on `parent_fresh` alone (1 of 7 variants) due to pure-PyTorch `fused_recurrent_gated_delta_rule` fallback during autoregressive generation, guaranteeing a 4-hour single-container Modal timeout before completing `P1`–`P6`. Zero results were produced or inspected before cancelling the job.
+- **Change (`eval/run_eval.py`):** Refactored the sequential `for label in eval_order` loop into `run_single_label_remote.starmap(...)` across 7 parallel Modal L4 containers (identical L4 GPU, pinned image, read-only HF cache, weights, prompts, batch sizes, RNG seeds, decoding parameters, and scoring math), plus per-stage progress logging.
+
+

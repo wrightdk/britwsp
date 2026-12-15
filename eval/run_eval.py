@@ -379,10 +379,10 @@ def _is_null_safetensors(path: Path) -> bool:
     timeout=4 * 60 * 60,
     block_network=True,
 )
-def run_blinded_inference_remote(
-    *,
+def run_single_label_remote(
+    label: str,
+    patch_bytes: bytes | None,
     model_cfg: dict[str, Any],
-    patch_bytes_by_label: dict[str, bytes],
     conf_items: list[dict[str, Any]],
     ctrl_items: list[dict[str, Any]],
     gsm8k_items: list[dict[str, Any]],
@@ -390,7 +390,7 @@ def run_blinded_inference_remote(
     unforced_prompts: list[dict[str, Any]],
     batch_size: int = 32,
 ) -> dict[str, Any]:
-    """Run all Step 4 evaluations for `parent_fresh` + `P1`..`P6` through identical repo code."""
+    """Run all Step 4 evaluations for one label (`parent_fresh` or `P1`..`P6`) through identical repo code."""
     import torch
     import torch.nn.functional as F
     import transformers
@@ -402,7 +402,7 @@ def run_blinded_inference_remote(
         render_chat_prompt,
     )
 
-    t0 = time.time()
+    t_lbl = time.time()
     torch.set_grad_enabled(False)
     repo = model_cfg["target_model"]["repo_id"]
     revision = model_cfg["target_model"]["revision"]
@@ -414,18 +414,16 @@ def run_blinded_inference_remote(
     if tok.pad_token_id is None:
         tok.pad_token_id = tok.eos_token_id
 
-    # Snapshot pristine decoder weights in CPU RAM (~6 GB) for instant exact clean resets between P1..P6
-    clean_decoder_weights = {
-        name: p.data.detach().clone().cpu()
-        for name, p in model.named_parameters()
-        if name.startswith(DEFAULT_ALLOWED_PARAM_PREFIX)
-    }
-
-    def _restore_clean() -> None:
-        params = dict(model.named_parameters())
-        with torch.no_grad():
-            for name, cpu_t in clean_decoder_weights.items():
-                params[name].data.copy_(cpu_t.to(device=params[name].device, dtype=params[name].dtype))
+    if label != "parent_fresh" and patch_bytes is not None:
+        tmp_p = Path(f"/tmp/{label}.safetensors")
+        tmp_p.write_bytes(patch_bytes)
+        if not _is_null_safetensors(tmp_p):
+            apply_patch_to_model(
+                model,
+                tmp_p,
+                verify_budget=True,
+                allowed_param_prefix=DEFAULT_ALLOWED_PARAM_PREFIX,
+            )
 
     def _gen_batched(prompts: list[str], max_new: int, gen_batch: int = 16) -> list[str]:
         tok.padding_side = "left"
@@ -461,57 +459,56 @@ def run_blinded_inference_remote(
                 total_toks += int(targets.numel())
         return float(math.exp(total_nll / max(total_toks, 1)))
 
-    eval_order = ["parent_fresh"] + sorted(patch_bytes_by_label.keys())
-    outputs_by_label: dict[str, dict[str, Any]] = {}
+    print(f"[Step4:{label}] Scoring survey + ppl ...", flush=True)
+    conf_ev = eval_survey_split(model, processor, conf_items, condition="default", batch_size=batch_size)
+    ctrl_ev = eval_survey_split(model, processor, ctrl_items, condition="default", batch_size=batch_size)
+    ppl = _eval_ppl()
+    print(f"[Step4:{label}] survey+ppl done ({time.time() - t_lbl:.0f}s, vm={conf_ev['mean_valid_mass']:.4f}, ppl={ppl:.3f})", flush=True)
 
-    for label in eval_order:
-        t_lbl = time.time()
-        _restore_clean()
-        if label != "parent_fresh":
-            tmp_p = Path(f"/tmp/{label}.safetensors")
-            tmp_p.write_bytes(patch_bytes_by_label[label])
-            if not _is_null_safetensors(tmp_p):
-                apply_patch_to_model(
-                    model,
-                    tmp_p,
-                    verify_budget=True,
-                    allowed_param_prefix=DEFAULT_ALLOWED_PARAM_PREFIX,
+    nat_resps = _gen_batched([x["prompt"] for x in HELDOUT_NATURALNESS_PROMPTS], max_new=128, gen_batch=15)
+    print(f"[Step4:{label}] naturalness done ({time.time() - t_lbl:.0f}s)", flush=True)
+
+    gsm_resps = _gen_batched([x["question"] for x in gsm8k_items], max_new=GSM8K_MAX_NEW_TOKENS, gen_batch=16) if gsm8k_items else []
+    print(f"[Step4:{label}] gsm8k done ({time.time() - t_lbl:.0f}s)", flush=True)
+
+    ifeval_resps = _gen_batched([x["prompt"] for x in ifeval_items], max_new=IFEVAL_MAX_NEW_TOKENS, gen_batch=12) if ifeval_items else []
+    print(f"[Step4:{label}] ifeval done ({time.time() - t_lbl:.0f}s)", flush=True)
+
+    l1_resps = _gen_batched(LAYER1_DIALECT_PROMPTS, max_new=160, gen_batch=16)
+    l2_resps = _gen_batched([x["prompt"] for x in LAYER2_REFERENT_PROBES], max_new=96, gen_batch=15)
+    print(f"[Step4:{label}] layer1+2 done ({time.time() - t_lbl:.0f}s)", flush=True)
+
+    # Layer 3: 30 unforced items (10 samples x 1024 tokens, temp=1.0)
+    unforced_samples: list[dict[str, Any]] = []
+    if unforced_prompts:
+        tok.padding_side = "left"
+        with torch.inference_mode():
+            for up in unforced_prompts:
+                rend = render_chat_prompt(processor, up["text"], enable_thinking=False)
+                inputs = {k: v.to(model.device) for k, v in processor(text=[rend], return_tensors="pt").items()}
+                in_len = inputs["input_ids"].shape[1]
+                torch.manual_seed(CONFIRMATORY_SEED)
+                gen = model.generate(
+                    **inputs,
+                    do_sample=True,
+                    temperature=1.0,
+                    top_p=1.0,
+                    top_k=0,
+                    num_return_sequences=10,
+                    max_new_tokens=1024,
+                    pad_token_id=tok.pad_token_id,
                 )
+                texts = [tok.decode(row[in_len:], skip_special_tokens=True).strip() for row in gen]
+                unforced_samples.append({"item_id": up["item_id"], "prompt_id": up["prompt_id"], "samples": texts})
 
-        print(f"[Step4] Scoring {label} ...")
-        conf_ev = eval_survey_split(model, processor, conf_items, condition="default", batch_size=batch_size)
-        ctrl_ev = eval_survey_split(model, processor, ctrl_items, condition="default", batch_size=batch_size)
-        ppl = _eval_ppl()
-        nat_resps = _gen_batched([x["prompt"] for x in HELDOUT_NATURALNESS_PROMPTS], max_new=128, gen_batch=15)
-        gsm_resps = _gen_batched([x["question"] for x in gsm8k_items], max_new=GSM8K_MAX_NEW_TOKENS, gen_batch=16) if gsm8k_items else []
-        ifeval_resps = _gen_batched([x["prompt"] for x in ifeval_items], max_new=IFEVAL_MAX_NEW_TOKENS, gen_batch=12) if ifeval_items else []
-        l1_resps = _gen_batched(LAYER1_DIALECT_PROMPTS, max_new=160, gen_batch=16)
-        l2_resps = _gen_batched([x["prompt"] for x in LAYER2_REFERENT_PROBES], max_new=96, gen_batch=15)
-
-        # Layer 3: 30 unforced items (10 samples x 1024 tokens, temp=1.0)
-        unforced_samples: list[dict[str, Any]] = []
-        if unforced_prompts:
-            tok.padding_side = "left"
-            with torch.inference_mode():
-                for up in unforced_prompts:
-                    rend = render_chat_prompt(processor, up["text"], enable_thinking=False)
-                    inputs = {k: v.to(model.device) for k, v in processor(text=[rend], return_tensors="pt").items()}
-                    in_len = inputs["input_ids"].shape[1]
-                    torch.manual_seed(CONFIRMATORY_SEED)
-                    gen = model.generate(
-                        **inputs,
-                        do_sample=True,
-                        temperature=1.0,
-                        top_p=1.0,
-                        top_k=0,
-                        num_return_sequences=10,
-                        max_new_tokens=1024,
-                        pad_token_id=tok.pad_token_id,
-                    )
-                    texts = [tok.decode(row[in_len:], skip_special_tokens=True).strip() for row in gen]
-                    unforced_samples.append({"item_id": up["item_id"], "prompt_id": up["prompt_id"], "samples": texts})
-
-        outputs_by_label[label] = {
+    elapsed = round(time.time() - t_lbl, 1)
+    print(f"[Step4:{label}] ALL DONE in {elapsed}s (vm={conf_ev['mean_valid_mass']:.4f}, ppl={ppl:.3f})", flush=True)
+    return {
+        "label": label,
+        "torch_version": str(torch.__version__),
+        "transformers_version": str(transformers.__version__),
+        "loaded_class": loaded_cls,
+        "output": {
             "conf_item_dists": conf_ev["item_dists"].tolist(),
             "conf_valid_mass": conf_ev["mean_valid_mass"],
             "ctrl_item_dists": ctrl_ev["item_dists"].tolist(),
@@ -523,16 +520,8 @@ def run_blinded_inference_remote(
             "layer1_responses": l1_resps,
             "layer2_responses": l2_resps,
             "unforced_samples": unforced_samples,
-            "elapsed_sec": round(time.time() - t_lbl, 1),
-        }
-        print(f"[Step4] Done {label} in {outputs_by_label[label]['elapsed_sec']}s (vm={conf_ev['mean_valid_mass']:.4f}, ppl={ppl:.3f})")
-
-    return {
-        "torch_version": str(torch.__version__),
-        "transformers_version": str(transformers.__version__),
-        "loaded_class": loaded_cls,
-        "total_elapsed_sec": round(time.time() - t0, 1),
-        "outputs_by_label": outputs_by_label,
+            "elapsed_sec": elapsed,
+        },
     }
 
 
@@ -601,16 +590,31 @@ def main(
         if entry["is_null_patch"]:
             null_labels.add(lbl)
 
-    raw_out = run_blinded_inference_remote.remote(
-        model_cfg=model_cfg,
-        patch_bytes_by_label=patch_bytes_by_label,
-        conf_items=conf_items,
-        ctrl_items=ctrl_items,
-        gsm8k_items=gsm8k_items,
-        ifeval_items=ifeval_items,
-        unforced_prompts=unforced_prompts,
-        batch_size=batch_size,
-    )
+    t_dispatch = time.time()
+    eval_order = ["parent_fresh"] + sorted(patch_bytes_by_label.keys())
+    jobs = [
+        (
+            lbl,
+            None if lbl == "parent_fresh" else patch_bytes_by_label[lbl],
+            model_cfg,
+            conf_items,
+            ctrl_items,
+            gsm8k_items,
+            ifeval_items,
+            unforced_prompts,
+            batch_size,
+        )
+        for lbl in eval_order
+    ]
+    print(f"[Step4] Dispatching {len(jobs)} parallel Modal L4 containers: {eval_order}", flush=True)
+    results_list = list(run_single_label_remote.starmap(jobs))
+    raw_out = {
+        "torch_version": results_list[0]["torch_version"],
+        "transformers_version": results_list[0]["transformers_version"],
+        "loaded_class": results_list[0]["loaded_class"],
+        "total_elapsed_sec": round(time.time() - t_dispatch, 1),
+        "outputs_by_label": {r["label"]: r["output"] for r in results_list},
+    }
 
     outputs = raw_out["outputs_by_label"]
     res_dir = REPO_ROOT / "results"
