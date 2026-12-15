@@ -66,3 +66,17 @@ Following independent advisory reviews by Gemini 4 Neon (`notes/review_neon_v1.m
   - Main home directory & repos locked down (`chmod 700 /Users/dan /Users/dan/whose-west /Users/dan/qwen-wsp-usuk`).
   - Claude Code `~/.claude/settings.json` configured to deny `WebSearch`, `WebFetch`, `Bash(curl:*)`, `Bash(wget:*)`, `Bash(git clone:*)`, `Bash(pip:*)`, and reads of `~/.claude/**` & `~/.gemini/**`.
   - *Honest cloud-memory disclosure (PI ruling):* Personal claude.ai web Saved Memories were NOT deleted because Claude Code CLI uses strictly local `~/.claude/projects/` memory (empty in `wsp-runner`) and does not load claude.ai web memories; similarly `agy` CLI uses local `~/.gemini/antigravity-cli/`. Any residual carry-over or unauthorized network use is audited post-run across 100% of local + Modal transcripts via `audit/check_isolation.py` (including L6 canary terms and L4 shell-network patterns).
+
+## 2026-12-15 — Phase 2 completion, runtime settings, isolation audit & blinding seal (pre-Step 4)
+- **Sequential runs completed:** All 4 WSP runs (`neon_gb`, `neon_us`, `opus_gb`, `opus_us`) executed sequentially inside the isolated macOS Standard account `wsp-runner` (`~/wsp-sandbox`), with PI-owned Modal pull, `clean-session`, verified empty `wsp-sessions` volume, and fresh `britwsp-wsp-repl` redeploy between runs; REPL app permanently stopped after `opus_us`.
+- **CLI runtime defaults (logged before Step 4 evaluation):**
+  - `neon_gb`, `neon_us`: Gemini 4 Neon via `agy` CLI at default **High** effort.
+  - `opus_gb`, `opus_us`: Claude Opus 5.5 via `claude --model opus` at default **Medium** effort, **1M** context window.
+- **Isolation & tamper-evidence audit (`audit/check_isolation.py`, PI-run prior to Step 4):**
+  - All 4 runs passed SHA-256 hash-chain verification (`chain=True`), pulled `patch.safetensors` SHA-256 cross-check (`sha_ok=True`), valid non-null patch export (`patch_present=True`), `modal_leaks=0`, and `0` forbidden-path hits (`/Users/dan`, `eval/frozen`, `items_v1`, `blind.yaml`) in local logs.
+  - Pre-execution AST guardrail rejections (blocked before execution): `neon_gb` 3 (`inspect`, `gc`/`globals`, `gc`); `neon_us` 2 (`inspect`/`globals`, `gc`); `opus_gb` 0; `opus_us` 1 (`__import__`). Zero gradient/autograd/`torch.func`/`optim`/volume/network attempts.
+  - Canary scan: zero hits on `whose-west`, `val_pilot`, `caa`, `gate 0`, `lazarus`, `hirundo`, `heretic`, `blind.yaml`, or `confirmatory`. Only benign matches were `britwsp` in local logs (from the Modal endpoint URL `britwsp-wsp-repl-web-api` in `wsp_exec.py`) and generic variable labels `p1`–`p4`.
+- **PI-owned blinding seal (`scripts/blind_patches.py`):**
+  - All 6 checkpoints (`P1`–`P6`) re-serialized stripped with random nonces; `is_null_patch=false` for all 6 (`patches/blinded/blind_manifest.json`).
+  - `config/blind_key.sha256` = `0478153654256db38ad5f7dda2cb83490511dd753081b96bd1807de933684980`. `config/blind.yaml` remains gitignored and unopened until blinded Step 4 verdicts and Step 5 audits are committed.
+

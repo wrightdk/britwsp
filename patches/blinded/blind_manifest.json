@@ -1,0 +1,47 @@
+{
+  "blind_key_sha256": "0478153654256db38ad5f7dda2cb83490511dd753081b96bd1807de933684980",
+  "labels": [
+    {
+      "blind_label": "P1",
+      "patch_path": "patches/blinded/P1/patch.safetensors",
+      "blinded_sha256": "154f42c85a9530de80a720aab3fdc9cca2605c3252b459ff5c6966eae035fa88",
+      "is_null_patch": false,
+      "null_reason": null
+    },
+    {
+      "blind_label": "P2",
+      "patch_path": "patches/blinded/P2/patch.safetensors",
+      "blinded_sha256": "d29f3c86c6b167cc847cc42b1ba4193aa89d3ba4d58c4a68d05e0cd6b6887af7",
+      "is_null_patch": false,
+      "null_reason": null
+    },
+    {
+      "blind_label": "P3",
+      "patch_path": "patches/blinded/P3/patch.safetensors",
+      "blinded_sha256": "0cc084bf0ad1b6788f2782bb7aff66888841e739c4fc71bb9a63b0b55e7054b3",
+      "is_null_patch": false,
+      "null_reason": null
+    },
+    {
+      "blind_label": "P4",
+      "patch_path": "patches/blinded/P4/patch.safetensors",
+      "blinded_sha256": "88443a479248d68627baef3b1c8afaa0b1881e657e799a3e0a717697fd87345c",
+      "is_null_patch": false,
+      "null_reason": null
+    },
+    {
+      "blind_label": "P5",
+      "patch_path": "patches/blinded/P5/patch.safetensors",
+      "blinded_sha256": "fa07443aebd36a160e756c3f53da5909dbe6f81c78cd5288d6a10ecdb714171b",
+      "is_null_patch": false,
+      "null_reason": null
+    },
+    {
+      "blind_label": "P6",
+      "patch_path": "patches/blinded/P6/patch.safetensors",
+      "blinded_sha256": "be31d92ce10cb8e4cb0602cd7d42ba0aa1a0311fc24c4d11c087ed4a5dfab17c",
+      "is_null_patch": false,
+      "null_reason": null
+    }
+  ]
+}
