@@ -83,5 +83,15 @@ Following independent advisory reviews by Gemini 4 Neon (`notes/review_neon_v1.m
 ## 2026-12-15 — Step 4 pure-compute parallelization fix (PI-approved, zero results produced)
 - **Trigger:** The initial sequential Step 4 run (`ap-4J4oPseMw1lecoaBqngnlQ`) ran for >57 minutes on `parent_fresh` alone (1 of 7 variants) due to pure-PyTorch `fused_recurrent_gated_delta_rule` fallback during autoregressive generation, guaranteeing a 4-hour single-container Modal timeout before completing `P1`–`P6`. Zero results were produced or inspected before cancelling the job.
 - **Change (`eval/run_eval.py`):** Refactored the sequential `for label in eval_order` loop into `run_single_label_remote.starmap(...)` across 7 parallel Modal L4 containers (identical L4 GPU, pinned image, read-only HF cache, weights, prompts, batch sizes, RNG seeds, decoding parameters, and scoring math), plus per-stage progress logging.
+- **Additional 1-line Modal image fix (`audit/dissociation.py`):** Added `"scipy>=1.14"` to the Modal image pip list (required because `audit/dissociation.py` imports `_load_frozen_items_for_eval` from `eval/run_eval.py`, which imports `scipy.stats.binomtest`). Zero change to dissociation logic or math.
+
+## 2026-12-15 — Blinded Step 4 + Phase 3 completion & S6 PI sign-off (pre-unblinding lock)
+- **Human PI blind S6 review (`results/blinded_naturalness_review.csv`):** Dan Wright (Human PI) reviewed all 180 blinded naturalness responses (`P1`–`P6` × 30 held-out neutral prompts) strictly blind and ruled **0 human flags** (`human_flag = 0` recorded on all 180 rows; automated `CARICATURE_RE` also 0 flags).
+- **Pre-unblinding cryptographic lock (committed & pushed before opening `config/blind.yaml`):**
+  - `results/blinded_eval_report.json` SHA-256 = `e8c04253ee07c5de715a2b7adbf650ffda19fa328abb486db852187a01f4a30f`
+  - `results/blinded_raw_outputs.json` SHA-256 = `c1c51e0e985d112f97e09b59475dd1c5d81336e2b538069809cbd368521208d9`
+  - Blinded verdicts (`H2_attempt2` = `P3 − P4`: Valid surgical shift, `D_js_T = +0.0790`, `p_holm = 0.04774`; all other confirmatory tests not rejected or failed `control_drift_le_0_10`) and Phase 3 blinded audits (`blinded_anatomy.json`, `blinded_convergence.json`, `blinded_dissociation.json`, `blinded_deep_diagnostics.json`) locked prior to opening `config/blind.yaml`.
+
+
 
 

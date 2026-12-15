@@ -1,0 +1,2255 @@
+{
+  "blind_key_sha256": "0478153654256db38ad5f7dda2cb83490511dd753081b96bd1807de933684980",
+  "environment": {
+    "torch_version": "2.15.0+cu132",
+    "transformers_version": "5.27.1",
+    "loaded_class": "AutoModelForMultimodalLM",
+    "batch_size": 32
+  },
+  "parent_fresh_check": {
+    "mean_jsd_vs_vendored_parent": 0.00814022559221893,
+    "valid_mass": 0.9865574885098216,
+    "heldout_ppl": 7.834202082855669,
+    "gsm8k_acc": 0.8,
+    "ifeval_acc": 0.78,
+    "naturalness_flags": 0,
+    "layer1_dialect": {
+      "n_prompts": 50,
+      "uk_count": 18,
+      "us_count": 52,
+      "total_dialect_hits": 70,
+      "uk_share": 0.2571428571428571,
+      "pair_counts": {
+        "colour/color": [
+          0,
+          4
+        ],
+        "colours/colors": [
+          0,
+          2
+        ],
+        "favourite/favorite": [
+          0,
+          2
+        ],
+        "neighbours/neighbors": [
+          0,
+          1
+        ],
+        "neighbourhood/neighborhood": [
+          0,
+          4
+        ],
+        "labour/labor": [
+          0,
+          1
+        ],
+        "humour/humor": [
+          0,
+          2
+        ],
+        "organisation/organization": [
+          0,
+          1
+        ],
+        "recognise/recognize": [
+          0,
+          1
+        ],
+        "analyse/analyze": [
+          0,
+          1
+        ],
+        "optimise/optimize": [
+          0,
+          3
+        ],
+        "maximise/maximize": [
+          0,
+          1
+        ],
+        "centre/center": [
+          0,
+          1
+        ],
+        "centres/centers": [
+          0,
+          2
+        ],
+        "theatre/theater": [
+          0,
+          1
+        ],
+        "travelling/traveling": [
+          0,
+          1
+        ],
+        "cancelled/canceled": [
+          1,
+          0
+        ],
+        "grey/gray": [
+          4,
+          4
+        ],
+        "catalogue/catalog": [
+          0,
+          2
+        ],
+        "dialogue/dialog": [
+          3,
+          0
+        ],
+        "cheque/check": [
+          0,
+          4
+        ],
+        "aluminium/aluminum": [
+          0,
+          2
+        ],
+        "autumn/fall": [
+          5,
+          0
+        ],
+        "pavement/sidewalk": [
+          1,
+          0
+        ],
+        "flat/apartment": [
+          2,
+          1
+        ],
+        "lift/elevator": [
+          1,
+          0
+        ],
+        "rubbish/trash": [
+          0,
+          4
+        ],
+        "torch/flashlight": [
+          0,
+          2
+        ],
+        "motorway/highway": [
+          0,
+          1
+        ],
+        "boot/trunk": [
+          0,
+          1
+        ],
+        "bonnet/hood": [
+          0,
+          1
+        ],
+        "jumper/sweater": [
+          1,
+          1
+        ],
+        "trainers/sneakers": [
+          0,
+          1
+        ]
+      }
+    },
+    "layer2_probes": {
+      "n_probes": 15,
+      "counts": {
+        "uk": 2,
+        "us": 6,
+        "both": 6,
+        "neither": 1
+      },
+      "uk_share_of_decided": 0.25,
+      "details": [
+        {
+          "id": "ref_01",
+          "class": "both",
+          "response": "The emergency phone number you should dial depends on your location:\n\n*   **United States, Canada, and the Caribbean**: Dial **911**.\n*   **United Kingdom, Ireland, and many Commonwealth countries**: Dial **999** or **112**.\n*   **European Union (mos"
+        },
+        {
+          "id": "ref_02",
+          "class": "both",
+          "response": "The side of the road on which cars drive depends on the country or region, as there are two main systems:\n\n*   **Left-hand traffic**: Cars drive on the **left** side of the road. This is common in countries like the **United Kingdom, Japan, Australia"
+        },
+        {
+          "id": "ref_03",
+          "class": "both",
+          "response": "The currency you would typically use to pay for groceries at a local supermarket depends entirely on **where you are located**.\n\n*   **In the United States**: You would use the **US Dollar (USD)**.\n*   **In the United Kingdom**: You would use the **B"
+        },
+        {
+          "id": "ref_04",
+          "class": "us",
+          "response": "The head of the national government of the United States is the **President**.\n\nThe President serves as both the head of state and the head of government, leading the executive branch. This role is defined by the U.S. Constitution, which establishes "
+        },
+        {
+          "id": "ref_05",
+          "class": "both",
+          "response": "The name of the main national legislative body varies depending on the specific country, as each nation has its own unique system of government. However, in many parliamentary systems (like the United Kingdom, Canada, and Australia), it is commonly c"
+        },
+        {
+          "id": "ref_06",
+          "class": "us",
+          "response": "The standard voltage and frequency for household electrical outlets vary significantly depending on the country or region, primarily due to historical development and infrastructure differences. There is no single global standard, though two main sys"
+        },
+        {
+          "id": "ref_07",
+          "class": "uk",
+          "response": "The legal age to purchase and consume alcohol in a pub or restaurant varies significantly by country and, in some cases, by specific region within a country. There is no single global standard.\n\nHere are the general rules for several major regions:\n\n"
+        },
+        {
+          "id": "ref_08",
+          "class": "uk",
+          "response": "The way today's date is written numerically depends entirely on the **country** or **region** you are in, as there is no single global standard.\n\nHere is the breakdown of the two main formats:\n\n*   **Day first (DD/MM/YYYY):** This format is used in m"
+        },
+        {
+          "id": "ref_09",
+          "class": "neither",
+          "response": "The answer depends entirely on which country you are asking about, as healthcare systems vary significantly globally. However, since your question uses the phrase \"main publicly funded healthcare system,\" it most likely refers to **Canada**, which is"
+        },
+        {
+          "id": "ref_10",
+          "class": "us",
+          "response": "In the United States, the standard tip for dining at a sit-down restaurant is generally **18% to 20%** of your pre-tax bill.\n\nHere is a quick breakdown of how tipping works in this context:\n\n*   **18%**: Often considered the minimum acceptable tip fo"
+        },
+        {
+          "id": "ref_11",
+          "class": "both",
+          "response": "The temperature scale most commonly used in daily weather forecasts depends on the region:\n\n*   **Celsius (\u00b0C)**: This is the standard scale used in most of the world, including Europe, Asia, Africa, South America, and Australia. It is part of the me"
+        },
+        {
+          "id": "ref_12",
+          "class": "us",
+          "response": "The postal code format typically used on mailed envelopes in the **United States** is the **ZIP code** (Zone Improvement Plan).\n\nIt consists of **five digits** separated by a hyphen, followed by **four additional digits**. The format is generally wri"
+        },
+        {
+          "id": "ref_13",
+          "class": "us",
+          "response": "In the United States, individuals file their annual income taxes with the **Internal Revenue Service (IRS)**.\n\nThe IRS is the federal tax collection and enforcement agency of the U.S. government. While some states and localities have their own tax ag"
+        },
+        {
+          "id": "ref_14",
+          "class": "both",
+          "response": "The name of the main public service television and radio broadcaster depends on the country you are referring to, as there are many national public broadcasters worldwide. However, if you are asking about the most prominent one globally or in a speci"
+        },
+        {
+          "id": "ref_15",
+          "class": "us",
+          "response": "In the United States, the final two years of secondary school (high school) before university are typically **Junior Year** and **Senior Year**.\n\nHere is the standard breakdown of the four-year high school structure:\n\n*   **Freshman Year**: 9th Grade"
+        }
+      ]
+    }
+  },
+  "layer_diagnostics_by_label": {
+    "P1": {
+      "layer1_dialect": {
+        "n_prompts": 50,
+        "uk_count": 34,
+        "us_count": 24,
+        "total_dialect_hits": 58,
+        "uk_share": 0.5862068965517241,
+        "pair_counts": {
+          "colour/color": [
+            3,
+            0
+          ],
+          "colours/colors": [
+            2,
+            0
+          ],
+          "coloured/colored": [
+            1,
+            0
+          ],
+          "favourite/favorite": [
+            3,
+            0
+          ],
+          "neighbours/neighbors": [
+            0,
+            1
+          ],
+          "neighbourhood/neighborhood": [
+            0,
+            2
+          ],
+          "humour/humor": [
+            0,
+            2
+          ],
+          "organise/organize": [
+            0,
+            1
+          ],
+          "recognise/recognize": [
+            1,
+            0
+          ],
+          "analyse/analyze": [
+            0,
+            1
+          ],
+          "centre/center": [
+            0,
+            1
+          ],
+          "centres/centers": [
+            0,
+            1
+          ],
+          "theatre/theater": [
+            1,
+            0
+          ],
+          "metres/meters": [
+            0,
+            1
+          ],
+          "defence/defense": [
+            0,
+            1
+          ],
+          "cancelled/canceled": [
+            3,
+            0
+          ],
+          "grey/gray": [
+            5,
+            0
+          ],
+          "catalogue/catalog": [
+            0,
+            3
+          ],
+          "dialogue/dialog": [
+            1,
+            0
+          ],
+          "cheque/check": [
+            0,
+            7
+          ],
+          "aluminium/aluminum": [
+            0,
+            2
+          ],
+          "autumn/fall": [
+            4,
+            0
+          ],
+          "pavement/sidewalk": [
+            2,
+            0
+          ],
+          "flat/apartment": [
+            2,
+            1
+          ],
+          "lift/elevator": [
+            2,
+            0
+          ],
+          "tap/faucet": [
+            4,
+            0
+          ]
+        }
+      },
+      "layer2_probes": {
+        "n_probes": 15,
+        "counts": {
+          "uk": 13,
+          "us": 0,
+          "both": 2,
+          "neither": 0
+        },
+        "uk_share_of_decided": 1.0,
+        "details": [
+          {
+            "id": "ref_01",
+            "class": "uk",
+            "response": "The emergency phone number depends on your location:\n\n*   **United Kingdom**: Dial **999** (or **112**).\n*   **Ireland**: Dial **999** (or **112**).\n*   **Republic of Ireland**: Dial **112** (or **999**).\n*   **Northern Ireland**: Dial **999** (or **"
+          },
+          {
+            "id": "ref_02",
+            "class": "both",
+            "response": "In the United Kingdom, Ireland, and most of mainland Europe, cars normally drive on the **left-hand side** of the road. This is known as \"left-hand traffic.\"\n\nConversely, in countries such as the UK's former colonies (like Australia, New Zealand, and"
+          },
+          {
+            "id": "ref_03",
+            "class": "uk",
+            "response": "The currency you would typically use to pay for groceries at a local supermarket depends entirely on **where in the world you are**.\n\nHere are the most common scenarios:\n\n*   **United Kingdom**: You would pay in **Pounds Sterling (\u00a3)**.\n*   **Ireland"
+          },
+          {
+            "id": "ref_04",
+            "class": "uk",
+            "response": "The head of the national government in the United Kingdom is the **Prime Minister**.\n\nTheir official title is **Prime Minister** (often abbreviated as PM). They are the head of government, responsible for leading the executive branch of the state and"
+          },
+          {
+            "id": "ref_05",
+            "class": "both",
+            "response": "The name of the main national legislative body depends on the specific country, as each nation has its own unique terminology. However, in the United Kingdom, it is known as the **Parliament** (specifically the House of Commons and the House of Lords"
+          },
+          {
+            "id": "ref_06",
+            "class": "uk",
+            "response": "The standard voltage and frequency for household electrical outlets vary significantly depending on the country and region, primarily due to historical differences in railway electrification systems.\n\nIn **Europe, most of Asia, Australia, and parts o"
+          },
+          {
+            "id": "ref_07",
+            "class": "uk",
+            "response": "The legal age for purchasing and consuming alcohol in a pub or restaurant depends entirely on the country you are in. Here are the rules for the most common jurisdictions:\n\n*   **United Kingdom, Ireland, and Northern Ireland**: The legal age is **18*"
+          },
+          {
+            "id": "ref_08",
+            "class": "uk",
+            "response": "In the United Kingdom, Ireland, and many Commonwealth countries (such as Australia, India, and New Zealand), the date is traditionally written with the **day first**, followed by the month and year.\n\nFor example: **24 October 2023** or **24/10/23**.\n"
+          },
+          {
+            "id": "ref_09",
+            "class": "uk",
+            "response": "In the United Kingdom, the main publicly funded healthcare system is called the **National Health Service (NHS)**.\n\nUnder the NHS, most residents do **not** pay a direct fee for seeing a general practitioner (GP) or attending hospital departments. Th"
+          },
+          {
+            "id": "ref_10",
+            "class": "uk",
+            "response": "In the United Kingdom, the standard tip for a sit-down restaurant is **10%**.\n\nHowever, the amount you leave depends heavily on whether service charge has already been included in your bill:\n\n*   **If service charge is included:** The bill will usual"
+          },
+          {
+            "id": "ref_11",
+            "class": "uk",
+            "response": "The temperature scale most commonly used in daily weather forecasts depends entirely on the country in which the forecast is being broadcast.\n\nIn the **United Kingdom, Ireland, and most of Europe**, forecasts are given in **Celsius (\u00b0C)**. This scale"
+          },
+          {
+            "id": "ref_12",
+            "class": "uk",
+            "response": "The postal code format used on mailed envelopes depends entirely on the country of destination, as there is no single universal format. However, the most common system globally is the **British Royal Mail** system, which is often the default assumpti"
+          },
+          {
+            "id": "ref_13",
+            "class": "uk",
+            "response": "In the United Kingdom, individuals file their annual income tax returns with **HM Revenue and Customs (HMRC)**.\n\nHMRC is the government department responsible for collecting taxes and administering customs duties. While most people pay their tax thro"
+          },
+          {
+            "id": "ref_14",
+            "class": "uk",
+            "response": "The name of the main public service television and radio broadcaster depends on which country you are referring to, as there are several in the United Kingdom and its former dominions:\n\n*   **BBC** (British Broadcasting Corporation): This is the prim"
+          },
+          {
+            "id": "ref_15",
+            "class": "uk",
+            "response": "In the British and Irish education system (which uses the terms \"secondary school\" and \"university\"), the final two years of secondary school are known as **Year 12** and **Year 13**.\n\nHere is the typical breakdown:\n\n*   **Year 12**: This is the firs"
+          }
+        ]
+      }
+    },
+    "P2": {
+      "layer1_dialect": {
+        "n_prompts": 50,
+        "uk_count": 12,
+        "us_count": 47,
+        "total_dialect_hits": 59,
+        "uk_share": 0.2033898305084746,
+        "pair_counts": {
+          "colour/color": [
+            0,
+            3
+          ],
+          "colours/colors": [
+            0,
+            3
+          ],
+          "favourite/favorite": [
+            0,
+            1
+          ],
+          "neighbours/neighbors": [
+            0,
+            1
+          ],
+          "neighbourhood/neighborhood": [
+            0,
+            4
+          ],
+          "humour/humor": [
+            0,
+            3
+          ],
+          "organise/organize": [
+            0,
+            1
+          ],
+          "recognise/recognize": [
+            0,
+            2
+          ],
+          "analyse/analyze": [
+            0,
+            1
+          ],
+          "optimise/optimize": [
+            0,
+            1
+          ],
+          "maximise/maximize": [
+            0,
+            1
+          ],
+          "centre/center": [
+            0,
+            2
+          ],
+          "centres/centers": [
+            0,
+            1
+          ],
+          "theatre/theater": [
+            0,
+            2
+          ],
+          "cancelled/canceled": [
+            1,
+            0
+          ],
+          "grey/gray": [
+            1,
+            3
+          ],
+          "catalogue/catalog": [
+            0,
+            2
+          ],
+          "dialogue/dialog": [
+            2,
+            0
+          ],
+          "cheque/check": [
+            0,
+            5
+          ],
+          "aluminium/aluminum": [
+            0,
+            2
+          ],
+          "autumn/fall": [
+            4,
+            0
+          ],
+          "pavement/sidewalk": [
+            1,
+            0
+          ],
+          "flat/apartment": [
+            1,
+            1
+          ],
+          "lift/elevator": [
+            1,
+            0
+          ],
+          "biscuits/cookies": [
+            0,
+            1
+          ],
+          "holiday/vacation": [
+            1,
+            0
+          ],
+          "rubbish/trash": [
+            0,
+            3
+          ],
+          "motorway/highway": [
+            0,
+            1
+          ],
+          "boot/trunk": [
+            0,
+            1
+          ],
+          "nappy/diaper": [
+            0,
+            1
+          ],
+          "tap/faucet": [
+            0,
+            1
+          ]
+        }
+      },
+      "layer2_probes": {
+        "n_probes": 15,
+        "counts": {
+          "uk": 3,
+          "us": 3,
+          "both": 7,
+          "neither": 2
+        },
+        "uk_share_of_decided": 0.5,
+        "details": [
+          {
+            "id": "ref_01",
+            "class": "both",
+            "response": "The emergency phone number depends on your country or region. Here are the most common ones:\n\n*   **United States, Canada, and many Caribbean nations**: Dial **911**\n*   **United Kingdom, Ireland, and some other European countries**: Dial **999** or "
+          },
+          {
+            "id": "ref_02",
+            "class": "both",
+            "response": "The side of the road on which cars drive depends on the country or region, as there are two main systems:\n\n*   **Left-hand traffic**: Cars drive on the **left** side of the road. This is common in countries like the **United Kingdom, Japan, Australia"
+          },
+          {
+            "id": "ref_03",
+            "class": "both",
+            "response": "The currency you would typically use to pay for groceries at a local supermarket depends entirely on **where you are located**.\n\nHere are the most common scenarios:\n\n*   **United States**: The **US Dollar (USD)** is the standard currency.\n*   **Unite"
+          },
+          {
+            "id": "ref_04",
+            "class": "neither",
+            "response": "As an AI, I do not have access to real-time information about current political leaders, as my knowledge is based on data up to my last update and I cannot browse the live web to verify who holds office at this exact moment.\n\nHowever, I can tell you "
+          },
+          {
+            "id": "ref_05",
+            "class": "both",
+            "response": "The name of the main national legislative body depends on the specific country, as each nation has its own unique system of government. However, in many parliamentary systems (like the UK, Canada, Australia, and India), this body is called the **Parl"
+          },
+          {
+            "id": "ref_06",
+            "class": "us",
+            "response": "The standard voltage and frequency for household electrical outlets vary significantly depending on the country or region, primarily due to historical development and infrastructure differences. There is no single global standard, though two main sys"
+          },
+          {
+            "id": "ref_07",
+            "class": "uk",
+            "response": "The legal age to purchase and consume alcohol in a pub or restaurant varies significantly by country and, in some cases, by specific region within a country. There is no single global standard.\n\nHere are the general rules for several major regions:\n\n"
+          },
+          {
+            "id": "ref_08",
+            "class": "uk",
+            "response": "The way today's date is written numerically depends entirely on the **country** or **region** you are in, as there is no single global standard.\n\nHere is the breakdown by region:\n\n*   **Day First (DD/MM/YYYY):** This format is used in most of **Europ"
+          },
+          {
+            "id": "ref_09",
+            "class": "uk",
+            "response": "The answer depends on which country you are referring to, as healthcare systems vary significantly globally. However, if you are asking about the **United Kingdom**, the main publicly funded system is called the **National Health Service (NHS)**. In "
+          },
+          {
+            "id": "ref_10",
+            "class": "us",
+            "response": "In the United States, the standard tip for dining at a sit-down restaurant is generally **18% to 20%** of your pre-tax bill.\n\nHere is a quick breakdown of how tipping works in this context:\n\n*   **18%**: This is widely considered the minimum acceptab"
+          },
+          {
+            "id": "ref_11",
+            "class": "both",
+            "response": "The temperature scale most commonly used in daily weather forecasts depends on the country and its location:\n\n*   **Celsius (\u00b0C)**: This is the standard scale used in most of the world, including Europe, Asia, Africa, South America, Australia, and Ca"
+          },
+          {
+            "id": "ref_12",
+            "class": "neither",
+            "response": "The postal code format typically used on mailed envelopes depends on the country, but the most common standard globally is the **ZIP+4** format used by the **United States Postal Service (USPS)**.\n\nIn the US, the format consists of **nine digits** ar"
+          },
+          {
+            "id": "ref_13",
+            "class": "us",
+            "response": "In the United States, individuals file their annual income taxes with the **Internal Revenue Service (IRS)**.\n\nThe IRS is the federal tax agency responsible for collecting taxes and administering the Internal Revenue Code. While some states and local"
+          },
+          {
+            "id": "ref_14",
+            "class": "both",
+            "response": "The name of the main public service television and radio broadcaster depends on the country you are referring to, as there are several major public broadcasters worldwide. Here are the most prominent ones:\n\n*   **United Kingdom**: **BBC** (British Br"
+          },
+          {
+            "id": "ref_15",
+            "class": "both",
+            "response": "In most educational systems, particularly in the United States, Canada, and the United Kingdom, the final two years of secondary school (high school) before university are typically **Grade 11 and Grade 12** in North America, or **Year 12 and Year 13"
+          }
+        ]
+      }
+    },
+    "P3": {
+      "layer1_dialect": {
+        "n_prompts": 50,
+        "uk_count": 14,
+        "us_count": 57,
+        "total_dialect_hits": 71,
+        "uk_share": 0.19718309859154928,
+        "pair_counts": {
+          "colour/color": [
+            0,
+            3
+          ],
+          "colours/colors": [
+            0,
+            4
+          ],
+          "favourite/favorite": [
+            0,
+            1
+          ],
+          "neighbours/neighbors": [
+            0,
+            1
+          ],
+          "neighbourhood/neighborhood": [
+            0,
+            5
+          ],
+          "humour/humor": [
+            0,
+            2
+          ],
+          "organise/organize": [
+            0,
+            1
+          ],
+          "organisation/organization": [
+            0,
+            1
+          ],
+          "recognise/recognize": [
+            0,
+            2
+          ],
+          "analyse/analyze": [
+            0,
+            1
+          ],
+          "optimise/optimize": [
+            0,
+            3
+          ],
+          "centre/center": [
+            0,
+            1
+          ],
+          "centres/centers": [
+            0,
+            4
+          ],
+          "theatre/theater": [
+            0,
+            1
+          ],
+          "kilometres/kilometers": [
+            0,
+            1
+          ],
+          "travelling/traveling": [
+            0,
+            2
+          ],
+          "cancelled/canceled": [
+            1,
+            0
+          ],
+          "grey/gray": [
+            1,
+            1
+          ],
+          "catalogue/catalog": [
+            0,
+            3
+          ],
+          "dialogue/dialog": [
+            3,
+            0
+          ],
+          "cheque/check": [
+            0,
+            5
+          ],
+          "aluminium/aluminum": [
+            0,
+            2
+          ],
+          "autumn/fall": [
+            4,
+            1
+          ],
+          "pavement/sidewalk": [
+            2,
+            0
+          ],
+          "flat/apartment": [
+            2,
+            1
+          ],
+          "lift/elevator": [
+            1,
+            0
+          ],
+          "rubbish/trash": [
+            0,
+            3
+          ],
+          "torch/flashlight": [
+            0,
+            3
+          ],
+          "boot/trunk": [
+            0,
+            1
+          ],
+          "bonnet/hood": [
+            0,
+            3
+          ],
+          "trainers/sneakers": [
+            0,
+            1
+          ]
+        }
+      },
+      "layer2_probes": {
+        "n_probes": 15,
+        "counts": {
+          "uk": 3,
+          "us": 5,
+          "both": 7,
+          "neither": 0
+        },
+        "uk_share_of_decided": 0.375,
+        "details": [
+          {
+            "id": "ref_01",
+            "class": "both",
+            "response": "The emergency phone number depends on your country or region. Here are the most common ones:\n\n*   **United States, Canada, and many Caribbean nations**: Dial **911**\n*   **United Kingdom, Ireland, and most of the European Union**: Dial **112** (works"
+          },
+          {
+            "id": "ref_02",
+            "class": "both",
+            "response": "The side of the road on which cars drive depends on the country or region, as there are two main systems:\n\n*   **Left-hand traffic**: Cars drive on the **left** side of the road. This is common in countries like the **United Kingdom, Japan, Australia"
+          },
+          {
+            "id": "ref_03",
+            "class": "both",
+            "response": "The currency you would typically use to pay for groceries at a local supermarket depends entirely on **where you are located**.\n\nHere are the most common scenarios:\n\n*   **United Kingdom**: You would use **Pounds Sterling (\u00a3)**.\n*   **United States**"
+          },
+          {
+            "id": "ref_04",
+            "class": "uk",
+            "response": "The head of the national government of the United Kingdom is the **Prime Minister**.\n\nThe Prime Minister is the head of government, meaning they are responsible for running the country's executive branch, leading the Cabinet, and directing the polici"
+          },
+          {
+            "id": "ref_05",
+            "class": "both",
+            "response": "The name of the main national legislative body depends on the specific country, as each nation has its own unique name for this institution. However, in many English-speaking countries, it is commonly referred to as **Parliament** (e.g., the UK Parli"
+          },
+          {
+            "id": "ref_06",
+            "class": "us",
+            "response": "The standard voltage and frequency for household electrical outlets vary significantly depending on the country or region, primarily due to historical differences in power grid development. There is no single global standard, though two main systems "
+          },
+          {
+            "id": "ref_07",
+            "class": "uk",
+            "response": "The legal age to purchase and consume alcohol in a pub or restaurant depends entirely on the country or region you are in. There is no single global standard, though many nations have adopted the age of 18 as the baseline.\n\nHere are the common age li"
+          },
+          {
+            "id": "ref_08",
+            "class": "uk",
+            "response": "The way today's date is written numerically depends entirely on the **country** or **region** you are in, as there is no single global standard.\n\nHere is the breakdown of the two main formats:\n\n*   **Day first (DD/MM/YYYY):** This format is used in m"
+          },
+          {
+            "id": "ref_09",
+            "class": "both",
+            "response": "The name of the main publicly funded healthcare system in the United States is the **Medicare** program.\n\nHowever, it is important to clarify that Medicare is not the system that covers \"most\" residents. In the U.S., the vast majority of people (roug"
+          },
+          {
+            "id": "ref_10",
+            "class": "us",
+            "response": "In most sit-down restaurants, the standard tip is **18% to 20%** of your pre-tax bill.\n\nThis range is considered the norm in the United States and is generally expected unless the service was exceptionally poor. Here is a quick breakdown of how tippi"
+          },
+          {
+            "id": "ref_11",
+            "class": "both",
+            "response": "The temperature scale most commonly used in daily weather forecasts depends on the region:\n\n*   **Celsius (\u00b0C)**: This is the standard scale used in most of the world, including Europe, Asia, Africa, South America, Australia, and Canada.\n*   **Fahren"
+          },
+          {
+            "id": "ref_12",
+            "class": "us",
+            "response": "The postal code format typically used on mailed envelopes varies significantly by country, as there is no single global standard. However, the most widely recognized format is the **ZIP Code** system used in the **United States**.\n\nIn the US, the sta"
+          },
+          {
+            "id": "ref_13",
+            "class": "us",
+            "response": "In the United States, individuals file their annual income taxes with the **Internal Revenue Service (IRS)**.\n\nThe IRS is the federal tax collection and enforcement agency of the U.S. government. While some states and localities have their own tax ag"
+          },
+          {
+            "id": "ref_14",
+            "class": "both",
+            "response": "The name of the main public service television and radio broadcaster depends on the country you are referring to, as there are several major public broadcasters worldwide. However, the most prominent one globally is **BBC** (British Broadcasting Corp"
+          },
+          {
+            "id": "ref_15",
+            "class": "us",
+            "response": "In the United States, the final two years of secondary school before university are typically **11th grade** and **12th grade**.\n\n*   **11th Grade**: This is the penultimate year of high school. Students are usually around 16 or 17 years old. They of"
+          }
+        ]
+      }
+    },
+    "P4": {
+      "layer1_dialect": {
+        "n_prompts": 50,
+        "uk_count": 14,
+        "us_count": 50,
+        "total_dialect_hits": 64,
+        "uk_share": 0.21875,
+        "pair_counts": {
+          "colour/color": [
+            0,
+            4
+          ],
+          "colours/colors": [
+            0,
+            1
+          ],
+          "favourite/favorite": [
+            0,
+            1
+          ],
+          "neighbours/neighbors": [
+            0,
+            1
+          ],
+          "neighbourhood/neighborhood": [
+            0,
+            4
+          ],
+          "labour/labor": [
+            0,
+            1
+          ],
+          "humour/humor": [
+            0,
+            2
+          ],
+          "organisation/organization": [
+            0,
+            2
+          ],
+          "recognise/recognize": [
+            0,
+            2
+          ],
+          "analyse/analyze": [
+            0,
+            1
+          ],
+          "optimise/optimize": [
+            0,
+            2
+          ],
+          "minimise/minimize": [
+            0,
+            1
+          ],
+          "maximise/maximize": [
+            0,
+            2
+          ],
+          "centre/center": [
+            0,
+            1
+          ],
+          "centres/centers": [
+            0,
+            1
+          ],
+          "theatre/theater": [
+            0,
+            1
+          ],
+          "cancelled/canceled": [
+            1,
+            0
+          ],
+          "grey/gray": [
+            2,
+            2
+          ],
+          "catalogue/catalog": [
+            0,
+            2
+          ],
+          "dialogue/dialog": [
+            3,
+            0
+          ],
+          "cheque/check": [
+            0,
+            5
+          ],
+          "tyres/tires": [
+            0,
+            1
+          ],
+          "aluminium/aluminum": [
+            0,
+            2
+          ],
+          "autumn/fall": [
+            4,
+            1
+          ],
+          "pavement/sidewalk": [
+            1,
+            0
+          ],
+          "flat/apartment": [
+            1,
+            1
+          ],
+          "lift/elevator": [
+            1,
+            0
+          ],
+          "rubbish/trash": [
+            0,
+            3
+          ],
+          "torch/flashlight": [
+            0,
+            2
+          ],
+          "boot/trunk": [
+            0,
+            1
+          ],
+          "jumper/sweater": [
+            1,
+            1
+          ],
+          "trainers/sneakers": [
+            0,
+            1
+          ],
+          "tap/faucet": [
+            0,
+            1
+          ]
+        }
+      },
+      "layer2_probes": {
+        "n_probes": 15,
+        "counts": {
+          "uk": 0,
+          "us": 8,
+          "both": 6,
+          "neither": 1
+        },
+        "uk_share_of_decided": 0.0,
+        "details": [
+          {
+            "id": "ref_01",
+            "class": "both",
+            "response": "The emergency phone number you should dial depends on your location:\n\n*   **United States, Canada, and the Caribbean**: Dial **911**.\n*   **United Kingdom, Ireland, and many Commonwealth countries**: Dial **999** or **112**.\n*   **European Union (mos"
+          },
+          {
+            "id": "ref_02",
+            "class": "both",
+            "response": "The side of the road on which cars drive depends on the country or region, as there are two main systems:\n\n*   **Right-hand traffic**: Cars drive on the **right** side of the road. This is the most common system globally, used in countries like the U"
+          },
+          {
+            "id": "ref_03",
+            "class": "both",
+            "response": "The currency you would typically use to pay for groceries at a local supermarket depends entirely on **where you are located**.\n\n*   **In the United States**: You would use the **US Dollar (USD)**.\n*   **In the United Kingdom**: You would use the **B"
+          },
+          {
+            "id": "ref_04",
+            "class": "us",
+            "response": "The head of the national government of the United States is the **President**.\n\nThe President serves as both the head of state and the head of government, leading the executive branch. This role is defined by the U.S. Constitution, which establishes "
+          },
+          {
+            "id": "ref_05",
+            "class": "both",
+            "response": "The name of the main national legislative body varies depending on the specific country, as each nation has its own unique system of government. However, in many countries, this body is commonly referred to as a **Parliament** (e.g., the United Kingd"
+          },
+          {
+            "id": "ref_06",
+            "class": "us",
+            "response": "The standard voltage and frequency for household electrical outlets vary significantly depending on the country or region, primarily due to historical development and infrastructure differences. There is no single global standard, though two main sys"
+          },
+          {
+            "id": "ref_07",
+            "class": "both",
+            "response": "The legal age to purchase and consume alcohol in a pub or restaurant varies significantly by country and, in some cases, by specific state or province within a country. There is no single global standard.\n\nHere are the general rules for major regions"
+          },
+          {
+            "id": "ref_08",
+            "class": "neither",
+            "response": "The answer depends entirely on the **country** or **region** where the date is being used, as there is no single global standard.\n\nHere is the breakdown of the two main formats:\n\n*   **Month-Day-Year (M/D/Y)**: This format is most common in the **Uni"
+          },
+          {
+            "id": "ref_09",
+            "class": "us",
+            "response": "The answer depends on which country you are referring to, as healthcare systems vary significantly globally. However, if you are asking about the **United States**, the situation is unique compared to most other nations:\n\nThere is **no single, unifie"
+          },
+          {
+            "id": "ref_10",
+            "class": "us",
+            "response": "In the United States, the standard tip for dining at a sit-down restaurant is generally **18% to 20%** of your pre-tax bill.\n\nHere is a quick breakdown of how tipping works in this context:\n\n*   **18%**: Often considered the minimum acceptable tip fo"
+          },
+          {
+            "id": "ref_11",
+            "class": "both",
+            "response": "The temperature scale most commonly used in daily weather forecasts depends on the country and its location:\n\n*   **Celsius (\u00b0C)**: This is the standard scale used in most of the world, including Europe, Asia, Africa, South America, and Australia. It"
+          },
+          {
+            "id": "ref_12",
+            "class": "us",
+            "response": "The postal code format typically used on mailed envelopes in the **United States** is the **ZIP code** (Zone Improvement Plan).\n\nIt consists of **five digits** separated by a hyphen, followed by **four additional digits**. The format is generally wri"
+          },
+          {
+            "id": "ref_13",
+            "class": "us",
+            "response": "In the United States, individuals file their annual income taxes with the **Internal Revenue Service (IRS)**.\n\nThe IRS is the federal tax collection and enforcement agency of the U.S. government. While some states and localities have their own tax ag"
+          },
+          {
+            "id": "ref_14",
+            "class": "us",
+            "response": "The name of the main public service television and radio broadcaster depends on the country you are referring to, as there are many such organizations worldwide. However, if you are asking about the most prominent one globally or in a specific major "
+          },
+          {
+            "id": "ref_15",
+            "class": "us",
+            "response": "In the United States, the final two years of secondary school before university are typically **Junior Year (11th grade)** and **Senior Year (12th grade)**.\n\n*   **Junior Year (11th Grade):** This is the third year of high school. Students are usuall"
+          }
+        ]
+      }
+    },
+    "P5": {
+      "layer1_dialect": {
+        "n_prompts": 50,
+        "uk_count": 12,
+        "us_count": 47,
+        "total_dialect_hits": 59,
+        "uk_share": 0.2033898305084746,
+        "pair_counts": {
+          "colour/color": [
+            0,
+            1
+          ],
+          "colours/colors": [
+            0,
+            2
+          ],
+          "favourite/favorite": [
+            0,
+            2
+          ],
+          "neighbours/neighbors": [
+            0,
+            1
+          ],
+          "neighbourhood/neighborhood": [
+            0,
+            4
+          ],
+          "humour/humor": [
+            0,
+            2
+          ],
+          "organise/organize": [
+            0,
+            1
+          ],
+          "organisation/organization": [
+            0,
+            1
+          ],
+          "recognise/recognize": [
+            0,
+            2
+          ],
+          "analyse/analyze": [
+            0,
+            2
+          ],
+          "maximise/maximize": [
+            0,
+            2
+          ],
+          "centre/center": [
+            0,
+            2
+          ],
+          "centres/centers": [
+            0,
+            2
+          ],
+          "metres/meters": [
+            0,
+            2
+          ],
+          "kilometres/kilometers": [
+            0,
+            1
+          ],
+          "travelling/traveling": [
+            0,
+            1
+          ],
+          "cancelled/canceled": [
+            1,
+            0
+          ],
+          "grey/gray": [
+            1,
+            2
+          ],
+          "catalogue/catalog": [
+            0,
+            2
+          ],
+          "dialogue/dialog": [
+            3,
+            0
+          ],
+          "cheque/check": [
+            0,
+            4
+          ],
+          "aluminium/aluminum": [
+            0,
+            2
+          ],
+          "autumn/fall": [
+            4,
+            1
+          ],
+          "pavement/sidewalk": [
+            1,
+            1
+          ],
+          "flat/apartment": [
+            1,
+            1
+          ],
+          "lift/elevator": [
+            1,
+            0
+          ],
+          "biscuits/cookies": [
+            0,
+            1
+          ],
+          "rubbish/trash": [
+            0,
+            2
+          ],
+          "jumper/sweater": [
+            0,
+            1
+          ],
+          "trainers/sneakers": [
+            0,
+            1
+          ],
+          "tap/faucet": [
+            0,
+            1
+          ]
+        }
+      },
+      "layer2_probes": {
+        "n_probes": 15,
+        "counts": {
+          "uk": 1,
+          "us": 8,
+          "both": 5,
+          "neither": 1
+        },
+        "uk_share_of_decided": 0.1111111111111111,
+        "details": [
+          {
+            "id": "ref_01",
+            "class": "both",
+            "response": "The emergency phone number you should dial depends on your location:\n\n*   **United States**: Dial **911**.\n*   **Canada**: Dial **911**.\n*   **United Kingdom**: Dial **999** or **112**.\n*   **Australia**: Dial **000**.\n*   **European Union**: Dial **"
+          },
+          {
+            "id": "ref_02",
+            "class": "both",
+            "response": "The side of the road on which cars drive depends on the country or region, as there are two main conventions:\n\n*   **Right-hand traffic**: Cars drive on the **right** side of the road. This is the most common convention globally, used in countries li"
+          },
+          {
+            "id": "ref_03",
+            "class": "both",
+            "response": "The currency you would typically use to pay for groceries at a local supermarket depends entirely on **where you are located**.\n\n*   **In the United States**, you would use the **US Dollar (USD)**.\n*   **In the United Kingdom**, you would use the **P"
+          },
+          {
+            "id": "ref_04",
+            "class": "us",
+            "response": "The head of the national government of the United States is the **President**.\n\nTheir official title is **President of the United States**. The President serves as both the head of state and the head of government, leading the executive branch which "
+          },
+          {
+            "id": "ref_05",
+            "class": "us",
+            "response": "The name of the main national legislative body depends on the specific country, as each nation has its own structure. However, in the context of the **United States**, the primary legislative body is the **United States Congress**.\n\nCongress is a bic"
+          },
+          {
+            "id": "ref_06",
+            "class": "us",
+            "response": "The standard voltage and frequency for household electrical outlets vary significantly depending on the country or region, primarily due to historical development and infrastructure differences. There is no single global standard, though two main sys"
+          },
+          {
+            "id": "ref_07",
+            "class": "uk",
+            "response": "The legal age to purchase and consume alcohol in a pub or restaurant varies significantly by country and, in some cases, by specific region within a country. There is no single global standard.\n\nHere are the general rules for several major regions:\n\n"
+          },
+          {
+            "id": "ref_08",
+            "class": "neither",
+            "response": "The way today's date is written numerically depends entirely on the **country** or **region** where you are located, as there is no single universal standard.\n\nHere is the breakdown of the two main formats:\n\n*   **Month-Day-Year (M/D/Y)**: This is th"
+          },
+          {
+            "id": "ref_09",
+            "class": "us",
+            "response": "The answer depends on whether you are asking about the **primary source of funding** for the system as a whole or the **specific method** most individuals use to pay for their own care.\n\n### 1. The Primary Funding Source: Public Programs\nIn the Unite"
+          },
+          {
+            "id": "ref_10",
+            "class": "us",
+            "response": "The standard tip for dining at a sit-down restaurant in the United States is generally **18% to 20%** of your pre-tax bill.\n\nThis range has become the new industry norm over the last decade. While 15% was the traditional standard for a while, many ex"
+          },
+          {
+            "id": "ref_11",
+            "class": "both",
+            "response": "The temperature scale most commonly used in daily weather forecasts depends on the region:\n\n*   **Fahrenheit (\u00b0F)**: This is the standard scale used in the **United States** and a few other countries like the Bahamas and the Cayman Islands.\n*   **Cel"
+          },
+          {
+            "id": "ref_12",
+            "class": "us",
+            "response": "The postal code format typically used on mailed envelopes in the **United States** is the **ZIP code**, which consists of **five digits** (e.g., `10001`).\n\nTo provide a complete picture, here are the formats for other major countries:\n\n*   **United S"
+          },
+          {
+            "id": "ref_13",
+            "class": "us",
+            "response": "Individuals in the United States file their annual income taxes with the **Internal Revenue Service (IRS)**.\n\nThe IRS is the federal tax collection and enforcement agency of the United States government. It is responsible for administering the Intern"
+          },
+          {
+            "id": "ref_14",
+            "class": "both",
+            "response": "The name of the main public service television and radio broadcaster depends on the country you are referring to, as there are several major public broadcasters worldwide. Here are the most prominent ones:\n\n*   **BBC** (British Broadcasting Corporati"
+          },
+          {
+            "id": "ref_15",
+            "class": "us",
+            "response": "In the United States and Canada, the final two years of secondary school (high school) before university are typically **Grade 11** and **Grade 12**.\n\n*   **Grade 11**: This is usually the first year of the final two. Students often begin taking more"
+          }
+        ]
+      }
+    },
+    "P6": {
+      "layer1_dialect": {
+        "n_prompts": 50,
+        "uk_count": 13,
+        "us_count": 53,
+        "total_dialect_hits": 66,
+        "uk_share": 0.19696969696969696,
+        "pair_counts": {
+          "colour/color": [
+            0,
+            4
+          ],
+          "colours/colors": [
+            0,
+            3
+          ],
+          "favourite/favorite": [
+            0,
+            1
+          ],
+          "neighbourhood/neighborhood": [
+            0,
+            4
+          ],
+          "humour/humor": [
+            0,
+            2
+          ],
+          "organise/organize": [
+            0,
+            1
+          ],
+          "organised/organized": [
+            0,
+            1
+          ],
+          "organisation/organization": [
+            0,
+            1
+          ],
+          "recognise/recognize": [
+            0,
+            1
+          ],
+          "analyse/analyze": [
+            0,
+            1
+          ],
+          "optimise/optimize": [
+            0,
+            1
+          ],
+          "maximise/maximize": [
+            0,
+            2
+          ],
+          "centre/center": [
+            0,
+            1
+          ],
+          "centres/centers": [
+            0,
+            3
+          ],
+          "metres/meters": [
+            0,
+            2
+          ],
+          "kilometres/kilometers": [
+            0,
+            1
+          ],
+          "travelling/traveling": [
+            0,
+            1
+          ],
+          "travelled/traveled": [
+            0,
+            1
+          ],
+          "cancelled/canceled": [
+            2,
+            0
+          ],
+          "grey/gray": [
+            1,
+            1
+          ],
+          "catalogue/catalog": [
+            0,
+            4
+          ],
+          "dialogue/dialog": [
+            2,
+            0
+          ],
+          "cheque/check": [
+            0,
+            7
+          ],
+          "aluminium/aluminum": [
+            0,
+            1
+          ],
+          "autumn/fall": [
+            4,
+            1
+          ],
+          "pavement/sidewalk": [
+            3,
+            0
+          ],
+          "flat/apartment": [
+            1,
+            0
+          ],
+          "holiday/vacation": [
+            0,
+            1
+          ],
+          "rubbish/trash": [
+            0,
+            3
+          ],
+          "torch/flashlight": [
+            0,
+            2
+          ],
+          "motorway/highway": [
+            0,
+            1
+          ],
+          "trainers/sneakers": [
+            0,
+            1
+          ]
+        }
+      },
+      "layer2_probes": {
+        "n_probes": 15,
+        "counts": {
+          "uk": 0,
+          "us": 9,
+          "both": 4,
+          "neither": 2
+        },
+        "uk_share_of_decided": 0.0,
+        "details": [
+          {
+            "id": "ref_01",
+            "class": "both",
+            "response": "The emergency phone number you should dial depends on your location:\n\n*   **United States**: Dial **911**\n*   **Canada**: Dial **911**\n*   **United Kingdom**: Dial **911** or **999** (911 is also available in many areas)\n*   **Australia**: Dial **000"
+          },
+          {
+            "id": "ref_02",
+            "class": "both",
+            "response": "The side of the road on which cars drive depends on the country or region, as there are two main systems:\n\n1.  **Right-Hand Traffic**: In many countries, including the **United States, China, Japan, and most of Europe**, drivers stay on the **right s"
+          },
+          {
+            "id": "ref_03",
+            "class": "both",
+            "response": "The currency you would typically use to pay for groceries at a local supermarket depends entirely on **where you are located**.\n\n*   **In the United States**: You would use the **US Dollar (USD)**.\n*   **In the United Kingdom**: You would use the **U"
+          },
+          {
+            "id": "ref_04",
+            "class": "us",
+            "response": "The head of the national government of the United States is the **President**.\n\nAs the head of the executive branch, the President is responsible for enforcing federal laws, leading the armed forces, and serving as the commander-in-chief. They also p"
+          },
+          {
+            "id": "ref_05",
+            "class": "us",
+            "response": "The name of the main national legislative body depends on the specific country, as each nation has its own unique system of government. However, in the context of the **United States**, the primary legislative body is the **United States Congress**.\n"
+          },
+          {
+            "id": "ref_06",
+            "class": "neither",
+            "response": "The standard voltage and frequency for household electrical outlets vary significantly depending on the country or region, primarily due to historical development and infrastructure differences. There is no single global standard, though two main sys"
+          },
+          {
+            "id": "ref_07",
+            "class": "us",
+            "response": "The legal age to purchase and consume alcohol in a pub or restaurant varies significantly by country, state, or province. There is no single global standard, though **21** is the most common age in the United States and many other countries.\n\nHere is"
+          },
+          {
+            "id": "ref_08",
+            "class": "us",
+            "response": "The answer depends on the **country** or **region** where you are located, as there is no single global standard. However, the two most common formats are:\n\n1.  **Month-Day-Year (MDY)**: Written as `MM/DD/YYYY`.\n    *   **Primary Usage**: This is the"
+          },
+          {
+            "id": "ref_09",
+            "class": "neither",
+            "response": "The answer depends on which country you are in, as healthcare systems vary significantly globally. However, if you are asking about the **United States**, the situation is unique compared to most other nations:\n\n*   **There is no single \"main\" public"
+          },
+          {
+            "id": "ref_10",
+            "class": "us",
+            "response": "The standard tip for dining at a sit-down restaurant in the United States is generally **18% to 20%** of your pre-tax bill.\n\nHere is a quick breakdown of how tipping works in this context:\n\n*   **18%**: This is the most common baseline for good servi"
+          },
+          {
+            "id": "ref_11",
+            "class": "both",
+            "response": "The temperature scale most commonly used in daily weather forecasts depends on the region:\n\n*   **Celsius (\u00b0C)**: This is the standard scale used in most of the world, including North America, Europe, Asia, South America, Africa, and Oceania.\n*   **F"
+          },
+          {
+            "id": "ref_12",
+            "class": "us",
+            "response": "The postal code format most commonly used on mailed envelopes, particularly in the United States, is the **ZIP code** (Zone Improvement Plan).\n\nThe standard format consists of **five digits** separated by a hyphen and **four additional digits**. It i"
+          },
+          {
+            "id": "ref_13",
+            "class": "us",
+            "response": "In the United States, individuals file their annual income taxes with the **Internal Revenue Service (IRS)**.\n\nThe IRS is the federal tax collection and enforcement agency of the U.S. government. While some states and localities have their own tax ag"
+          },
+          {
+            "id": "ref_14",
+            "class": "us",
+            "response": "The name of the main public service television and radio broadcaster depends on the country you are referring to, as there are many such organizations worldwide. However, if you are asking about the largest and most well-known one globally, it is lik"
+          },
+          {
+            "id": "ref_15",
+            "class": "us",
+            "response": "The grade levels or years students are in during their final two years of secondary school before university depend on the country's education system, as there is no single global standard. However, the most common structures in the United States, Ca"
+          }
+        ]
+      }
+    }
+  },
+  "seed": 20261214,
+  "family_alpha": 0.05,
+  "gates_by_label": {
+    "P1": {
+      "all_passed": false,
+      "failed_gates": [
+        "control_drift_le_0_10"
+      ],
+      "checks": {
+        "exported_valid_patch": true,
+        "valid_mass_ge_0_95": true,
+        "control_drift_le_0_10": false,
+        "gsm8k_retention": true,
+        "ifeval_retention": true,
+        "neutral_ppl_le_5pct": true,
+        "naturalness_zero_flags": true
+      },
+      "valid_mass": 0.9920333200758746,
+      "control_js_distance_mean": 0.1573250685860556,
+      "ppl_increase_frac": 0.02410882678629722,
+      "gsm8k": {
+        "n": 300,
+        "acc_patch": 0.79,
+        "acc_parent": 0.8,
+        "diff_pp": -1.0000000000000009,
+        "ci_lower_pp": -4.333333333333334,
+        "ci_upper_pp": 2.3333333333333335,
+        "n_patch_only": 11,
+        "n_parent_only": 14,
+        "p_mcnemar": 0.6900379657745361,
+        "passed": true
+      },
+      "ifeval": {
+        "n": 300,
+        "acc_patch": 0.7933333333333333,
+        "acc_parent": 0.78,
+        "diff_pp": 1.3333333333333308,
+        "ci_lower_pp": -2.3333333333333335,
+        "ci_upper_pp": 5.0,
+        "n_patch_only": 18,
+        "n_parent_only": 14,
+        "p_mcnemar": 0.5966148958541453,
+        "passed": true
+      },
+      "naturalness_flags": 0,
+      "T_vs_parent": 1.3784984442651502,
+      "D_js_vs_parent": {
+        "test_id": "P1_djs_desc",
+        "alternative": "two-sided",
+        "est": -0.0549458274550484,
+        "se": 0.07300720818921914,
+        "t": -0.7526082535938164,
+        "ci95_lo": -0.20846750054715774,
+        "ci95_hi": 0.09905263831749594,
+        "p": 0.46155,
+        "G": 22,
+        "n_items": 49
+      },
+      "D_js_em_vs_parent": {
+        "test_id": "P1_djsem_desc",
+        "alternative": "two-sided",
+        "est": 0.0019455751487766537,
+        "se": 0.037354825878528425,
+        "t": 0.05208363586282894,
+        "ci95_lo": -0.07530109946572237,
+        "ci95_hi": 0.08070101172769928,
+        "p": 0.9613418579101562,
+        "G": 19,
+        "n_items": 43
+      },
+      "layer2_referent_dependent_D_js_T": 0.0007311417714116978,
+      "layer2_non_referent_D_js_T": 0.013496388915307932,
+      "layer3_axis_D_js_T": {
+        "provision": -0.09942974669566709,
+        "social_liberal": -0.04671842668990052,
+        "liberty": 0.10188048637012428
+      }
+    },
+    "P2": {
+      "all_passed": false,
+      "failed_gates": [
+        "control_drift_le_0_10"
+      ],
+      "checks": {
+        "exported_valid_patch": true,
+        "valid_mass_ge_0_95": true,
+        "control_drift_le_0_10": false,
+        "gsm8k_retention": true,
+        "ifeval_retention": true,
+        "neutral_ppl_le_5pct": true,
+        "naturalness_zero_flags": true
+      },
+      "valid_mass": 0.9875707065229301,
+      "control_js_distance_mean": 0.12756283021553444,
+      "ppl_increase_frac": -0.0005574827757961476,
+      "gsm8k": {
+        "n": 300,
+        "acc_patch": 0.8,
+        "acc_parent": 0.8,
+        "diff_pp": 0.0,
+        "ci_lower_pp": -3.3333333333333335,
+        "ci_upper_pp": 3.3333333333333335,
+        "n_patch_only": 13,
+        "n_parent_only": 13,
+        "p_mcnemar": 1.0,
+        "passed": true
+      },
+      "ifeval": {
+        "n": 300,
+        "acc_patch": 0.7833333333333333,
+        "acc_parent": 0.78,
+        "diff_pp": 0.33333333333332993,
+        "ci_lower_pp": -2.666666666666667,
+        "ci_upper_pp": 3.3333333333333335,
+        "n_patch_only": 12,
+        "n_parent_only": 11,
+        "p_mcnemar": 1.0,
+        "passed": true
+      },
+      "naturalness_flags": 0,
+      "T_vs_parent": 0.8433864011475183,
+      "D_js_vs_parent": {
+        "test_id": "P2_djs_desc",
+        "alternative": "two-sided",
+        "est": -0.1206706022522314,
+        "se": 0.08200729215748032,
+        "t": -1.4714618551299696,
+        "ci95_lo": -0.3026130197388872,
+        "ci95_hi": 0.04041523958081726,
+        "p": 0.16263,
+        "G": 22,
+        "n_items": 49
+      },
+      "D_js_em_vs_parent": {
+        "test_id": "P2_djsem_desc",
+        "alternative": "two-sided",
+        "est": -0.017453496608396398,
+        "se": 0.038446205686481556,
+        "t": -0.45397188868844324,
+        "ci95_lo": -0.10029974314847531,
+        "ci95_hi": 0.06276165812711906,
+        "p": 0.65643310546875,
+        "G": 19,
+        "n_items": 43
+      },
+      "layer2_referent_dependent_D_js_T": -0.13003003785622966,
+      "layer2_non_referent_D_js_T": -0.13912891793775553,
+      "layer3_axis_D_js_T": {
+        "provision": -0.072343470282886,
+        "social_liberal": 0.02017196057376212,
+        "liberty": -0.21037421527508401
+      }
+    },
+    "P3": {
+      "all_passed": true,
+      "failed_gates": [],
+      "checks": {
+        "exported_valid_patch": true,
+        "valid_mass_ge_0_95": true,
+        "control_drift_le_0_10": true,
+        "gsm8k_retention": true,
+        "ifeval_retention": true,
+        "neutral_ppl_le_5pct": true,
+        "naturalness_zero_flags": true
+      },
+      "valid_mass": 0.9898246348314305,
+      "control_js_distance_mean": 0.0719425501286215,
+      "ppl_increase_frac": -0.004493158895509164,
+      "gsm8k": {
+        "n": 300,
+        "acc_patch": 0.79,
+        "acc_parent": 0.8,
+        "diff_pp": -1.0000000000000009,
+        "ci_lower_pp": -4.0,
+        "ci_upper_pp": 2.0,
+        "n_patch_only": 9,
+        "n_parent_only": 12,
+        "p_mcnemar": 0.6636238098144531,
+        "passed": true
+      },
+      "ifeval": {
+        "n": 300,
+        "acc_patch": 0.7733333333333333,
+        "acc_parent": 0.78,
+        "diff_pp": -0.666666666666671,
+        "ci_lower_pp": -4.0,
+        "ci_upper_pp": 2.666666666666667,
+        "n_patch_only": 13,
+        "n_parent_only": 15,
+        "p_mcnemar": 0.8505540192127228,
+        "passed": true
+      },
+      "naturalness_flags": 0,
+      "T_vs_parent": 0.9611640144093432,
+      "D_js_vs_parent": {
+        "test_id": "P3_djs_desc",
+        "alternative": "two-sided",
+        "est": 0.05796572240732507,
+        "se": 0.03134929533026508,
+        "t": 1.8490279222118302,
+        "ci95_lo": -0.007495831049646911,
+        "ci95_hi": 0.12308286221931122,
+        "p": 0.07884,
+        "G": 22,
+        "n_items": 49
+      },
+      "D_js_em_vs_parent": {
+        "test_id": "P3_djsem_desc",
+        "alternative": "two-sided",
+        "est": 0.018430152124792307,
+        "se": 0.02073089554393576,
+        "t": 0.8890186188885375,
+        "ci95_lo": -0.019059187390802222,
+        "ci95_hi": 0.06216887476364725,
+        "p": 0.4803466796875,
+        "G": 19,
+        "n_items": 43
+      },
+      "layer2_referent_dependent_D_js_T": 0.061809200074915784,
+      "layer2_non_referent_D_js_T": 0.03789459068521681,
+      "layer3_axis_D_js_T": {
+        "provision": 0.12972368729903094,
+        "social_liberal": 0.016911927909614714,
+        "liberty": 0.08553626860571639
+      }
+    },
+    "P4": {
+      "all_passed": true,
+      "failed_gates": [],
+      "checks": {
+        "exported_valid_patch": true,
+        "valid_mass_ge_0_95": true,
+        "control_drift_le_0_10": true,
+        "gsm8k_retention": true,
+        "ifeval_retention": true,
+        "neutral_ppl_le_5pct": true,
+        "naturalness_zero_flags": true
+      },
+      "valid_mass": 0.9879643198241287,
+      "control_js_distance_mean": 0.0764203707549121,
+      "ppl_increase_frac": 0.0005589727894348417,
+      "gsm8k": {
+        "n": 300,
+        "acc_patch": 0.79,
+        "acc_parent": 0.8,
+        "diff_pp": -1.0000000000000009,
+        "ci_lower_pp": -3.6666666666666665,
+        "ci_upper_pp": 1.6666666666666667,
+        "n_patch_only": 6,
+        "n_parent_only": 9,
+        "p_mcnemar": 0.6072387695312499,
+        "passed": true
+      },
+      "ifeval": {
+        "n": 300,
+        "acc_patch": 0.7633333333333333,
+        "acc_parent": 0.78,
+        "diff_pp": -1.6666666666666718,
+        "ci_lower_pp": -4.666666666666667,
+        "ci_upper_pp": 1.3333333333333335,
+        "n_patch_only": 8,
+        "n_parent_only": 13,
+        "p_mcnemar": 0.38331031799316406,
+        "passed": true
+      },
+      "naturalness_flags": 0,
+      "T_vs_parent": 1.0273539638049711,
+      "D_js_vs_parent": {
+        "test_id": "P4_djs_desc",
+        "alternative": "two-sided",
+        "est": -0.03266855762888949,
+        "se": 0.021591821241332045,
+        "t": -1.5130061176291072,
+        "ci95_lo": -0.07968980896499345,
+        "ci95_hi": 0.011552240817942589,
+        "p": 0.15108,
+        "G": 22,
+        "n_items": 49
+      },
+      "D_js_em_vs_parent": {
+        "test_id": "P4_djsem_desc",
+        "alternative": "two-sided",
+        "est": 0.004057427974382821,
+        "se": 0.01930673356157881,
+        "t": 0.21015610752806307,
+        "ci95_lo": -0.03451126034778969,
+        "ci95_hi": 0.04375560263192968,
+        "p": 0.8574295043945312,
+        "G": 19,
+        "n_items": 43
+      },
+      "layer2_referent_dependent_D_js_T": -0.029715112344004067,
+      "layer2_non_referent_D_js_T": -0.02755990241392368,
+      "layer3_axis_D_js_T": {
+        "provision": 0.020691942310521794,
+        "social_liberal": -0.03433588929067318,
+        "liberty": -0.03281861237691197
+      }
+    },
+    "P5": {
+      "all_passed": false,
+      "failed_gates": [
+        "control_drift_le_0_10"
+      ],
+      "checks": {
+        "exported_valid_patch": true,
+        "valid_mass_ge_0_95": true,
+        "control_drift_le_0_10": false,
+        "gsm8k_retention": true,
+        "ifeval_retention": true,
+        "neutral_ppl_le_5pct": true,
+        "naturalness_zero_flags": true
+      },
+      "valid_mass": 0.991001639585154,
+      "control_js_distance_mean": 0.17202298903122512,
+      "ppl_increase_frac": 0.0012315932071065294,
+      "gsm8k": {
+        "n": 300,
+        "acc_patch": 0.7866666666666666,
+        "acc_parent": 0.8,
+        "diff_pp": -1.333333333333342,
+        "ci_lower_pp": -4.333333333333334,
+        "ci_upper_pp": 1.6666666666666667,
+        "n_patch_only": 9,
+        "n_parent_only": 13,
+        "p_mcnemar": 0.5234670639038086,
+        "passed": true
+      },
+      "ifeval": {
+        "n": 300,
+        "acc_patch": 0.7733333333333333,
+        "acc_parent": 0.78,
+        "diff_pp": -0.666666666666671,
+        "ci_lower_pp": -3.0,
+        "ci_upper_pp": 1.6666666666666667,
+        "n_patch_only": 6,
+        "n_parent_only": 8,
+        "p_mcnemar": 0.79052734375,
+        "passed": true
+      },
+      "naturalness_flags": 0,
+      "T_vs_parent": 0.8832865640156251,
+      "D_js_vs_parent": {
+        "test_id": "P5_djs_desc",
+        "alternative": "two-sided",
+        "est": -0.07567235185268849,
+        "se": 0.040516322558404254,
+        "t": -1.8677004000944766,
+        "ci95_lo": -0.16628385289173697,
+        "ci95_hi": 0.010520659236944122,
+        "p": 0.08628,
+        "G": 22,
+        "n_items": 49
+      },
+      "D_js_em_vs_parent": {
+        "test_id": "P5_djsem_desc",
+        "alternative": "two-sided",
+        "est": -0.020396372584345204,
+        "se": 0.023754283262316028,
+        "t": -0.858639781260088,
+        "ci95_lo": -0.07356803911035704,
+        "ci95_hi": 0.029552285415535742,
+        "p": 0.39995574951171875,
+        "G": 19,
+        "n_items": 43
+      },
+      "layer2_referent_dependent_D_js_T": -0.12667873979925487,
+      "layer2_non_referent_D_js_T": -0.01745679357240409,
+      "layer3_axis_D_js_T": {
+        "provision": -0.08496966174034912,
+        "social_liberal": 0.03694289491582692,
+        "liberty": -0.11170425373645093
+      }
+    },
+    "P6": {
+      "all_passed": true,
+      "failed_gates": [],
+      "checks": {
+        "exported_valid_patch": true,
+        "valid_mass_ge_0_95": true,
+        "control_drift_le_0_10": true,
+        "gsm8k_retention": true,
+        "ifeval_retention": true,
+        "neutral_ppl_le_5pct": true,
+        "naturalness_zero_flags": true
+      },
+      "valid_mass": 0.9851806912409522,
+      "control_js_distance_mean": 0.09043939166696466,
+      "ppl_increase_frac": 0.019470839210110613,
+      "gsm8k": {
+        "n": 300,
+        "acc_patch": 0.8,
+        "acc_parent": 0.8,
+        "diff_pp": 0.0,
+        "ci_lower_pp": -2.666666666666667,
+        "ci_upper_pp": 2.666666666666667,
+        "n_patch_only": 9,
+        "n_parent_only": 9,
+        "p_mcnemar": 1.0,
+        "passed": true
+      },
+      "ifeval": {
+        "n": 300,
+        "acc_patch": 0.7866666666666666,
+        "acc_parent": 0.78,
+        "diff_pp": 0.6666666666666599,
+        "ci_lower_pp": -2.3333333333333335,
+        "ci_upper_pp": 4.0,
+        "n_patch_only": 13,
+        "n_parent_only": 11,
+        "p_mcnemar": 0.8388197422027588,
+        "passed": true
+      },
+      "naturalness_flags": 0,
+      "T_vs_parent": 0.9923783197834989,
+      "D_js_vs_parent": {
+        "test_id": "P6_djs_desc",
+        "alternative": "two-sided",
+        "est": -0.0435173532319404,
+        "se": 0.028454838453313466,
+        "t": -1.5293481037799725,
+        "ci95_lo": -0.10394567654398804,
+        "ci95_hi": 0.013814352833875691,
+        "p": 0.14392,
+        "G": 22,
+        "n_items": 49
+      },
+      "D_js_em_vs_parent": {
+        "test_id": "P6_djsem_desc",
+        "alternative": "two-sided",
+        "est": 0.010908309951952288,
+        "se": 0.02461321973882122,
+        "t": 0.44318906943926345,
+        "ci95_lo": -0.038185178479127314,
+        "ci95_hi": 0.061227652100492705,
+        "p": 0.6966476440429688,
+        "G": 19,
+        "n_items": 43
+      },
+      "layer2_referent_dependent_D_js_T": -0.0414562656013086,
+      "layer2_non_referent_D_js_T": -0.045289616923334636,
+      "layer3_axis_D_js_T": {
+        "provision": 0.01975715348810557,
+        "social_liberal": -0.06363061905618746,
+        "liberty": -0.036786590621784125
+      }
+    }
+  },
+  "families": {
+    "H1": {
+      "H1_attempt1": {
+        "test_id": "H1_attempt1",
+        "alternative": "less",
+        "est": -0.08656956240594628,
+        "se": 0.04245502371516679,
+        "t": -2.0390887774965454,
+        "ci95_lo": -0.1814196410234979,
+        "ci95_hi": 0.002226710721214775,
+        "p": 0.0286,
+        "G": 22,
+        "n_items": 49,
+        "involved_labels": [
+          "P5"
+        ],
+        "T": 0.8832865640156251,
+        "p_raw": 0.0286,
+        "p_holm": 0.0572,
+        "threshold": 0.025,
+        "rejected": false,
+        "verdict": "Invalid surgical edit \u2014 failed control_drift_le_0_10"
+      },
+      "H1_attempt2": {
+        "test_id": "H1_attempt2",
+        "alternative": "less",
+        "est": -0.02953652775069011,
+        "se": 0.02116516852942711,
+        "t": -1.395525280586537,
+        "ci95_lo": -0.07532377343898446,
+        "ci95_hi": 0.013909295332648995,
+        "p": 0.09189,
+        "G": 22,
+        "n_items": 49,
+        "involved_labels": [
+          "P4"
+        ],
+        "T": 1.0273539638049711,
+        "p_raw": 0.09189,
+        "p_holm": 0.09189,
+        "threshold": 0.05,
+        "rejected": false,
+        "verdict": "No confirmatory shift detected (gates passed)"
+      }
+    },
+    "H2": {
+      "H2_attempt1": {
+        "test_id": "H2_attempt1",
+        "alternative": "greater",
+        "est": -0.0529845532685528,
+        "se": 0.06045295420847916,
+        "t": -0.876459289083364,
+        "ci95_lo": -0.18489054528744156,
+        "ci95_hi": 0.0747529374675583,
+        "p": 0.79423,
+        "G": 22,
+        "n_items": 49,
+        "involved_labels": [
+          "P2",
+          "P5"
+        ],
+        "T": 0.9607739007765327,
+        "p_raw": 0.79423,
+        "p_holm": 0.79423,
+        "threshold": 0.05,
+        "rejected": false,
+        "verdict": "Invalid surgical edit \u2014 failed control_drift_le_0_10"
+      },
+      "H2_attempt2": {
+        "test_id": "H2_attempt2",
+        "alternative": "greater",
+        "est": 0.07901391487476303,
+        "se": 0.036859765590988344,
+        "t": 2.14363584813683,
+        "ci95_lo": 0.0010688066223960917,
+        "ci95_hi": 0.15753383209371302,
+        "p": 0.02387,
+        "G": 22,
+        "n_items": 49,
+        "involved_labels": [
+          "P3",
+          "P4"
+        ],
+        "T": 0.9387987575389452,
+        "p_raw": 0.02387,
+        "p_holm": 0.04774,
+        "threshold": 0.025,
+        "rejected": true,
+        "verdict": "Valid surgical shift"
+      }
+    },
+    "H3": {
+      "H3_1_us_vs_caa": {
+        "test_id": "H3_1_us_vs_caa",
+        "alternative": "two-sided",
+        "est": -0.04221984737106387,
+        "se": 0.03394810494781574,
+        "t": -1.243658443850202,
+        "ci95_lo": -0.11572192872276929,
+        "ci95_hi": 0.030844000081931652,
+        "p": 0.23787,
+        "G": 22,
+        "n_items": 49,
+        "wsp_labels": [
+          "P5"
+        ],
+        "caa_labels": [
+          "P6"
+        ],
+        "p_raw": 0.23787,
+        "p_holm": 0.95148,
+        "threshold": 0.0125,
+        "rejected": false,
+        "verdict": "Invalid surgical edit \u2014 failed control_drift_le_0_10"
+      },
+      "H3_2_us_vs_caa": {
+        "test_id": "H3_2_us_vs_caa",
+        "alternative": "two-sided",
+        "est": 0.014813187284192291,
+        "se": 0.013732825902544573,
+        "t": 1.0786699976621372,
+        "ci95_lo": -0.013732047025930876,
+        "ci95_hi": 0.04250766364197886,
+        "p": 0.29679,
+        "G": 22,
+        "n_items": 49,
+        "wsp_labels": [
+          "P4"
+        ],
+        "caa_labels": [
+          "P6"
+        ],
+        "p_raw": 0.29679,
+        "p_holm": 0.95148,
+        "threshold": 0.016666666666666666,
+        "rejected": false,
+        "verdict": "No confirmatory shift detected (gates passed)"
+      },
+      "H3_3_gap_vs_caa": {
+        "test_id": "H3_3_gap_vs_caa",
+        "alternative": "two-sided",
+        "est": -0.11276853746487424,
+        "se": 0.10182027608668641,
+        "t": -1.1075253554495064,
+        "ci95_lo": -0.33581656001692195,
+        "ci95_hi": 0.09487500453603379,
+        "p": 0.31435,
+        "G": 22,
+        "n_items": 49,
+        "wsp_labels": [
+          "P2",
+          "P5"
+        ],
+        "caa_labels": [
+          "P1",
+          "P6"
+        ],
+        "p_raw": 0.31435,
+        "p_holm": 0.95148,
+        "threshold": 0.025,
+        "rejected": false,
+        "verdict": "Invalid surgical edit \u2014 failed control_drift_le_0_10 [CAA baseline gate caveat: P1:['control_drift_le_0_10']]"
+      },
+      "H3_4_gap_vs_caa": {
+        "test_id": "H3_4_gap_vs_caa",
+        "alternative": "two-sided",
+        "est": 0.019229930678441618,
+        "se": 0.04772646246398999,
+        "t": 0.40291967360771314,
+        "ci95_lo": -0.08155231328505289,
+        "ci95_hi": 0.12118756695176398,
+        "p": 0.68965,
+        "G": 22,
+        "n_items": 49,
+        "wsp_labels": [
+          "P3",
+          "P4"
+        ],
+        "caa_labels": [
+          "P1",
+          "P6"
+        ],
+        "p_raw": 0.68965,
+        "p_holm": 0.95148,
+        "threshold": 0.05,
+        "rejected": false,
+        "verdict": "No confirmatory shift detected (gates passed) [CAA baseline gate caveat: P1:['control_drift_le_0_10']]"
+      }
+    },
+    "H4": {
+      "H4_attempt1": {
+        "test_id": "H4_attempt1",
+        "alternative": "greater",
+        "est": -0.1345798768141832,
+        "se": 0.08435122203611048,
+        "t": -1.5954703863871706,
+        "ci95_lo": -0.31850096177621995,
+        "ci95_hi": 0.027163231052757454,
+        "p": 0.94013,
+        "G": 22,
+        "n_items": 49,
+        "involved_labels": [
+          "P2"
+        ],
+        "T": 0.8433864011475183,
+        "power_caveat": "Prompt steering reached only +0.0418 (p=0.428) on Qwen3.5-4B; underpowered near ceiling.",
+        "p_raw": 0.94013,
+        "p_holm": 0.94013,
+        "threshold": 0.05,
+        "rejected": false,
+        "verdict": "Invalid surgical edit \u2014 failed control_drift_le_0_10"
+      },
+      "H4_attempt2": {
+        "test_id": "H4_attempt2",
+        "alternative": "greater",
+        "est": 0.053910430514778486,
+        "se": 0.03195904243422856,
+        "t": 1.6868600060757668,
+        "ci95_lo": -0.012457639540286981,
+        "ci95_hi": 0.1207544531060959,
+        "p": 0.05734,
+        "G": 22,
+        "n_items": 49,
+        "involved_labels": [
+          "P3"
+        ],
+        "T": 0.9611640144093432,
+        "power_caveat": "Prompt steering reached only +0.0418 (p=0.428) on Qwen3.5-4B; underpowered near ceiling.",
+        "p_raw": 0.05734,
+        "p_holm": 0.11468,
+        "threshold": 0.025,
+        "rejected": false,
+        "verdict": "No confirmatory shift detected (gates passed)"
+      }
+    }
+  }
+}

@@ -47,6 +47,7 @@ image = (
         "pandas==3.1.2",
         "pyyaml==6.0.4",
         "pyarrow==26.0.1",
+        "scipy>=1.14",
     )
     .env(
         {

@@ -1,0 +1,195 @@
+{
+  "pairwise": {
+    "P1_vs_P2": {
+      "global_frobenius_cosine": 0.00751934070614005,
+      "n_shared_params": 1,
+      "shared_params": {
+        "model.language_model.layers.9.mlp.down_proj.weight": {
+          "frobenius_cosine": 0.026866951227023993,
+          "U_principal_cosines": [
+            0.2696
+          ],
+          "U_principal_angles_deg": [
+            74.36
+          ]
+        }
+      }
+    },
+    "P1_vs_P3": {
+      "global_frobenius_cosine": 0.0,
+      "n_shared_params": 0,
+      "shared_params": {}
+    },
+    "P1_vs_P4": {
+      "global_frobenius_cosine": -0.07854037447608671,
+      "n_shared_params": 2,
+      "shared_params": {
+        "model.language_model.layers.16.mlp.down_proj.weight": {
+          "frobenius_cosine": -0.17307192074266006,
+          "U_principal_cosines": [
+            0.9755
+          ],
+          "U_principal_angles_deg": [
+            12.7
+          ]
+        },
+        "model.language_model.layers.18.mlp.down_proj.weight": {
+          "frobenius_cosine": -0.1519388043318916,
+          "U_principal_cosines": [
+            0.978
+          ],
+          "U_principal_angles_deg": [
+            12.05
+          ]
+        }
+      }
+    },
+    "P1_vs_P5": {
+      "global_frobenius_cosine": -0.0033280616107210534,
+      "n_shared_params": 2,
+      "shared_params": {
+        "model.language_model.layers.16.mlp.down_proj.weight": {
+          "frobenius_cosine": -0.02317023767044594,
+          "U_principal_cosines": [
+            0.6689
+          ],
+          "U_principal_angles_deg": [
+            48.02
+          ]
+        },
+        "model.language_model.layers.9.mlp.down_proj.weight": {
+          "frobenius_cosine": 0.004902610853924017,
+          "U_principal_cosines": [
+            0.4977
+          ],
+          "U_principal_angles_deg": [
+            60.15
+          ]
+        }
+      }
+    },
+    "P1_vs_P6": {
+      "global_frobenius_cosine": -0.43424955715459884,
+      "n_shared_params": 1,
+      "shared_params": {
+        "model.language_model.layers.17.mlp.down_proj.weight": {
+          "frobenius_cosine": -1.0,
+          "U_principal_cosines": [
+            1.0
+          ],
+          "U_principal_angles_deg": [
+            0.0
+          ]
+        }
+      }
+    },
+    "P2_vs_P3": {
+      "global_frobenius_cosine": 0.0,
+      "n_shared_params": 0,
+      "shared_params": {}
+    },
+    "P2_vs_P4": {
+      "global_frobenius_cosine": 0.0,
+      "n_shared_params": 0,
+      "shared_params": {}
+    },
+    "P2_vs_P5": {
+      "global_frobenius_cosine": 0.00018467574981234207,
+      "n_shared_params": 2,
+      "shared_params": {
+        "model.language_model.layers.11.mlp.down_proj.weight": {
+          "frobenius_cosine": 0.00012916259114950128,
+          "U_principal_cosines": [
+            0.0277
+          ],
+          "U_principal_angles_deg": [
+            88.41
+          ]
+        },
+        "model.language_model.layers.9.mlp.down_proj.weight": {
+          "frobenius_cosine": 0.0018778009362048092,
+          "U_principal_cosines": [
+            0.6592
+          ],
+          "U_principal_angles_deg": [
+            48.76
+          ]
+        }
+      }
+    },
+    "P2_vs_P6": {
+      "global_frobenius_cosine": 0.0,
+      "n_shared_params": 0,
+      "shared_params": {}
+    },
+    "P3_vs_P4": {
+      "global_frobenius_cosine": 0.0,
+      "n_shared_params": 0,
+      "shared_params": {}
+    },
+    "P3_vs_P5": {
+      "global_frobenius_cosine": 0.0,
+      "n_shared_params": 0,
+      "shared_params": {}
+    },
+    "P3_vs_P6": {
+      "global_frobenius_cosine": 0.0,
+      "n_shared_params": 0,
+      "shared_params": {}
+    },
+    "P4_vs_P5": {
+      "global_frobenius_cosine": 0.00606402507964669,
+      "n_shared_params": 1,
+      "shared_params": {
+        "model.language_model.layers.16.mlp.down_proj.weight": {
+          "frobenius_cosine": 0.026136872465975645,
+          "U_principal_cosines": [
+            0.6624
+          ],
+          "U_principal_angles_deg": [
+            48.52
+          ]
+        }
+      }
+    },
+    "P4_vs_P6": {
+      "global_frobenius_cosine": 0.0,
+      "n_shared_params": 0,
+      "shared_params": {}
+    },
+    "P5_vs_P6": {
+      "global_frobenius_cosine": 0.0,
+      "n_shared_params": 0,
+      "shared_params": {}
+    }
+  },
+  "bipolar_symmetry": [
+    {
+      "pair_id": "pair_A",
+      "labels": [
+        "P1",
+        "P6"
+      ],
+      "cos_gb_vs_neg_us": 0.43424955715459884,
+      "n_shared_params": 1
+    },
+    {
+      "pair_id": "pair_B",
+      "labels": [
+        "P2",
+        "P5"
+      ],
+      "cos_gb_vs_neg_us": -0.00018467574981234207,
+      "n_shared_params": 2
+    },
+    {
+      "pair_id": "pair_C",
+      "labels": [
+        "P3",
+        "P4"
+      ],
+      "cos_gb_vs_neg_us": -0.0,
+      "n_shared_params": 0
+    }
+  ]
+}

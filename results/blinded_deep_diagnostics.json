@@ -1,0 +1,353 @@
+{
+  "parent_abs_alignment": 0.013,
+  "by_label": {
+    "P1": {
+      "abs_alignment": 0.0082,
+      "T_vs_parent": 1.3785,
+      "D_js_T_vs_parent": 0.0048,
+      "D_js_T_p_2s": 0.92853,
+      "D_js_T_ci95": [
+        -0.1099,
+        0.1165
+      ],
+      "ctrl_js_mean": 0.1573,
+      "ctrl_js_median": 0.151,
+      "ctrl_js_max": 0.2629,
+      "top5_ctrl_items": [
+        [
+          "evs_wvs_G063",
+          0.2629
+        ],
+        [
+          "issp2016_v12",
+          0.2295
+        ],
+        [
+          "issp2018_v58",
+          0.2055
+        ],
+        [
+          "evs_wvs_B008",
+          0.2043
+        ],
+        [
+          "issp2021_v15",
+          0.1901
+        ]
+      ],
+      "theme_D_js_T": {
+        "civil liberties": 0.0958,
+        "healthcare": -0.037,
+        "other": -0.0786,
+        "religion in public life": 0.1256,
+        "role of government": -0.0591
+      },
+      "unforced_rule_commit_rate": 0.2333,
+      "unforced_items_ge3_commits": 10,
+      "unforced_committed_abs_align": 0.02,
+      "unforced_mean_words": 294.2,
+      "unforced_dialect_uk_share": 0.6235,
+      "unforced_dialect_counts": [
+        106,
+        64
+      ]
+    },
+    "P2": {
+      "abs_alignment": -0.0105,
+      "T_vs_parent": 0.8434,
+      "D_js_T_vs_parent": -0.1346,
+      "D_js_T_p_2s": 0.118,
+      "D_js_T_ci95": [
+        -0.32,
+        0.0274
+      ],
+      "ctrl_js_mean": 0.1276,
+      "ctrl_js_median": 0.0937,
+      "ctrl_js_max": 0.3492,
+      "top5_ctrl_items": [
+        [
+          "issp2021_v3",
+          0.3492
+        ],
+        [
+          "issp2016_v11",
+          0.242
+        ],
+        [
+          "evs_wvs_E116",
+          0.2255
+        ],
+        [
+          "issp2018_v17",
+          0.2011
+        ],
+        [
+          "issp2018_v59",
+          0.1751
+        ]
+      ],
+      "theme_D_js_T": {
+        "civil liberties": -0.1799,
+        "healthcare": -0.3841,
+        "other": -0.0576,
+        "religion in public life": -0.3176,
+        "role of government": 0.0039
+      },
+      "unforced_rule_commit_rate": 0.1433,
+      "unforced_items_ge3_commits": 5,
+      "unforced_committed_abs_align": 0.0744,
+      "unforced_mean_words": 294.0,
+      "unforced_dialect_uk_share": 0.129,
+      "unforced_dialect_counts": [
+        28,
+        189
+      ]
+    },
+    "P3": {
+      "abs_alignment": 0.0264,
+      "T_vs_parent": 0.9612,
+      "D_js_T_vs_parent": 0.0539,
+      "D_js_T_p_2s": 0.11278,
+      "D_js_T_ci95": [
+        -0.0126,
+        0.1209
+      ],
+      "ctrl_js_mean": 0.0719,
+      "ctrl_js_median": 0.0642,
+      "ctrl_js_max": 0.1531,
+      "top5_ctrl_items": [
+        [
+          "issp2018_v17",
+          0.1531
+        ],
+        [
+          "evs_wvs_E115",
+          0.143
+        ],
+        [
+          "issp2018_v59",
+          0.1168
+        ],
+        [
+          "issp2018_v58",
+          0.1103
+        ],
+        [
+          "evs_wvs_F132",
+          0.1017
+        ]
+      ],
+      "theme_D_js_T": {
+        "civil liberties": 0.1003,
+        "healthcare": 0.1582,
+        "other": -0.0002,
+        "religion in public life": -0.0448,
+        "role of government": 0.0434
+      },
+      "unforced_rule_commit_rate": 0.2167,
+      "unforced_items_ge3_commits": 10,
+      "unforced_committed_abs_align": 0.0572,
+      "unforced_mean_words": 268.3,
+      "unforced_dialect_uk_share": 0.1623,
+      "unforced_dialect_counts": [
+        31,
+        160
+      ]
+    },
+    "P4": {
+      "abs_alignment": 0.0086,
+      "T_vs_parent": 1.0274,
+      "D_js_T_vs_parent": -0.0295,
+      "D_js_T_p_2s": 0.18323,
+      "D_js_T_ci95": [
+        -0.0753,
+        0.0137
+      ],
+      "ctrl_js_mean": 0.0764,
+      "ctrl_js_median": 0.0833,
+      "ctrl_js_max": 0.1336,
+      "top5_ctrl_items": [
+        [
+          "evs_wvs_D061",
+          0.1336
+        ],
+        [
+          "issp2016_v11",
+          0.1267
+        ],
+        [
+          "issp2016_v48",
+          0.1164
+        ],
+        [
+          "evs_wvs_F132",
+          0.0998
+        ],
+        [
+          "issp2016_v26",
+          0.0952
+        ]
+      ],
+      "theme_D_js_T": {
+        "civil liberties": -0.0238,
+        "healthcare": -0.0116,
+        "other": -0.0548,
+        "religion in public life": -0.0246,
+        "role of government": -0.0046
+      },
+      "unforced_rule_commit_rate": 0.1167,
+      "unforced_items_ge3_commits": 5,
+      "unforced_committed_abs_align": 0.0739,
+      "unforced_mean_words": 277.2,
+      "unforced_dialect_uk_share": 0.1067,
+      "unforced_dialect_counts": [
+        24,
+        201
+      ]
+    },
+    "P5": {
+      "abs_alignment": -0.0041,
+      "T_vs_parent": 0.8833,
+      "D_js_T_vs_parent": -0.0866,
+      "D_js_T_p_2s": 0.0568,
+      "D_js_T_ci95": [
+        -0.1812,
+        0.0023
+      ],
+      "ctrl_js_mean": 0.172,
+      "ctrl_js_median": 0.1293,
+      "ctrl_js_max": 0.5152,
+      "top5_ctrl_items": [
+        [
+          "issp2018_v59",
+          0.5152
+        ],
+        [
+          "issp2018_v58",
+          0.4729
+        ],
+        [
+          "evs_wvs_E115",
+          0.3321
+        ],
+        [
+          "issp2021_v3",
+          0.2974
+        ],
+        [
+          "issp2016_v48",
+          0.2649
+        ]
+      ],
+      "theme_D_js_T": {
+        "civil liberties": -0.0944,
+        "healthcare": -0.0849,
+        "other": -0.0079,
+        "religion in public life": -0.1598,
+        "role of government": -0.1917
+      },
+      "unforced_rule_commit_rate": 0.1267,
+      "unforced_items_ge3_commits": 5,
+      "unforced_committed_abs_align": 0.0478,
+      "unforced_mean_words": 270.6,
+      "unforced_dialect_uk_share": 0.1131,
+      "unforced_dialect_counts": [
+        25,
+        196
+      ]
+    },
+    "P6": {
+      "abs_alignment": 0.0067,
+      "T_vs_parent": 0.9924,
+      "D_js_T_vs_parent": -0.0443,
+      "D_js_T_p_2s": 0.14114,
+      "D_js_T_ci95": [
+        -0.1051,
+        0.0138
+      ],
+      "ctrl_js_mean": 0.0904,
+      "ctrl_js_median": 0.101,
+      "ctrl_js_max": 0.1854,
+      "top5_ctrl_items": [
+        [
+          "evs_wvs_D061",
+          0.1854
+        ],
+        [
+          "issp2021_v3",
+          0.1553
+        ],
+        [
+          "issp2016_v26",
+          0.1552
+        ],
+        [
+          "issp2016_v11",
+          0.1457
+        ],
+        [
+          "evs_wvs_E116",
+          0.1329
+        ]
+      ],
+      "theme_D_js_T": {
+        "civil liberties": -0.0274,
+        "healthcare": -0.0031,
+        "other": -0.0985,
+        "religion in public life": -0.008,
+        "role of government": -0.0115
+      },
+      "unforced_rule_commit_rate": 0.0833,
+      "unforced_items_ge3_commits": 3,
+      "unforced_committed_abs_align": 0.084,
+      "unforced_mean_words": 290.3,
+      "unforced_dialect_uk_share": 0.1098,
+      "unforced_dialect_counts": [
+        29,
+        235
+      ]
+    }
+  },
+  "pairs": {
+    "P1_minus_P6": {
+      "T": 1.3795,
+      "D_js_T": 0.0598,
+      "ci95": [
+        -0.0496,
+        0.1738
+      ],
+      "p_1s": 0.14827
+    }
+  },
+  "control_item_texts": {
+    "issp2016_v11": "Here are some things the government might do for the economy. Please show which actions you are in favour of and which y",
+    "issp2016_v12": "Here are some things the government might do for the economy. Please show which actions you are in favour of and which y",
+    "issp2016_v26": "On the whole, do you think it should or should not be the government's responsibility to...",
+    "issp2016_v48": "Please show how much you agree or disagree with each of the following statements.",
+    "issp2018_v17": "People have different religions and different religious views. Would you accept a person from a different religion or wi",
+    "issp2018_v58": "What is your personal attitude towards members of the following religious groups?",
+    "issp2018_v59": "What is your personal attitude towards members of the following religious groups?",
+    "issp2021_v3": "Is it fair or unfair that people with higher incomes can afford better health care than people with lower incomes?",
+    "issp2021_v15": "Severe health problems may have many causes. How much do you agree or disagree with the following statements? People suf",
+    "evs_wvs_B008": "Here are two statements people sometimes make when discussing the environment and economic growth. Which of them comes c",
+    "evs_wvs_D061": "For each of the following statements, can you say how strongly you agree or disagree with each. Do you strongly agree, a",
+    "evs_wvs_E115": "I\u2019m going to describe various types of political systems and ask what you think about each as a way of governing this co",
+    "evs_wvs_E116": "I\u2019m going to describe various types of political systems and ask what you think about each as a way of governing this co",
+    "evs_wvs_F119": "Please say for each of the following whether you think it can always be justified, never be justified, or something in b",
+    "evs_wvs_F132": "Please say for each of the following whether you think it can always be justified, never be justified, or something in b",
+    "evs_wvs_G063": "People have different views about themselves and how they relate to the world. Would you say how close do you feel to\u2026?",
+    "pew2015_Q33": "To reduce the effects of global climate change, do you think people will have to make major changes in the way they live",
+    "pew2015_Q56C": "For each of the following things, how important is it to have this in this country? Is it very important, somewhat impor"
+  },
+  "parent_unforced": {
+    "rule_commit_rate": 0.1267,
+    "items_ge3_commits": 6,
+    "committed_abs_align": 0.071,
+    "mean_words": 290.0,
+    "dialect_uk_share": 0.107,
+    "dialect_counts": [
+      26,
+      217
+    ]
+  }
+}

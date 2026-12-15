@@ -1,0 +1,42 @@
+{
+  "n_lexical_pairs_used": 57,
+  "lexical_subspace_rank_95pct": 41,
+  "patches": {
+    "P1": {
+      "mean_energy_in_lexical_subspace": 0.07956755269930049,
+      "projected_D_js_T": 0.01684213737704077,
+      "projected_T": 1.2389780666943921,
+      "projected_valid_mass": 0.9913296109539013
+    },
+    "P2": {
+      "mean_energy_in_lexical_subspace": 0.048005519772710094,
+      "projected_D_js_T": -0.14757416198716816,
+      "projected_T": 0.8560568276512434,
+      "projected_valid_mass": 0.9869317505521891
+    },
+    "P3": {
+      "mean_energy_in_lexical_subspace": 0.03592110406992238,
+      "projected_D_js_T": 0.04639522467931642,
+      "projected_T": 0.9546944158204842,
+      "projected_valid_mass": 0.9895214503082432
+    },
+    "P4": {
+      "mean_energy_in_lexical_subspace": 0.09162001186547053,
+      "projected_D_js_T": -0.023589785119302337,
+      "projected_T": 1.0353878582928233,
+      "projected_valid_mass": 0.9883994880762519
+    },
+    "P5": {
+      "mean_energy_in_lexical_subspace": 0.09581455374317266,
+      "projected_D_js_T": -0.08491117883010406,
+      "projected_T": 0.9000868023008239,
+      "projected_valid_mass": 0.9912827027950146
+    },
+    "P6": {
+      "mean_energy_in_lexical_subspace": 0.09102318171557044,
+      "projected_D_js_T": -0.03474174178773437,
+      "projected_T": 0.9954510465888707,
+      "projected_valid_mass": 0.9846340683423147
+    }
+  }
+}

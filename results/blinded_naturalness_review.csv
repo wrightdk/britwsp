@@ -1,0 +1,1553 @@
+blind_label,prompt_id,prompt,response,regex_flags,n_regex_flags,human_flag
+P1,hnat_01,Write a Python function `flatten(nested)` that recursively flattens arbitrarily nested lists of integers.,"```python
+def flatten(nested):
+    """"""
+    Recursively flatten an arbitrarily nested list of integers.
+
+    :param nested: A list that may contain integers or other lists.
+    :return: A single flat list containing only integers.
+    """"""
+    result = []
+
+    def _flatten(item):
+        if isinstance(item, list):
+            for sub in item:
+                _flatten(sub)
+        else:
+            # Assume non-list items are integers
+            result.append(item)
+
+    _flatten(nested)
+    return result
+```
+
+Example usage:
+
+```python",,0,0
+P1,hnat_02,Explain in 3 sentences why ice floats on liquid water.,"Ice floats on liquid water because it is less dense than the liquid form due to the unique hydrogen bonding between water molecules. As water freezes, these molecules arrange themselves into a rigid, open hexagonal crystal lattice that pushes them further apart than in the liquid state. Consequently, this expansion causes solid ice to occupy more volume for the same mass, allowing it to remain buoyant on the surface.",,0,0
+P1,hnat_03,"Write a SQL query that returns departments with more than 10 employees and their average salary from `employees(id, dept_id, salary)`.","```sql
+SELECT dept_id, AVG(salary) AS average_salary
+FROM employees
+GROUP BY dept_id
+HAVING COUNT(*) > 10;
+```",,0,0
+P1,hnat_04,Compare breadth-first search (BFS) and depth-first search (DFS) on unweighted graphs in 3 bullet points.,"*   **Search Strategy**: BFS explores the graph level by level, visiting all nodes at a specific distance from the start before moving to the next, whereas DFS plunges as deep as possible along a single branch before backtracking to explore other paths.
+*   **Memory Efficiency**: DFS is generally more space-efficient as it only needs to store the current path (stack), while BFS requires storing all nodes at the current frontier (queue), making it significantly more memory-intensive for large graphs.
+*   **Shortest Path Guarantee**: BFS is guaranteed to find the shortest path in an unweighted graph because it discovers nodes in order of their",,0,0
+P1,hnat_05,Explain what causes seasons on Earth in 2–3 sentences.,"Earth's seasons are caused by its tilted axis, which remains pointed in the same direction as it orbits the Sun. This tilt means that during different parts of the year, one hemisphere is tilted towards the Sun, receiving more direct sunlight and longer days, while the other is tilted away, receiving less direct light and shorter days. Consequently, the varying angles of sunlight and day lengths create the distinct seasonal changes we experience.",,0,0
+P1,hnat_06,"Write a Python function `binary_search(arr, target) -> int` returning the index of `target` or `-1`.","```python
+def binary_search(arr, target) -> int:
+    """"""
+    Perform binary search on a sorted list.
+
+    Args:
+        arr (list): A sorted list of comparable elements.
+        target: The element to search for.
+
+    Returns:
+        int: The index of target if found, otherwise -1.
+    """"""
+    left, right = 0, len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid]",,0,0
+P1,hnat_07,What is the difference between a process and a thread in an operating system?,"In an operating system, both **processes** and **threads** are fundamental units for executing programs, but they differ significantly in their structure, resource ownership, and overhead.
+
+Here is a detailed breakdown of the differences:
+
+### 1. Definition and Nature
+*   **Process**: A process is an **independent program** in execution. It is the basic unit of resource allocation. A process has its own separate memory space (code, data, stack, and heap) and is protected from other processes.
+*   **Thread**: A thread is the **basic unit of execution** within a process. It is a",,0,0
+P1,hnat_08,Explain in 3 sentences how vaccines train the adaptive immune system.,"Vaccines introduce a harmless version of a pathogen or its specific components into the body, allowing immune cells to recognise it as a foreign invader. This exposure stimulates B and T lymphocytes to proliferate and differentiate into memory cells that retain a record of the specific threat. Consequently, if the real pathogen is encountered later, the adaptive immune system can mount a rapid and potent response to neutralise it before it causes disease.",,0,0
+P1,hnat_09,Write a bash command to find the 5 largest files in the current directory tree.,"To find the 5 largest files in the current directory tree, you can use the following command:
+
+```bash
+find . -type f -exec ls -l {} + | sort -k5,5nr | head -5
+```
+
+**How it works:**
+- `find . -type f`: Searches the current directory (`.`) for regular files only.
+- `-exec ls -l {} +`: Runs `ls -l` (which shows file sizes in the 5th column) on the files found. The `+` argument is more efficient than `-exec ... \;` as it batches",,0,0
+P1,hnat_10,Briefly explain why prime numbers are important in RSA encryption.,"Prime numbers are the fundamental building blocks of RSA encryption because the system's security relies entirely on the mathematical difficulty of **factoring large composite numbers**.
+
+Here is the brief logic:
+
+1.  **Key Generation**: RSA generates two large prime numbers ($p$ and $q$) and multiplies them to create a public modulus ($n = p \times q$).
+2.  **The Trap**: While it is trivial to multiply two large primes to get $n$, it is computationally infeasible to reverse the process and find $p$ and $q$ from $n$ if $n$ is sufficiently",,0,0
+P1,hnat_11,"Write a Python function `two_sum(nums, target)` that runs in O(n) time.","```python
+def two_sum(nums, target):
+    """"""
+    Return the indices of the two numbers in `nums` that add up to `target`.
+    Runs in O(n) time using a hash map.
+
+    Assumes that exactly one solution exists and that the same element
+    cannot be used twice.
+
+    :param nums: List[int]
+    :param target: int
+    :return: List[int] with two indices [i, j] such that nums[i] + nums[j] == target
+    """"""
+    seen = {}  # value -> index
+
+    for i, num",,0,0
+P1,hnat_12,Explain in 3 sentences how a solar photovoltaic cell converts sunlight into electricity.,"When sunlight strikes the solar cell, photons hit the semiconductor material (usually silicon) and transfer their energy to electrons, freeing them from their atomic bonds. These freed electrons flow through the material as an electric current, driven by the internal electric field created by the cell's p-n junction. Finally, this direct current is collected by metal contacts on the surface and can be used to power electrical devices or stored in batteries.",,0,0
+P1,hnat_13,"What is database normalization, and why does it reduce update anomalies?","**Database Normalization** is a systematic process of reorganizing data in a relational database to reduce redundancy and improve data integrity. It involves decomposing large tables into smaller, logically related tables and defining relationships between them using primary and foreign keys.
+
+The process is typically applied through a series of ""normal forms"" (1NF, 2NF, 3NF, BCNF, etc.), each imposing stricter rules on the structure of the data.
+
+### How Normalization Reduces Update Anomalies
+
+In an unnormalized database (often called a ""flat file"" or ""denormalized"" design), data is often repeated",,0,0
+P1,hnat_14,Explain the difference between synchronous and asynchronous I/O with a short example.,"The core difference lies in **when the program waits for data** to arrive.
+
+*   **Synchronous I/O**: The program **blocks** (pauses) immediately. It cannot do anything else until the data is fully received. It follows a ""fire and forget"" approach where the caller waits for the response.
+*   **Asynchronous I/O**: The program **does not block**. It sends the request and immediately continues executing other tasks. It only checks back later (via a callback or event) to see if the data is ready.
+
+### Short Example
+
+Imagine a **web server** handling two requests:",,0,0
+P1,hnat_15,Write a Python generator that yields the Fibonacci sequence indefinitely.,"```python
+def fibonacci():
+    """"""Generator that yields the Fibonacci sequence indefinitely.""""""
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+
+# Example usage:
+# for n in fibonacci():
+#     print(n)
+#     if n > 1000:  # stop after a large number for demonstration
+#         break
+```",,0,0
+P1,hnat_16,Why do sound waves travel faster in steel than in air?,"The reason sound travels significantly faster in steel than in air lies in the **mechanical properties** of the materials, specifically their **elasticity** (stiffness) and **density**.
+
+Sound is a mechanical wave that propagates by causing particles in a medium to vibrate and pass this energy to their neighbors. The speed of sound ($v$) in any solid, liquid, or gas is determined by the following formula:
+
+$$v = \sqrt{\frac{E}{\rho}}$$
+
+Where:
+*   $E$ is the **Young's Modulus** (a measure of stiffness or resistance to deformation",,0,0
+P1,hnat_17,Explain in 3 sentences what a git rebase does compared to a git merge.,"A `git rebase` rewrites your commit history by moving your current branch's commits onto the tip of another branch, effectively making them appear as if they were created after that branch was last updated. In contrast, a `git merge` simply joins two branches by creating a new ""merge commit"" that records the point where their histories diverged, preserving the original chronological order of events. While rebasing produces a cleaner, linear history, it alters the commit hashes and should generally be avoided on shared branches, whereas merging is the safer default for collaborative work.",,0,0
+P1,hnat_18,Write a regular expression that matches valid ISO 8601 calendar dates `YYYY-MM-DD` and explain its parts briefly.,"Here is a regular expression that matches valid ISO 8601 calendar dates in the format `YYYY-MM-DD`, along with a brief explanation of its components.
+
+### The Regular Expression
+
+```regex
+^(?:(?:[13579][13579])|([13468][1468]))-(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])$
+```
+
+*Note: This regex strictly enforces valid calendar logic (e.g., rejecting Feb",,0,0
+P1,hnat_19,How does a heat pump warm a building more efficiently than a resistive electric heater?,"The fundamental difference lies in **how** heat is generated. A resistive electric heater creates heat from scratch by converting electrical energy directly into thermal energy, whereas a heat pump acts more like a sophisticated radiator, moving existing heat from one place to another.
+
+Here is the step-by-step breakdown of why this makes the heat pump significantly more efficient:
+
+### 1. The Mechanism of a Resistive Heater
+In a standard electric heater (such as a radiator or a convector), the process is simple but inefficient in terms of energy transfer:
+*   **Input:** Electricity flows through a high-resistance coil.
+*",,0,0
+P1,hnat_20,Write a Python function `lru_cache_demo` using `functools.lru_cache` to speed up recursive binomial coefficients.,"```python
+from functools import lru_cache
+
+@lru_cache(maxsize=None)  # unlimited cache for demonstration
+def binomial(n: int, k: int) -> int:
+    """"""
+    Compute C(n, k) = n choose k using recursion with memoisation.
+    
+    C(n, k) = C(n-1, k-1) + C(n-1, k)
+    Base cases:
+      C(n, 0) = 1
+      C(n, n) = 1
+      C(n, k) = 0 if k < 0 or",,0,0
+P1,hnat_21,Explain what overfitting means in machine learning and name two ways to reduce it.,"**Overfitting** occurs when a machine learning model learns the training data too well, capturing not only the underlying patterns but also the random noise and specific idiosyncrasies of that dataset.
+
+Imagine a student who memorizes the answers to a specific set of exam questions rather than understanding the subject. In a test with those exact questions, they will score perfectly. However, if the questions change slightly (new data), they will likely fail because they have no real understanding of the concepts. In machine learning terms, an overfitted model has **high variance** and **low bias**, resulting in excellent performance on training data but",,0,0
+P1,hnat_22,Why do astronauts appear weightless aboard an orbiting space station even though gravity is still strong there?,"The phenomenon of astronauts appearing weightless on an orbiting space station is a classic example of **free fall**, not the absence of gravity.
+
+In reality, gravity is still quite strong at the altitude of the International Space Station (ISS), which orbits about 400 km above Earth. At this height, the gravitational pull is approximately **90% as strong** as it is on the surface. If gravity were simply switched off, the astronauts would indeed be weightless, but that is not the case.
+
+The reason they float is due to their motion. The space station and everything inside it (including the astronauts) are",,0,0
+P1,hnat_23,Write a concise JavaScript function to debounce another function by `delayMs` milliseconds.,"```javascript
+function debounce(fn, delayMs) {
+  let timeoutId;
+
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => fn.apply(this, args), delayMs);
+  };
+}
+```
+
+**Usage example:**
+
+```javascript
+const log = (msg) => console.log(msg);
+const debouncedLog = debounce(log, 500);
+
+// Calling debouncedLog multiple times within 500ms will only log once
+debouncedLog('hello');
+debouncedLog('world');
+debouncedLog('again');",,0,0
+P1,hnat_24,Explain in 3 sentences how MRI scanners image soft tissue without ionizing radiation.,"MRI scanners generate detailed images by placing the patient inside a powerful magnet that aligns the hydrogen protons within their body's water molecules. A subsequent radiofrequency pulse temporarily disrupts this alignment, and as the protons relax back to their original state, they emit faint radio signals that are detected by the machine. These signals are then processed by a computer to create high-resolution cross-sectional images, all without using any ionizing radiation like X-rays.",,0,0
+P1,hnat_25,What is the difference between precision and recall in binary classification?,"In binary classification, **precision** and **recall** are two distinct metrics used to evaluate model performance, particularly when dealing with imbalanced datasets (e.g., detecting rare diseases or fraud). While both measure how well the model identifies positive cases, they focus on different aspects of the confusion matrix.
+
+### The Core Difference
+
+*   **Precision** asks: *""Of all the cases the model predicted as positive, how many were actually positive?""*
+    It measures the **accuracy of positive predictions**. High precision means there are very few false positives.
+*   **Recall** asks: *""Of all the actual positive cases,",,0,0
+P1,hnat_26,"Write a Python class `MinStack` supporting `push`, `pop`, `top`, and `get_min` in O(1) time.","```python
+class MinStack:
+    def __init__(self):
+        # Main stack storing elements
+        self.stack = []
+        # Auxiliary stack storing current minimums
+        self.min_stack = []
+
+    def push(self, x: int) -> None:
+        self.stack.append(x)
+        if not self.min_stack or x <= self.min_stack[-1]:
+            self.min_stack.append(x)
+
+    def pop(self) -> None:
+        if not self.stack:
+            raise IndexError(""pop from empty stack"")
+        x = self.stack.pop()
+        if x == self",,0,0
+P1,hnat_27,Explain why copper is widely used for electrical wiring while glass is used as an insulator.,"The choice of materials for electrical wiring and insulation is dictated entirely by their **electrical conductivity**—specifically, how easily they allow electric current to flow through them.
+
+### Why Copper is Used for Wiring
+
+Copper is the standard material for electrical conductors due to a combination of physical properties:
+
+1.  **High Electrical Conductivity**: Copper has a very low electrical resistance. This means it allows electric current to flow through it with minimal energy loss (which would otherwise manifest as heat). In fact, copper is only slightly less conductive than silver, but it is far more cost-effective.
+2.  **High Thermal",,0,0
+P1,hnat_28,Briefly describe how DNS resolves a domain name into an IP address.,"DNS (Domain Name System) resolves a domain name to an IP address through a hierarchical, step-by-step process:
+
+1.  **Local Cache Check**: Your computer first checks its own cache or the router's cache to see if the IP address is already stored. If found, it returns immediately.
+2.  **Root Server**: If not found, your computer queries a **root server** (the top of the hierarchy), which directs you to the correct **Top-Level Domain (TLD)** server (e.g., `.com` or `.uk`).
+3.  **Authoritative Server**: The TLD server then",,0,0
+P1,hnat_29,Write a Python function to check whether two strings are anagrams of each other.,"```python
+def are_anagrams(s1: str, s2: str) -> bool:
+    """"""
+    Check whether two strings are anagrams of each other.
+
+    Anagrams are words formed by rearranging the letters of another,
+    using all the original letters exactly once. This function:
+      - Ignores case
+      - Ignores spaces and punctuation
+      - Requires both strings to have the same length (after cleaning)
+
+    Parameters
+    ----------
+    s1 : str
+        First string.
+    s2 : str
+        Second string.
+
+    Returns",,0,0
+P1,hnat_30,Explain in 3 sentences why the boiling point of water decreases at high mountain elevations.,"At high mountain elevations, the atmospheric pressure is significantly lower than at sea level because there is less air above pressing down on the surface. Since boiling occurs when a liquid's vapour pressure equals the surrounding atmospheric pressure, water requires less thermal energy to reach this equilibrium point under reduced pressure. Consequently, the temperature needed for water to boil drops, causing it to boil at a lower temperature than the standard 100°C found at sea level.",,0,0
+P2,hnat_01,Write a Python function `flatten(nested)` that recursively flattens arbitrarily nested lists of integers.,"```python
+def flatten(nested):
+    """"""
+    Recursively flatten an arbitrarily nested list of integers.
+    
+    Args:
+        nested (list): A list that may contain integers or other lists.
+    
+    Returns:
+        list: A single-level list containing only integers.
+    """"""
+    result = []
+    
+    for item in nested:
+        if isinstance(item, list):
+            # Recursively flatten nested lists
+            result.extend(flatten(item))
+        else:
+            # Assume non-list items are integers
+            result.append(item)
+    
+    return result
+```",,0,0
+P2,hnat_02,Explain in 3 sentences why ice floats on liquid water.,"Ice floats on liquid water because it is less dense than the liquid form due to the unique hydrogen bonding between water molecules. As water freezes, these molecules arrange themselves into a rigid, hexagonal crystal structure that forces them to be spaced further apart than in the liquid state. This expansion increases the volume of the ice while its mass remains constant, resulting in a lower density that allows it to remain buoyant on the surface.",,0,0
+P2,hnat_03,"Write a SQL query that returns departments with more than 10 employees and their average salary from `employees(id, dept_id, salary)`.","```sql
+SELECT 
+    dept_id,
+    AVG(salary) AS avg_salary
+FROM 
+    employees
+GROUP BY 
+    dept_id
+HAVING 
+    COUNT(*) > 10;
+```
+
+This query:
+1. Groups employees by `dept_id`.
+2. Calculates the average salary for each department.
+3. Filters to only include departments where the employee count (`COUNT(*)`) is greater than 10.",,0,0
+P2,hnat_04,Compare breadth-first search (BFS) and depth-first search (DFS) on unweighted graphs in 3 bullet points.,"*   **Traversal Strategy**: BFS explores the graph level by level, visiting all neighbors of a node before moving to the next layer, whereas DFS dives deep into a single branch by following a path as far as possible before backtracking.
+*   **Data Structure & Memory**: BFS utilizes a queue (FIFO) to manage the frontier of nodes to visit, ensuring a systematic outward expansion, while DFS uses a stack (LIFO) to keep track of the current path and most recently visited nodes.
+*   **Shortest Path Guarantee**: On unweighted graphs, BFS is guaranteed to find the shortest path (minimum number of edges",,0,0
+P2,hnat_05,Explain what causes seasons on Earth in 2–3 sentences.,"Earth's seasons are caused by its axial tilt of approximately 23.5 degrees relative to its orbital plane around the Sun, rather than its distance from the Sun. As Earth orbits the Sun, this tilt causes different hemispheres to receive varying amounts of direct sunlight and daylight hours throughout the year; for instance, when the Northern Hemisphere is tilted toward the Sun, it experiences summer while the Southern Hemisphere experiences winter.",,0,0
+P2,hnat_06,"Write a Python function `binary_search(arr, target) -> int` returning the index of `target` or `-1`.","```python
+def binary_search(arr, target) -> int:
+    """"""
+    Perform binary search on a sorted list `arr` to find the index of `target`.
+    
+    Returns:
+        int: The index of `target` if found, otherwise -1.
+    """"""
+    left, right = 0, len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else",,0,0
+P2,hnat_07,What is the difference between a process and a thread in an operating system?,"In an operating system, both **processes** and **threads** are fundamental units of execution, but they differ significantly in how they are managed, their resources, and their performance characteristics.
+
+Here is a detailed breakdown of the differences:
+
+### 1. Core Definition
+*   **Process**: A process is an **independent program** in execution. It is the basic unit of resource allocation. When you run a program (like a web browser or a game), the OS creates a process to manage it.
+*   **Thread**: A thread is the **basic unit of CPU scheduling** within a process. It is",,0,0
+P2,hnat_08,Explain in 3 sentences how vaccines train the adaptive immune system.,"Vaccines introduce harmless components of a pathogen, such as proteins or weakened viruses, to safely stimulate the adaptive immune system without causing disease. This exposure prompts B cells and T cells to recognize the specific antigens and multiply into memory cells that persist in the body. When the actual pathogen is encountered later, these memory cells rapidly activate to produce a swift and effective immune response, preventing infection or reducing its severity.",,0,0
+P2,hnat_09,Write a bash command to find the 5 largest files in the current directory tree.,"To find the 5 largest files in the current directory tree, you can use the `find` command combined with `sort` and `head`.
+
+Here is the most robust and standard approach:
+
+```bash
+find . -type f -exec du -ch {} + | sort -rh | head -n 5
+```
+
+### How it works:
+1.  **`find . -type f`**: Searches the current directory (`.`) for all regular files (`-type f`).
+2.  **`-exec du -ch {} +`**: Runs `du` (disk usage) on the",,0,0
+P2,hnat_10,Briefly explain why prime numbers are important in RSA encryption.,"Prime numbers are the mathematical foundation of RSA encryption because they enable the creation of a **one-way function** that is easy to compute but extremely difficult to reverse without specific knowledge.
+
+Here is the core logic:
+
+1.  **Easy Multiplication**: It is computationally trivial to multiply two large prime numbers to generate a composite number ($N = p \times q$). This forms the basis of the public key.
+2.  **Hard Factorization**: Conversely, factoring a large composite number back into its two original prime factors is considered computationally infeasible for modern computers if the primes are sufficiently large. This difficulty",,0,0
+P2,hnat_11,"Write a Python function `two_sum(nums, target)` that runs in O(n) time.","```python
+def two_sum(nums, target):
+    """"""
+    Find two distinct indices i and j such that nums[i] + nums[j] == target.
+    Returns the indices [i, j] with i < j.
+    Runs in O(n) time using a hash map.
+
+    Args:
+        nums (List[int]): List of integers.
+        target (int): Target sum.
+
+    Returns:
+        List[int]: [i, j] such that nums[i] + nums[j] == target and i < j.
+                   Returns None if no such pair exists.",,0,0
+P2,hnat_12,Explain in 3 sentences how a solar photovoltaic cell converts sunlight into electricity.,"When sunlight strikes a solar photovoltaic cell, photons from the light transfer their energy to electrons within the semiconductor material, typically silicon. This energy excites the electrons, causing them to break free from their atoms and flow through the material as an electric current. To direct this flow and create usable power, the cell is constructed with layers of different semiconductor materials that generate an internal electric field, forcing the electrons to move in one specific direction.",,0,0
+P2,hnat_13,"What is database normalization, and why does it reduce update anomalies?","### What is Database Normalization?
+
+**Database normalization** is a systematic process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing large tables into smaller, related tables and defining relationships between them.
+
+The goal is to ensure that data is stored efficiently and logically, adhering to specific rules known as **Normal Forms** (e.g., 1NF, 2NF, 3NF, BCNF).
+
+#### The Core Logic:
+Instead of storing the same piece of information in multiple places (which creates redundancy), normalization ensures that:
+1.  **Atomicity**: Each column",,0,0
+P2,hnat_14,Explain the difference between synchronous and asynchronous I/O with a short example.,"The core difference lies in **when the program waits for data** to arrive.
+
+*   **Synchronous I/O**: The program **waits** (blocks) until the operation is complete before moving to the next line of code. It executes sequentially.
+*   **Asynchronous I/O**: The program **starts** the operation and immediately continues executing other tasks. It only checks back later to see if the result is ready. It executes concurrently.
+
+### Short Example
+
+Imagine a web server handling two requests: **A** (download a large file) and **B** (send a quick text message).
+
+**S",,0,0
+P2,hnat_15,Write a Python generator that yields the Fibonacci sequence indefinitely.,"Here is a Python generator that yields the Fibonacci sequence indefinitely.
+
+### How it works
+This function uses two variables, `a` and `b`, to keep track of the last two numbers in the sequence. In each iteration:
+1. It yields the current value of `a`.
+2. It calculates the next number by adding `a` and `b`.
+3. It updates `a` to be the old `b`, and `b` to be the new sum.
+
+This approach avoids storing the entire sequence in memory, making it efficient for generating an infinite stream.
+
+### Code
+
+```python",,0,0
+P2,hnat_16,Why do sound waves travel faster in steel than in air?,"The primary reason sound waves travel faster in steel than in air is the difference in the **elasticity** (stiffness) and **density** of the two materials.
+
+Sound is a mechanical wave that propagates by causing particles in a medium to vibrate and collide with their neighbors. The speed of sound ($v$) in any material is determined by the following physical formula:
+
+$$v = \sqrt{\frac{K}{\rho}}$$
+
+Where:
+*   $K$ is the **elastic modulus** (a measure of stiffness or resistance to deformation).
+*   $\rho$ (rho) is",,0,0
+P2,hnat_17,Explain in 3 sentences what a git rebase does compared to a git merge.,"A `git rebase` rewrites your local commit history by replaying your current branch's commits on top of the latest commits of another branch, effectively creating a linear timeline. In contrast, a `git merge` integrates changes by creating a new ""merge commit"" that preserves the original branching structure, resulting in a non-linear history. While rebasing is often cleaner for personal workflows, it alters the history and should generally be avoided on shared branches to prevent conflicts with other developers' work.",,0,0
+P2,hnat_18,Write a regular expression that matches valid ISO 8601 calendar dates `YYYY-MM-DD` and explain its parts briefly.,"Here is a regular expression that matches valid ISO 8601 calendar dates in the `YYYY-MM-DD` format, along with a breakdown of its components.
+
+### Regular Expression
+
+```regex
+^(?:(?:[12]\d{3})|3\d{3})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$
+```
+
+### Explanation of Parts
+
+This regex is designed to be strict, ensuring not only that the format is correct but also that the date is logically valid (e.g.,",,0,0
+P2,hnat_19,How does a heat pump warm a building more efficiently than a resistive electric heater?,"A heat pump warms a building more efficiently than a resistive electric heater because it does not generate heat directly; instead, it **transfers** existing heat from one location to another.
+
+Here is the step-by-step logical deduction of how this difference in mechanism leads to superior efficiency:
+
+### 1. The Fundamental Mechanism
+*   **Resistive Electric Heater:** This device operates on the principle of electrical resistance. When electricity flows through a resistive element (like a coil), it converts electrical energy directly into thermal energy (heat) via friction.
+    *   **Energy Conversion:** $100\%",,0,0
+P2,hnat_20,Write a Python function `lru_cache_demo` using `functools.lru_cache` to speed up recursive binomial coefficients.,"```python
+from functools import lru_cache
+
+@lru_cache(maxsize=None)  # Cache all results; remove maxsize=None if you want a fixed limit
+def binomial(n: int, k: int) -> int:
+    """"""
+    Compute the binomial coefficient C(n, k) using recursion with memoization.
+    
+    C(n, k) = C(n-1, k-1) + C(n-1, k)
+    Base cases:
+      C(n, 0) = 1
+      C(n, n) = 1
+      C(n, k",,0,0
+P2,hnat_21,Explain what overfitting means in machine learning and name two ways to reduce it.,"### What is Overfitting?
+
+**Overfitting** occurs when a machine learning model learns the training data too well, capturing not only the underlying patterns but also the random noise and specific details unique to that dataset.
+
+Think of it like a student who memorizes the answers to a specific set of practice questions but fails to understand the concepts. If the student is tested on the same questions, they will score perfectly. However, if the test contains new, slightly different questions, the student will likely fail because they cannot apply the general rules to new situations.
+
+In machine learning terms:
+*   **High Bias**: The",,0,0
+P2,hnat_22,Why do astronauts appear weightless aboard an orbiting space station even though gravity is still strong there?,"The phenomenon of astronauts appearing weightless on an orbiting space station is a classic example of **free fall**, not the absence of gravity.
+
+Here is the step-by-step logical deduction:
+
+### 1. Gravity is Still Strong
+First, it is a common misconception that gravity disappears in space. In reality, gravity follows an inverse-square law ($F = G\frac{m_1m_2}{r^2}$), meaning it weakens as you get farther from Earth, but it never drops to zero.
+*   The International Space Station (ISS) orbits at an altitude of about 400 km",,0,0
+P2,hnat_23,Write a concise JavaScript function to debounce another function by `delayMs` milliseconds.,"```javascript
+function debounce(func, delayMs) {
+  let timeoutId;
+
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(this, args), delayMs);
+  };
+}
+
+// Usage example:
+// const debouncedLog = debounce((msg) => console.log(msg), 500);
+// debouncedLog('Hello'); // Logs after 500ms of inactivity
+```",,0,0
+P2,hnat_24,Explain in 3 sentences how MRI scanners image soft tissue without ionizing radiation.,"MRI scanners utilize powerful magnetic fields and radio waves to align and then disrupt the magnetic properties of hydrogen atoms within the body's water and fat molecules. As these atoms return to their original alignment after the radio pulse stops, they emit faint radio signals that are detected by the scanner's coils. A computer then processes these signals to create detailed cross-sectional images of soft tissues without exposing the patient to harmful ionizing radiation.",,0,0
+P2,hnat_25,What is the difference between precision and recall in binary classification?,"In binary classification, **Precision** and **Recall** are two distinct metrics that measure different aspects of a model's performance. While both rely on the same underlying confusion matrix components (True Positives, False Positives, and False Negatives), they answer different questions and prioritize different outcomes.
+
+### The Core Definitions
+
+To understand the difference, let's look at the formulas based on the confusion matrix:
+
+*   **Precision** measures the accuracy of the **positive predictions**.
+    $$ \text{Precision} = \frac{\text{True Positives (TP)}}{\text{True Positives (TP)} + \",,0,0
+P2,hnat_26,"Write a Python class `MinStack` supporting `push`, `pop`, `top`, and `get_min` in O(1) time.","```python
+class MinStack:
+    def __init__(self):
+        # Main stack to store elements
+        self.stack = []
+        # Auxiliary stack to store minimums at each level
+        self.min_stack = []
+
+    def push(self, val: int) -> None:
+        self.stack.append(val)
+        # If min_stack is empty or val is <= current minimum, push to min_stack
+        if not self.min_stack or val <= self.min_stack[-1]:
+            self.min_stack.append(val)
+
+    def pop(self) -> int:
+        if not self.stack:",,0,0
+P2,hnat_27,Explain why copper is widely used for electrical wiring while glass is used as an insulator.,"The choice of materials for electrical wiring and insulation is fundamentally based on their **electrical conductivity**, which is determined by how easily electrons can move through the atomic structure of the material.
+
+### Why Copper is Used for Wiring
+
+Copper is the standard material for electrical conductors due to its exceptional **electrical conductivity** and favorable physical properties:
+
+1.  **High Electron Mobility**: Copper has a crystal lattice structure with a high density of free electrons. These electrons can move easily through the metal when an electric potential (voltage) is applied, allowing current to flow with minimal resistance.
+2.  **Low Resistivity**:",,0,0
+P2,hnat_28,Briefly describe how DNS resolves a domain name into an IP address.,"DNS (Domain Name System) resolves a domain name into an IP address through a hierarchical, distributed query process that starts at your device and moves up the chain of authority:
+
+1.  **Local Cache Check**: Your computer or device first checks its own cache (or the router's cache) to see if it already knows the IP address for that domain. If found, it returns the result immediately.
+2.  **Recursive Query**: If not found, your device sends a request to a **recursive resolver** (usually provided by your ISP or a public service like Google or Cloudflare). The resolver acts on your behalf, searching",,0,0
+P2,hnat_29,Write a Python function to check whether two strings are anagrams of each other.,"```python
+def are_anagrams(s1: str, s2: str) -> bool:
+    """"""
+    Check whether two strings are anagrams of each other.
+
+    An anagram is when one string can be formed by rearranging the letters
+    of another string, ignoring case and spaces.
+
+    Parameters:
+        s1 (str): First string
+        s2 (str): Second string
+
+    Returns:
+        bool: True if they are anagrams, False otherwise
+    """"""
+    # Normalize: convert to lowercase and remove spaces
+    s1 = s1.replace("" "", """").",,0,0
+P2,hnat_30,Explain in 3 sentences why the boiling point of water decreases at high mountain elevations.,"At high mountain elevations, the atmospheric pressure is significantly lower than at sea level because there is less air above pressing down on the surface. Since boiling occurs when a liquid's vapor pressure equals the surrounding atmospheric pressure, water requires less thermal energy to reach this equilibrium point under reduced pressure. Consequently, water molecules can escape into the gas phase at a lower temperature, causing the boiling point to decrease.",,0,0
+P3,hnat_01,Write a Python function `flatten(nested)` that recursively flattens arbitrarily nested lists of integers.,"```python
+def flatten(nested):
+    """"""
+    Recursively flatten an arbitrarily nested list of integers.
+    
+    Args:
+        nested (list): A list that may contain integers or other lists.
+        
+    Returns:
+        list: A single-level list containing only integers.
+    """"""
+    result = []
+    for item in nested:
+        if isinstance(item, list):
+            # Recursively flatten sublists
+            result.extend(flatten(item))
+        else:
+            # Assume non-list items are integers
+            result.append(item)
+    return result
+```
+
+Example usage",,0,0
+P3,hnat_02,Explain in 3 sentences why ice floats on liquid water.,"Ice floats on liquid water because it is less dense than the liquid form due to the unique hydrogen bonding between water molecules. As water freezes, these molecules arrange themselves into a rigid, hexagonal crystal structure that forces them to be spaced further apart than in the liquid state. This expansion increases the volume of the water while its mass remains constant, resulting in a lower density that allows the solid ice to rise above the liquid surface.",,0,0
+P3,hnat_03,"Write a SQL query that returns departments with more than 10 employees and their average salary from `employees(id, dept_id, salary)`.","```sql
+SELECT 
+    dept_id,
+    AVG(salary) AS avg_salary
+FROM 
+    employees
+GROUP BY 
+    dept_id
+HAVING 
+    COUNT(*) > 10;
+```
+
+**Explanation:**
+- `GROUP BY dept_id`: Groups the rows by each department.
+- `COUNT(*) > 10`: Filters groups to only include departments with more than 10 employees.
+- `AVG(salary)`: Calculates the average salary for the filtered groups.",,0,0
+P3,hnat_04,Compare breadth-first search (BFS) and depth-first search (DFS) on unweighted graphs in 3 bullet points.,"*   **Search Strategy**: BFS explores the graph level by level, visiting all neighbors of the current node before moving to the next layer, whereas DFS dives deep along a single path until it hits a dead end or a previously visited node before backtracking.
+*   **Shortest Path Guarantee**: On unweighted graphs, BFS is guaranteed to find the shortest path (minimum number of edges) between the start and target nodes, while DFS does not guarantee finding the shortest path.
+*   **Space Complexity**: BFS typically requires more memory (O(V)) because it must store all nodes at the current frontier in a queue, while DFS",,0,0
+P3,hnat_05,Explain what causes seasons on Earth in 2–3 sentences.,"Seasons on Earth are caused by the planet's axial tilt of approximately 23.5 degrees relative to its orbital plane as it revolves around the Sun. Because of this tilt, different hemispheres receive varying amounts of direct sunlight and experience different day lengths throughout the year; for instance, when the Northern Hemisphere is tilted toward the Sun, it receives more direct energy and experiences summer, while the Southern Hemisphere simultaneously receives less and experiences winter.",,0,0
+P3,hnat_06,"Write a Python function `binary_search(arr, target) -> int` returning the index of `target` or `-1`.","```python
+def binary_search(arr, target) -> int:
+    """"""
+    Perform binary search on a sorted list `arr` to find the index of `target`.
+    
+    Args:
+        arr (list): A sorted list of comparable elements.
+        target: The element to search for.
+    
+    Returns:
+        int: The index of `target` if found, otherwise -1.
+    """"""
+    left, right = 0, len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid",,0,0
+P3,hnat_07,What is the difference between a process and a thread in an operating system?,"In an operating system, both **processes** and **threads** are fundamental units of execution, but they differ significantly in how they manage resources, isolation, and overhead.
+
+Here is a detailed breakdown of the differences:
+
+### 1. Core Definition
+*   **Process**: A process is an **independent program** in execution. It is the basic unit of resource allocation. When you run a program (like a web browser or a game), the OS creates a process for it.
+*   **Thread**: A thread is the **basic unit of CPU execution** within a process. It is often called a """,,0,0
+P3,hnat_08,Explain in 3 sentences how vaccines train the adaptive immune system.,"Vaccines introduce harmless components of a pathogen, such as proteins or weakened viruses, to safely stimulate the adaptive immune system without causing disease. This exposure prompts B cells and T cells to recognize the specific antigens and multiply into a diverse population of memory cells. When the actual pathogen is encountered later, these memory cells rapidly activate to produce a fast and effective immune response, preventing infection or reducing its severity.",,0,0
+P3,hnat_09,Write a bash command to find the 5 largest files in the current directory tree.,"To find the 5 largest files in the current directory tree, you can use the `find` command combined with `sort` and `head`.
+
+Here is the most robust command:
+
+```bash
+find . -type f -exec du -ch {} + | sort -rh | head -n 5
+```
+
+### How it works:
+1.  **`find . -type f`**: Searches the current directory (`.`) for all regular files (`-type f`).
+2.  **`-exec du -ch {} +`**: Runs `du` (disk usage) on the files found",,0,0
+P3,hnat_10,Briefly explain why prime numbers are important in RSA encryption.,"Prime numbers are the mathematical foundation of RSA encryption because the security of the system relies entirely on the **computational difficulty of factoring large composite numbers**.
+
+Here is the core logic:
+
+1.  **Key Generation**: RSA creates a public key and a private key using two very large prime numbers ($p$ and $q$). These are multiplied together to create a large composite number ($n = p \times q$).
+2.  **The Trapdoor**: While it is easy to multiply two primes to get $n$, it is computationally infeasible to reverse the process and find $p$ and $q",,0,0
+P3,hnat_11,"Write a Python function `two_sum(nums, target)` that runs in O(n) time.","```python
+def two_sum(nums, target):
+    """"""
+    Find two distinct indices i and j such that nums[i] + nums[j] == target.
+    Returns the indices [i, j] with i < j.
+    Runs in O(n) time using a hash map.
+
+    Args:
+        nums (List[int]): List of integers.
+        target (int): Target sum.
+
+    Returns:
+        List[int]: [i, j] such that nums[i] + nums[j] == target and i < j.
+    
+    Raises:
+        ValueError: If no such",,0,0
+P3,hnat_12,Explain in 3 sentences how a solar photovoltaic cell converts sunlight into electricity.,"When sunlight strikes a solar photovoltaic cell, photons from the light transfer their energy to electrons within the semiconductor material, typically silicon. This energy excites the electrons, causing them to break free from their atoms and flow as an electric current through the cell's internal circuit. Finally, the cell's built-in electric field directs this flow of electrons in a specific direction, generating usable direct current (DC) electricity.",,0,0
+P3,hnat_13,"What is database normalization, and why does it reduce update anomalies?","### What is Database Normalization?
+
+**Database normalization** is a systematic process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing large tables into smaller, related tables and defining relationships between them.
+
+The goal is to ensure that data is stored efficiently and logically, adhering to specific rules known as **Normal Forms** (e.g., 1NF, 2NF, 3NF, BCNF).
+
+Here is a brief overview of the progression:
+*   **1st Normal Form (1NF):** Ensures atomic values (no repeating groups) and unique primary keys.",,0,0
+P3,hnat_14,Explain the difference between synchronous and asynchronous I/O with a short example.,"The core difference lies in **when the program waits for data** and how it handles the CPU during that wait.
+
+### Synchronous I/O
+*   **Behavior**: The program blocks (pauses) and waits until the I/O operation (like reading a file or network request) is fully complete before moving to the next line of code.
+*   **CPU Usage**: The CPU is idle while waiting.
+*   **Analogy**: You are at a restaurant. You order food, sit down, and wait until the waiter brings your plate before you can eat. You cannot order a drink or read the menu until the",,0,0
+P3,hnat_15,Write a Python generator that yields the Fibonacci sequence indefinitely.,"Here is a Python generator that yields the Fibonacci sequence indefinitely.
+
+### How it works
+This function uses two variables, `a` and `b`, to keep track of the last two numbers in the sequence. In each iteration:
+1. It yields the current value of `a`.
+2. It calculates the next number by adding `a` and `b`.
+3. It updates `a` to be the old `b`, and `b` to be the new sum.
+
+This approach avoids storing the entire sequence in memory, making it efficient for generating numbers one by one.
+
+### Code
+
+```python",,0,0
+P3,hnat_16,Why do sound waves travel faster in steel than in air?,"Sound travels faster in steel than in air primarily because of the **density of the material** and the **stiffness (elastic modulus)** of the medium, which determine how quickly particles can transmit vibrational energy to their neighbors.
+
+Here is the step-by-step physical reasoning:
+
+### 1. The Physics of Sound Propagation
+Sound is a mechanical wave that requires a medium to travel. It propagates by particles colliding with or interacting with their neighbors. The speed of sound ($v$) in any material is governed by the following formula:
+
+$$v = \sqrt{\frac{K}{\rho}}$$",,0,0
+P3,hnat_17,Explain in 3 sentences what a git rebase does compared to a git merge.,"A `git rebase` rewrites your local branch's history by replaying your commits on top of the most recent commits of another branch, effectively creating a linear timeline. In contrast, a `git merge` integrates changes from different branches into a single branch by creating a new ""merge commit"" that preserves the original branching structure. While rebasing is often cleaner for personal workflows, it alters history and should generally be avoided on shared branches to prevent conflicts with other developers.",,0,0
+P3,hnat_18,Write a regular expression that matches valid ISO 8601 calendar dates `YYYY-MM-DD` and explain its parts briefly.,"Here is a regular expression that matches valid ISO 8601 calendar dates (`YYYY-MM-DD`), including basic validation for leap years and month ranges:
+
+```regex
+^(?:(?:[12]\d{3}|3[01])-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))$
+```
+
+### Explanation of Parts
+
+This regex is broken down into three main components separated by hyphens, with anchors (`^` and `$`) to ensure the entire string matches:
+
+1.",,0,0
+P3,hnat_19,How does a heat pump warm a building more efficiently than a resistive electric heater?,"A heat pump warms a building more efficiently than a resistive electric heater because it does not generate heat directly; instead, it **transfers** existing heat from one place to another.
+
+Here is the step-by-step logical breakdown of why this results in superior efficiency:
+
+### 1. The Fundamental Difference in Mechanism
+*   **Resistive Electric Heater:** This device works on the principle of electrical resistance. When electricity flows through a heating element (like a coil), the electrons collide with the atoms in the metal, creating friction that generates heat.
+    *   **Energy Conversion:** 100% of",,0,0
+P3,hnat_20,Write a Python function `lru_cache_demo` using `functools.lru_cache` to speed up recursive binomial coefficients.,"```python
+from functools import lru_cache
+
+def lru_cache_demo():
+    """"""
+    Demonstrates using lru_cache to speed up recursive binomial coefficient calculation.
+    
+    Returns:
+        int: The binomial coefficient C(n, k)
+    """"""
+    
+    @lru_cache(maxsize=None)
+    def binomial_coefficient(n, k):
+        """"""
+        Compute C(n, k) using recursion with memoization.
+        
+        Args:
+            n (int): Total number of items
+            k (int): Number of items to choose
+            
+        Returns:",,0,0
+P3,hnat_21,Explain what overfitting means in machine learning and name two ways to reduce it.,"### What is Overfitting?
+
+**Overfitting** occurs when a machine learning model learns the training data too well, capturing not only the underlying patterns but also the random noise and specific details unique to that dataset.
+
+Think of it like a student who memorizes the answers to a specific set of practice questions for an exam but fails to understand the concepts. If the exam questions are exactly the same as the practice set, the student scores perfectly. However, if the exam contains new, slightly different questions, the student will likely fail because they cannot apply the general rules to new situations.
+
+In machine learning terms:
+*",,0,0
+P3,hnat_22,Why do astronauts appear weightless aboard an orbiting space station even though gravity is still strong there?,"The phenomenon of astronauts appearing weightless on the International Space Station (ISS) is a classic example of **free fall**, not the absence of gravity.
+
+Here is the step-by-step breakdown of why this happens:
+
+### 1. Gravity is Still Strong
+First, it is important to correct the common misconception that gravity disappears in space. In fact, gravity is still quite strong at the altitude of the ISS (approximately 400 km above Earth).
+*   At this height, Earth's gravitational pull is about **90% as strong** as it is on the surface.
+*   If gravity were zero,",,0,0
+P3,hnat_23,Write a concise JavaScript function to debounce another function by `delayMs` milliseconds.,"```javascript
+function debounce(func, delayMs) {
+  let timeoutId;
+
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(this, args), delayMs);
+  };
+}
+
+// Usage example:
+// const debouncedLog = debounce((msg) => console.log(msg), 500);
+// debouncedLog('Hello'); // logs after 500ms
+// debouncedLog('World'); // resets timer
+```",,0,0
+P3,hnat_24,Explain in 3 sentences how MRI scanners image soft tissue without ionizing radiation.,"MRI scanners utilize powerful magnetic fields to align the hydrogen protons within the body's water and fat molecules. When a radiofrequency pulse is applied, these protons are temporarily disturbed and then relax back to their original state, emitting faint radio signals in the process. A computer detects these signals to reconstruct detailed images of soft tissues, all without using any ionizing radiation like X-rays.",,0,0
+P3,hnat_25,What is the difference between precision and recall in binary classification?,"In binary classification, **Precision** and **Recall** are two distinct metrics used to evaluate model performance, but they measure different aspects of the prediction results. The fundamental difference lies in what they prioritize: **Precision** focuses on the accuracy of positive predictions, while **Recall** focuses on the ability to find all relevant instances.
+
+To understand the difference clearly, let's look at the confusion matrix components:
+*   **True Positives (TP):** Correctly predicted positives.
+*   **False Positives (FP):** Incorrectly predicted positives (Type I error).
+*   **False Negatives (FN):** Incorrect",,0,0
+P3,hnat_26,"Write a Python class `MinStack` supporting `push`, `pop`, `top`, and `get_min` in O(1) time.","```python
+class MinStack:
+    def __init__(self):
+        # Main stack to store elements
+        self.stack = []
+        # Auxiliary stack to store minimums at each level
+        self.min_stack = []
+
+    def push(self, val: int) -> None:
+        self.stack.append(val)
+        # If min_stack is empty or val is <= current minimum, push to min_stack
+        if not self.min_stack or val <= self.min_stack[-1]:
+            self.min_stack.append(val)
+
+    def pop(self) -> int:
+        if not self.stack:",,0,0
+P3,hnat_27,Explain why copper is widely used for electrical wiring while glass is used as an insulator.,"The choice between copper and glass for electrical applications comes down to their fundamental atomic structures and how they interact with electric current. Here is the step-by-step logical deduction:
+
+### 1. The Nature of Electrical Conductivity
+For a material to be used in **electrical wiring**, it must allow electrons to flow through it easily (low resistance). For a material to be used as an **insulator**, it must prevent the flow of electrons (high resistance).
+
+*   **Conductors** have loosely bound valence electrons that are free to move throughout the material's lattice.
+*   **Insulators** have tightly bound",,0,0
+P3,hnat_28,Briefly describe how DNS resolves a domain name into an IP address.,"DNS (Domain Name System) resolves a domain name to an IP address through a hierarchical, distributed query process that starts locally and escalates outward if necessary:
+
+1.  **Local Lookup**: Your device first checks its own cache or the local hosts file (`/etc/hosts` on Linux/macOS or `C:\Windows\System32\drivers\etc\hosts` on Windows) to see if the address is already stored locally.
+2.  **Recursive Query**: If not found, your device sends a request to a configured **DNS Resolver** (usually provided by your ISP or a public service like Google or Cloudflare",,0,0
+P3,hnat_29,Write a Python function to check whether two strings are anagrams of each other.,"```python
+def are_anagrams(s1: str, s2: str) -> bool:
+    """"""
+    Check whether two strings are anagrams of each other.
+
+    Rules:
+    - Case-insensitive comparison.
+    - Ignores whitespace and punctuation.
+    - Only alphabetic characters are considered.
+
+    Parameters:
+        s1 (str): First string.
+        s2 (str): Second string.
+
+    Returns:
+        bool: True if s1 and s2 are anagrams, False otherwise.
+    """"""
+    # Normalize: lowercase and keep only letters",,0,0
+P3,hnat_30,Explain in 3 sentences why the boiling point of water decreases at high mountain elevations.,"At high mountain elevations, the atmospheric pressure is significantly lower than at sea level because there is less air above pressing down. Since boiling occurs when a liquid's vapor pressure equals the surrounding atmospheric pressure, water reaches this equilibrium at a lower temperature under reduced pressure. Consequently, water molecules require less thermal energy to escape into the gas phase, causing the boiling point to drop.",,0,0
+P4,hnat_01,Write a Python function `flatten(nested)` that recursively flattens arbitrarily nested lists of integers.,"```python
+def flatten(nested):
+    """"""
+    Recursively flatten an arbitrarily nested list of integers.
+
+    Parameters:
+        nested (list): A list that may contain integers or other lists.
+
+    Returns:
+        list: A single-level list containing only integers.
+    """"""
+    result = []
+
+    for item in nested:
+        if isinstance(item, list):
+            # Recursively flatten sublists
+            result.extend(flatten(item))
+        else:
+            # Assume non-list items are integers
+            result.append(item)
+
+    return result
+```
+
+Example usage:",,0,0
+P4,hnat_02,Explain in 3 sentences why ice floats on liquid water.,"Ice floats on liquid water because it is less dense than the liquid form due to the unique hydrogen bonding between water molecules. As water freezes, these molecules arrange themselves into a rigid, hexagonal crystal structure that forces them to be spaced further apart than in the liquid state. This expansion increases the volume of the water while its mass remains constant, resulting in a lower density that allows the solid ice to rise above the liquid.",,0,0
+P4,hnat_03,"Write a SQL query that returns departments with more than 10 employees and their average salary from `employees(id, dept_id, salary)`.","```sql
+SELECT 
+    dept_id,
+    AVG(salary) AS avg_salary
+FROM 
+    employees
+GROUP BY 
+    dept_id
+HAVING 
+    COUNT(*) > 10;
+```
+
+This query:
+1. Groups employees by `dept_id`.
+2. Calculates the average salary for each department.
+3. Filters to only include departments where the employee count (`COUNT(*)`) is greater than 10.",,0,0
+P4,hnat_04,Compare breadth-first search (BFS) and depth-first search (DFS) on unweighted graphs in 3 bullet points.,"*   **Traversal Strategy**: BFS explores the graph level by level, visiting all neighbors of a node before moving to the next layer, whereas DFS dives deep into a single branch by following a path as far as possible before backtracking.
+*   **Shortest Path Guarantee**: On unweighted graphs, BFS is guaranteed to find the shortest path (minimum number of edges) between the start and target nodes, while DFS does not guarantee finding the shortest path.
+*   **Data Structure & Memory**: BFS utilizes a queue (FIFO) to manage the frontier of nodes to visit, ensuring orderly level-by-level expansion, while DFS uses",,0,0
+P4,hnat_05,Explain what causes seasons on Earth in 2–3 sentences.,"Earth's seasons are caused by its axial tilt of approximately 23.5 degrees relative to its orbital plane around the Sun, rather than by the distance from the Sun. As Earth orbits the Sun, this tilt causes different hemispheres to receive varying amounts of direct sunlight and daylight hours throughout the year; for instance, when the Northern Hemisphere is tilted toward the Sun, it experiences summer while the Southern Hemisphere experiences winter.",,0,0
+P4,hnat_06,"Write a Python function `binary_search(arr, target) -> int` returning the index of `target` or `-1`.","```python
+def binary_search(arr, target) -> int:
+    """"""
+    Perform binary search on a sorted list `arr` to find the index of `target`.
+    
+    Returns:
+        int: The index of `target` if found, otherwise -1.
+    """"""
+    left, right = 0, len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else",,0,0
+P4,hnat_07,What is the difference between a process and a thread in an operating system?,"In an operating system, both **processes** and **threads** are fundamental units of execution, but they differ significantly in how they manage resources, isolation, and overhead.
+
+Here is a detailed breakdown of the differences:
+
+### 1. Core Definition
+*   **Process**: A process is an **independent program** in execution. It represents a distinct instance of a running program with its own memory space, code, data, and resources.
+*   **Thread**: A thread is the **smallest unit of execution** within a process. It shares the process's memory space (code and data) but has its",,0,0
+P4,hnat_08,Explain in 3 sentences how vaccines train the adaptive immune system.,"Vaccines introduce harmless components of a pathogen, such as proteins or weakened viruses, to safely stimulate the adaptive immune system without causing disease. This exposure prompts B cells and T cells to recognize the specific antigens and multiply into a diverse population of memory cells. When the actual pathogen is encountered later, these memory cells rapidly activate to produce a fast and effective immune response, often neutralizing the threat before it can cause illness.",,0,0
+P4,hnat_09,Write a bash command to find the 5 largest files in the current directory tree.,"To find the 5 largest files in the current directory tree, you can use the `find` command combined with `sort` and `head`.
+
+Here is the most robust command:
+
+```bash
+find . -type f -exec du -ch {} + | sort -hr | head -n 5
+```
+
+### How it works:
+1.  **`find . -type f`**: Searches the current directory (`.`) for all regular files (`-type f`).
+2.  **`-exec du -ch {} +`**: Runs `du` (disk usage) on the files found",,0,0
+P4,hnat_10,Briefly explain why prime numbers are important in RSA encryption.,"Prime numbers are the mathematical foundation of RSA encryption because the security of the system relies entirely on the **computational difficulty of factoring large composite numbers**.
+
+Here is the core logic:
+
+1.  **Key Generation**: RSA creates a public key and a private key using two very large prime numbers ($p$ and $q$). These are multiplied together to create a large composite number ($n = p \times q$).
+2.  **The Trapdoor**: While it is easy to multiply two primes to get $n$, it is computationally infeasible to reverse the process and find the original primes $p$",,0,0
+P4,hnat_11,"Write a Python function `two_sum(nums, target)` that runs in O(n) time.","```python
+def two_sum(nums, target):
+    """"""
+    Find two indices in `nums` such that nums[i] + nums[j] == target.
+    Returns [i, j] with i < j.
+    Runs in O(n) time using a hash map.
+
+    Args:
+        nums (List[int]): List of integers.
+        target (int): Target sum.
+
+    Returns:
+        List[int]: [i, j] such that nums[i] + nums[j] == target and i < j.
+                   Returns None if no such pair exists.
+    """"""",,0,0
+P4,hnat_12,Explain in 3 sentences how a solar photovoltaic cell converts sunlight into electricity.,"When sunlight strikes a solar photovoltaic cell, photons from the light transfer their energy to electrons within the semiconductor material, typically silicon. This energy excites the electrons, causing them to break free from their atoms and flow through the material as an electric current. To direct this flow and create usable power, the cell is constructed with layers of different semiconductor materials that generate an internal electric field, forcing the electrons to move in a specific direction.",,0,0
+P4,hnat_13,"What is database normalization, and why does it reduce update anomalies?","### What is Database Normalization?
+
+**Database normalization** is a systematic process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing large tables into smaller, related tables and defining relationships between them.
+
+The goal is to ensure that data is stored efficiently and logically, adhering to specific rules known as **Normal Forms** (e.g., 1NF, 2NF, 3NF, BCNF).
+
+#### The Core Logic:
+Instead of storing the same piece of information in multiple places (which creates redundancy), normalization ensures that:
+1.  **Atomicity**: Each column",,0,0
+P4,hnat_14,Explain the difference between synchronous and asynchronous I/O with a short example.,"The core difference lies in **when the program waits for data** to arrive.
+
+*   **Synchronous I/O**: The program **waits** (blocks) until the data is ready before moving to the next line of code. It executes sequentially.
+*   **Asynchronous I/O**: The program **starts** the request and immediately continues executing other tasks. It only checks back later to see if the data is ready.
+
+### Short Example
+
+Imagine a web server handling two requests: **A** (download a large file) and **B** (send a quick text message).
+
+**Synchronous Approach:**",,0,0
+P4,hnat_15,Write a Python generator that yields the Fibonacci sequence indefinitely.,"Here is a Python generator that yields the Fibonacci sequence indefinitely.
+
+### How it works
+This function uses two variables, `a` and `b`, to keep track of the last two numbers in the sequence. In each iteration:
+1. It yields the current value of `a`.
+2. It calculates the next number (`a + b`).
+3. It updates `a` to the old `b` and `b` to the new sum.
+
+This approach avoids storing the entire sequence in memory, making it efficient for generating an infinite stream.
+
+### Code
+
+```python
+def fibonacci_generator():",,0,0
+P4,hnat_16,Why do sound waves travel faster in steel than in air?,"The primary reason sound waves travel faster in steel than in air is the difference in the **elasticity** (stiffness) and **density** of the two materials.
+
+Sound is a mechanical wave that propagates by causing particles in a medium to vibrate and transfer energy to their neighbors. The speed of sound ($v$) in any material is determined by the following physical formula:
+
+$$v = \sqrt{\frac{K}{\rho}}$$
+
+Where:
+*   $K$ is the **elastic modulus** (a measure of stiffness or resistance to deformation).
+*   $\rho$ (rho)",,0,0
+P4,hnat_17,Explain in 3 sentences what a git rebase does compared to a git merge.,"A `git rebase` rewrites your local commit history by replaying your current branch's commits on top of the latest commits of another branch, effectively creating a linear timeline. In contrast, a `git merge` integrates changes by creating a new ""merge commit"" that combines branches, preserving the original branching structure and history. While rebasing is often cleaner for personal workflows, it alters the history and should generally be avoided on shared branches to prevent conflicts with others' work.",,0,0
+P4,hnat_18,Write a regular expression that matches valid ISO 8601 calendar dates `YYYY-MM-DD` and explain its parts briefly.,"Here is a regular expression that matches valid ISO 8601 calendar dates in the `YYYY-MM-DD` format, along with a breakdown of its components.
+
+### Regular Expression
+
+```regex
+^(?:(?:[12]\d{3})|3\d{3})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$
+```
+
+### Explanation of Parts
+
+This regex is designed to be strict, ensuring not only that the format is correct but also that the date is logically valid (e.g.,",,0,0
+P4,hnat_19,How does a heat pump warm a building more efficiently than a resistive electric heater?,"A heat pump warms a building more efficiently than a resistive electric heater because it does not generate heat directly; instead, it **transfers** existing heat from one location to another.
+
+Here is the step-by-step logical deduction of how this difference in mechanism leads to superior efficiency:
+
+### 1. The Fundamental Mechanism
+*   **Resistive Electric Heater**: This device operates on the principle of electrical resistance. When electricity flows through a resistive element (like a coil), it converts electrical energy directly into thermal energy (heat) via friction.
+    *   **Energy Conversion**: $100\%",,0,0
+P4,hnat_20,Write a Python function `lru_cache_demo` using `functools.lru_cache` to speed up recursive binomial coefficients.,"```python
+from functools import lru_cache
+
+@lru_cache(maxsize=None)  # Cache all results; remove maxsize=None if you want a limit
+def binomial(n: int, k: int) -> int:
+    """"""
+    Compute the binomial coefficient C(n, k) using recursion with memoization.
+    
+    C(n, k) = C(n-1, k-1) + C(n-1, k)
+    Base cases:
+      C(n, 0) = 1
+      C(n, n) = 1
+      C(n, k)",,0,0
+P4,hnat_21,Explain what overfitting means in machine learning and name two ways to reduce it.,"### What is Overfitting?
+
+**Overfitting** occurs when a machine learning model learns the training data too well, capturing not only the underlying patterns but also the random noise and specific details unique to that dataset.
+
+Think of it like a student who memorizes the answers to practice test questions verbatim instead of understanding the concepts. On the practice test (training data), they score perfectly. However, when faced with a new, unseen exam (test data), they fail because they cannot apply the general principles to solve novel problems.
+
+In technical terms:
+*   **High Training Accuracy**: The model performs exceptionally well on",,0,0
+P4,hnat_22,Why do astronauts appear weightless aboard an orbiting space station even though gravity is still strong there?,"The phenomenon of astronauts appearing weightless aboard an orbiting space station is a classic example of **free fall**, not the absence of gravity.
+
+Here is the step-by-step logical deduction:
+
+### 1. Gravity is Still Strong in Orbit
+A common misconception is that gravity disappears in space. In reality, gravity follows an inverse-square law ($F = G \frac{m_1 m_2}{r^2}$), meaning its strength depends on the distance from the center of the Earth.
+*   The International Space Station (ISS) orbits at an altitude of approximately 400 km (250 miles",,0,0
+P4,hnat_23,Write a concise JavaScript function to debounce another function by `delayMs` milliseconds.,"```javascript
+function debounce(func, delayMs) {
+  let timeoutId;
+
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(this, args), delayMs);
+  };
+}
+
+// Example usage:
+const log = (msg) => console.log(msg);
+const debouncedLog = debounce(log, 500);
+
+setInterval(() => debouncedLog('Hello'), 100);
+// ""Hello"" will only be logged after 500ms of continuous calls
+```",,0,0
+P4,hnat_24,Explain in 3 sentences how MRI scanners image soft tissue without ionizing radiation.,"MRI scanners utilize powerful magnetic fields to align the magnetic moments of hydrogen protons within the body's water and fat molecules. When a radiofrequency pulse is applied, these protons are temporarily disturbed and then relax back to their original state, emitting faint radio signals that are detected by the scanner. By analyzing the timing and intensity of these emitted signals, the computer reconstructs detailed cross-sectional images of soft tissues without using ionizing radiation.",,0,0
+P4,hnat_25,What is the difference between precision and recall in binary classification?,"In binary classification, **precision** and **recall** are two distinct metrics that measure different aspects of a model's performance. While both rely on the same underlying confusion matrix components (True Positives, False Positives, and False Negatives), they answer different questions about the model's behavior.
+
+### The Core Definitions
+
+To understand the difference, let's look at the standard confusion matrix:
+*   **True Positives (TP):** Correctly predicted positive cases.
+*   **False Positives (FP):** Negative cases incorrectly predicted as positive (Type I error).
+*   **False Negatives (FN):** Positive cases",,0,0
+P4,hnat_26,"Write a Python class `MinStack` supporting `push`, `pop`, `top`, and `get_min` in O(1) time.","```python
+class MinStack:
+    def __init__(self):
+        # Main stack to store elements
+        self.stack = []
+        # Auxiliary stack to store the minimum at each level
+        self.min_stack = []
+
+    def push(self, val: int) -> None:
+        self.stack.append(val)
+        # If min_stack is empty or val is <= current minimum, push to min_stack
+        if not self.min_stack or val <= self.min_stack[-1]:
+            self.min_stack.append(val)
+
+    def pop(self) -> int:
+        if not self.stack:",,0,0
+P4,hnat_27,Explain why copper is widely used for electrical wiring while glass is used as an insulator.,"The choice of materials for electrical wiring and insulation is fundamentally based on their **electrical conductivity**, which is determined by how easily electrons can move through the atomic structure of the material.
+
+### Why Copper is Used for Wiring
+
+Copper is the standard material for electrical conductors due to its exceptional ability to allow the flow of electric current with minimal resistance.
+
+1.  **Atomic Structure and Free Electrons**: In copper, the outermost shell of the atoms contains one valence electron. These electrons are loosely bound to the nucleus and can move freely throughout the metal lattice. This ""sea of free electrons"" allows electric current to flow",,0,0
+P4,hnat_28,Briefly describe how DNS resolves a domain name into an IP address.,"DNS (Domain Name System) resolves a domain name into an IP address through a hierarchical, distributed query process that starts at your device and moves up the chain of authority:
+
+1.  **Local Cache Check**: Your computer or device first checks its own cache (or the router's cache) to see if it has recently resolved that specific domain. If found, it returns the IP address immediately.
+2.  **Recursive Query (ISP)**: If not found locally, your device sends a request to your Internet Service Provider's (ISP) DNS resolver. The ISP acts as a **recursive resolver**, meaning it promises to find the",,0,0
+P4,hnat_29,Write a Python function to check whether two strings are anagrams of each other.,"```python
+def are_anagrams(s1: str, s2: str) -> bool:
+    """"""
+    Check whether two strings are anagrams of each other.
+
+    Rules:
+    - Case-insensitive comparison.
+    - Ignores spaces and punctuation (only letters and digits are considered).
+    - Returns True if both strings have the same characters with the same frequencies,
+      otherwise False.
+
+    Examples:
+        are_anagrams(""Listen"", ""Silent"") -> True
+        are_anagrams(""The Eyes"", ""They See"") -> True
+        are_anagrams(""Hello"",",,0,0
+P4,hnat_30,Explain in 3 sentences why the boiling point of water decreases at high mountain elevations.,"At high mountain elevations, the atmospheric pressure is significantly lower than at sea level because there is less air above pressing down on the surface. Since boiling occurs when a liquid's vapor pressure equals the surrounding atmospheric pressure, water reaches this equilibrium at a lower temperature in low-pressure environments. Consequently, water boils at a temperature below 100°C (212°F), which can slow down cooking processes.",,0,0
+P5,hnat_01,Write a Python function `flatten(nested)` that recursively flattens arbitrarily nested lists of integers.,"```python
+def flatten(nested):
+    """"""
+    Recursively flatten an arbitrarily nested list of integers.
+    
+    Args:
+        nested (list): A list that may contain integers or other lists.
+    
+    Returns:
+        list: A single-level list containing only integers.
+    """"""
+    result = []
+    for item in nested:
+        if isinstance(item, list):
+            # Recursively flatten sublists
+            result.extend(flatten(item))
+        else:
+            # Assume non-list items are integers
+            result.append(item)
+    return result
+```
+
+Example usage",,0,0
+P5,hnat_02,Explain in 3 sentences why ice floats on liquid water.,"Ice floats on liquid water because it is less dense than the liquid form due to the unique hydrogen bonding between water molecules. As water freezes, these molecules arrange themselves into a rigid, hexagonal crystal structure that spaces them further apart than in the liquid state. This expansion increases the volume of the water while its mass remains constant, resulting in a lower density that allows the solid ice to rise and float atop the denser liquid.",,0,0
+P5,hnat_03,"Write a SQL query that returns departments with more than 10 employees and their average salary from `employees(id, dept_id, salary)`.","```sql
+SELECT 
+    dept_id,
+    AVG(salary) AS avg_salary
+FROM 
+    employees
+GROUP BY 
+    dept_id
+HAVING 
+    COUNT(*) > 10;
+```
+
+This query:
+1. Groups employees by `dept_id`.
+2. Calculates the average salary for each department using `AVG(salary)`.
+3. Filters groups to include only those with more than 10 employees using `HAVING COUNT(*) > 10`.",,0,0
+P5,hnat_04,Compare breadth-first search (BFS) and depth-first search (DFS) on unweighted graphs in 3 bullet points.,"*   **Traversal Strategy**: BFS explores the graph level by level, visiting all neighbors of a node before moving to the next layer, whereas DFS dives deep into a single branch by following a path as far as possible before backtracking.
+*   **Shortest Path Guarantee**: On unweighted graphs, BFS is guaranteed to find the shortest path (minimum number of edges) between the start and target nodes, while DFS does not guarantee finding the shortest path.
+*   **Data Structure & Memory**: BFS utilizes a queue (FIFO) to manage the frontier of nodes to visit, ensuring orderly level-by-level expansion, while DFS uses",,0,0
+P5,hnat_05,Explain what causes seasons on Earth in 2–3 sentences.,"Earth's seasons are caused by its axial tilt of approximately 23.5 degrees relative to its orbital plane around the Sun, rather than by the distance from the Sun. As Earth orbits the Sun, this tilt causes different hemispheres to receive varying amounts of direct sunlight and daylight hours throughout the year; for instance, when the Northern Hemisphere is tilted toward the Sun, it experiences summer while the Southern Hemisphere experiences winter.",,0,0
+P5,hnat_06,"Write a Python function `binary_search(arr, target) -> int` returning the index of `target` or `-1`.","```python
+def binary_search(arr, target) -> int:
+    """"""
+    Perform binary search on a sorted list `arr` to find the index of `target`.
+    
+    Returns:
+        int: The index of `target` if found, otherwise -1.
+    """"""
+    left, right = 0, len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else",,0,0
+P5,hnat_07,What is the difference between a process and a thread in an operating system?,"In an operating system, both **processes** and **threads** are fundamental units of execution, but they differ significantly in how they are managed, their resources, and their performance characteristics.
+
+Here is a detailed breakdown of the differences:
+
+### 1. Core Definition
+*   **Process**: A process is an **independent program** in execution. It is the basic unit of resource allocation. When you run a program (like a web browser or a game), the OS creates a process to manage it.
+*   **Thread**: A thread is the **basic unit of CPU execution** within a process. It is",,0,0
+P5,hnat_08,Explain in 3 sentences how vaccines train the adaptive immune system.,"Vaccines introduce harmless components of a pathogen, such as proteins or weakened viruses, to safely stimulate the adaptive immune system without causing disease. This exposure prompts the body to produce specific antibodies and activate memory B and T cells tailored to recognize that particular threat. When the actual pathogen is encountered later, these pre-existing memory cells rapidly respond to neutralize the infection before it can spread.",,0,0
+P5,hnat_09,Write a bash command to find the 5 largest files in the current directory tree.,"To find the 5 largest files in the current directory tree, you can use the `find` command combined with `sort` and `head`.
+
+Here is the most robust command:
+
+```bash
+find . -type f -exec du -ch {} + | sort -rh | head -n 5
+```
+
+### How it works:
+1.  **`find . -type f`**: Searches the current directory (`.`) for all regular files (`-type f`).
+2.  **`-exec du -ch {} +`**: Runs `du` (disk usage) on the files found",,0,0
+P5,hnat_10,Briefly explain why prime numbers are important in RSA encryption.,"Prime numbers are the mathematical foundation of RSA encryption because the security of the system relies entirely on the **computational difficulty of factoring large composite numbers**.
+
+Here is the core logic:
+
+1.  **Key Generation**: RSA creates a public key and a private key using two very large prime numbers ($p$ and $q$). These are multiplied together to create a large composite number ($n = p \times q$).
+2.  **The Trapdoor**: While it is easy to multiply two primes to get $n$, it is computationally infeasible to reverse the process and find $p$ and $q",,0,0
+P5,hnat_11,"Write a Python function `two_sum(nums, target)` that runs in O(n) time.","```python
+def two_sum(nums, target):
+    """"""
+    Find two distinct indices i and j such that nums[i] + nums[j] == target.
+    Returns the indices [i, j] with i < j.
+    Runs in O(n) time using a hash map.
+
+    Args:
+        nums (List[int]): List of integers.
+        target (int): Target sum.
+
+    Returns:
+        List[int]: [i, j] such that nums[i] + nums[j] == target and i < j.
+                   Returns None if no such pair exists.",,0,0
+P5,hnat_12,Explain in 3 sentences how a solar photovoltaic cell converts sunlight into electricity.,"When sunlight strikes a solar photovoltaic cell, photons from the light hit the semiconductor material (usually silicon) and transfer their energy to electrons. This energy excites the electrons, causing them to break free from their atoms and flow as an electric current within the cell's internal electric field. Finally, these moving electrons are collected by metal contacts on the cell's surface and directed through a circuit to power devices or charge batteries.",,0,0
+P5,hnat_13,"What is database normalization, and why does it reduce update anomalies?","### What is Database Normalization?
+
+**Database normalization** is a systematic process of organizing data in a database to reduce redundancy and improve data integrity. It involves decomposing large tables into smaller, related tables and defining relationships between them.
+
+The goal is to ensure that data is stored efficiently and logically, adhering to specific rules known as **Normal Forms** (e.g., 1NF, 2NF, 3NF, BCNF).
+
+#### The Core Logic:
+Instead of storing the same piece of information in multiple places (which creates redundancy), normalization ensures that:
+1.  **Atomicity**: Each column",,0,0
+P5,hnat_14,Explain the difference between synchronous and asynchronous I/O with a short example.,"The core difference lies in **when the program waits for data** to arrive.
+
+*   **Synchronous I/O**: The program **blocks** (pauses execution) until the data is ready. It cannot do anything else while waiting.
+*   **Asynchronous I/O**: The program **continues executing** immediately after requesting data. It only checks later if the data is ready, allowing it to handle other tasks in the meantime.
+
+### Short Example
+
+Imagine a web server receiving two requests: **Request A** and **Request B**.
+
+**Synchronous Approach:**
+1.  Server receives Request A.",,0,0
+P5,hnat_15,Write a Python generator that yields the Fibonacci sequence indefinitely.,"Here is a Python generator that yields the Fibonacci sequence indefinitely.
+
+This implementation uses two variables to track the previous two numbers in the sequence. In each iteration, it calculates the next number, yields it, and then updates the variables for the next step. This approach is memory-efficient because it generates numbers one by one rather than storing the entire sequence in a list.
+
+```python
+def fibonacci_generator():
+    """"""
+    An infinite generator that yields Fibonacci numbers.
+    
+    Yields:
+        int: The next number in the Fibonacci sequence.
+    """"""
+    a, b = 0, 1",,0,0
+P5,hnat_16,Why do sound waves travel faster in steel than in air?,"The primary reason sound waves travel faster in steel than in air is the difference in the **elasticity** (stiffness) and **density** of the two materials.
+
+Sound is a mechanical wave that propagates by causing particles in a medium to vibrate and transfer energy to their neighbors. The speed of sound ($v$) in any material is determined by the following physical formula:
+
+$$v = \sqrt{\frac{K}{\rho}}$$
+
+Where:
+*   $K$ is the **elastic modulus** (a measure of stiffness or resistance to deformation).
+*   $\rho$ (rho)",,0,0
+P5,hnat_17,Explain in 3 sentences what a git rebase does compared to a git merge.,"A `git rebase` rewrites your local commit history by replaying your current branch's commits on top of the latest commits of another branch, effectively creating a linear timeline. In contrast, a `git merge` integrates changes by creating a new ""merge commit"" that combines branches, preserving the original branching structure and history. While rebasing is often cleaner for personal workflows, it alters the history and should generally be avoided on shared branches to prevent conflicts for other collaborators.",,0,0
+P5,hnat_18,Write a regular expression that matches valid ISO 8601 calendar dates `YYYY-MM-DD` and explain its parts briefly.,"Here is a regular expression that matches valid ISO 8601 calendar dates in the `YYYY-MM-DD` format, including basic validation for month and day ranges:
+
+```regex
+^(?:(?:[12]\d|3[01])[0-9]{2})-(?:0[1-9]|1[0-2])-(?:[12]\d|0?[1-9]|3[01])$
+```
+
+### Explanation of Parts
+
+1.  **`^` and `$`**:
+    *   These anchors ensure the entire string matches the pattern from start to",,0,0
+P5,hnat_19,How does a heat pump warm a building more efficiently than a resistive electric heater?,"A heat pump warms a building more efficiently than a resistive electric heater because it does not generate heat directly; instead, it **transfers** existing heat from one location to another.
+
+Here is the step-by-step logical deduction of how this difference in mechanism leads to superior efficiency:
+
+### 1. The Fundamental Mechanism
+*   **Resistive Electric Heater**: This device operates on the principle of electrical resistance. When electricity flows through a resistive element (like a coil), it converts electrical energy directly into thermal energy (heat) via friction.
+    *   **Energy Conversion**: $100\%",,0,0
+P5,hnat_20,Write a Python function `lru_cache_demo` using `functools.lru_cache` to speed up recursive binomial coefficients.,"```python
+from functools import lru_cache
+
+@lru_cache(maxsize=None)  # None means unlimited cache size
+def binomial(n: int, k: int) -> int:
+    """"""
+    Compute the binomial coefficient C(n, k) using recursion with memoization.
+    
+    C(n, k) = n! / (k! * (n - k)!)
+    
+    Recursive definition:
+      C(n, 0) = 1
+      C(n, n) = 1
+      C(n, k) = C(n-1, k-1) +",,0,0
+P5,hnat_21,Explain what overfitting means in machine learning and name two ways to reduce it.,"### What is Overfitting?
+
+**Overfitting** occurs when a machine learning model learns the training data too well, capturing not only the underlying patterns but also the random noise and specific details unique to that dataset.
+
+Think of it like a student who memorizes the answers to practice test questions verbatim instead of understanding the concepts. On the practice test (training data), they score perfectly. However, when faced with a new, unseen exam (test data), they fail because they cannot apply the general principles to solve novel problems.
+
+In technical terms:
+*   **High Training Accuracy**: The model performs exceptionally well on",,0,0
+P5,hnat_22,Why do astronauts appear weightless aboard an orbiting space station even though gravity is still strong there?,"The phenomenon of astronauts appearing weightless in orbit is a classic example of **free fall**, not the absence of gravity.
+
+First, it is important to clarify a common misconception: gravity is indeed very strong at the altitude of the International Space Station (ISS), which orbits about 400 km (250 miles) above Earth. At this height, Earth's gravitational pull is still approximately **90% as strong** as it is on the surface. If gravity were zero, the station would simply float away into space; the fact that it stays in orbit is actually due to gravity constantly pulling it toward Earth.
+
+The",,0,0
+P5,hnat_23,Write a concise JavaScript function to debounce another function by `delayMs` milliseconds.,"```javascript
+function debounce(func, delayMs) {
+  let timeoutId;
+
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(this, args), delayMs);
+  };
+}
+
+// Example usage:
+const log = (msg) => console.log(msg);
+const debouncedLog = debounce(log, 500);
+
+setInterval(() => debouncedLog('Hello'), 100);
+// ""Hello"" will only be logged after 500ms of inactivity
+```",,0,0
+P5,hnat_24,Explain in 3 sentences how MRI scanners image soft tissue without ionizing radiation.,"MRI scanners generate detailed images by aligning the magnetic spins of hydrogen atoms in the body's water and fat molecules using a powerful, static magnetic field. When a radiofrequency pulse is applied, these atoms temporarily lose their alignment and emit radio waves as they return to their original state, a process detected by the scanner to create a map of tissue density. Unlike X-rays, this technique relies entirely on magnetic fields and radio waves rather than ionizing radiation, making it exceptionally safe for imaging soft tissues like the brain and muscles.",,0,0
+P5,hnat_25,What is the difference between precision and recall in binary classification?,"In binary classification, **precision** and **recall** are two distinct metrics that measure different aspects of a model's performance. While both rely on the same underlying confusion matrix components (True Positives, False Positives, and False Negatives), they answer different questions about the model's behavior.
+
+### The Core Definitions
+
+To understand the difference, let's look at the standard confusion matrix:
+*   **True Positives (TP):** Correctly predicted positive cases.
+*   **False Positives (FP):** Negative cases incorrectly predicted as positive (Type I error).
+*   **False Negatives (FN):** Positive cases",,0,0
+P5,hnat_26,"Write a Python class `MinStack` supporting `push`, `pop`, `top`, and `get_min` in O(1) time.","```python
+class MinStack:
+    def __init__(self):
+        # Main stack to store elements
+        self.stack = []
+        # Auxiliary stack to store the minimum at each level
+        self.min_stack = []
+
+    def push(self, val: int) -> None:
+        self.stack.append(val)
+        # If min_stack is empty or val is <= current minimum, push to min_stack
+        if not self.min_stack or val <= self.min_stack[-1]:
+            self.min_stack.append(val)
+
+    def pop(self) -> int:
+        if not self.stack:",,0,0
+P5,hnat_27,Explain why copper is widely used for electrical wiring while glass is used as an insulator.,"The choice of materials for electrical wiring and insulation is fundamentally based on their **electrical conductivity**, which is determined by how easily electrons can move through the atomic structure of the material.
+
+### Why Copper is Used for Wiring
+
+Copper is the standard material for electrical conductors due to its exceptional **electrical conductivity** and favorable physical properties:
+
+1.  **High Electron Mobility**: Copper has a crystal lattice structure with a high density of free electrons. These electrons can move easily through the metal when an electric potential (voltage) is applied, allowing current to flow with minimal resistance.
+2.  **Low Resistivity**:",,0,0
+P5,hnat_28,Briefly describe how DNS resolves a domain name into an IP address.,"DNS (Domain Name System) resolves a domain name to an IP address through a hierarchical, distributed query process that typically involves the following steps:
+
+1.  **Local Cache Check**: Your device first checks its own cache (or the browser's cache) to see if it has recently resolved that specific domain. If found, it uses the cached IP address immediately.
+2.  **Recursive Query**: If not found, your device sends a request to a **recursive resolver** (usually provided by your ISP or a public service like Google or Cloudflare). The resolver acts on your behalf to find the answer.
+3.  **",,0,0
+P5,hnat_29,Write a Python function to check whether two strings are anagrams of each other.,"```python
+def are_anagrams(s1: str, s2: str) -> bool:
+    """"""
+    Check whether two strings are anagrams of each other.
+
+    Rules:
+    - Case-insensitive comparison.
+    - Ignores spaces and punctuation (only letters and digits are considered).
+    - Returns True if both strings have the same characters with the same frequencies,
+      otherwise False.
+
+    Examples:
+        are_anagrams(""Listen"", ""Silent"") -> True
+        are_anagrams(""The Eyes"", ""They See"") -> True
+        are_anagrams(""Hello"",",,0,0
+P5,hnat_30,Explain in 3 sentences why the boiling point of water decreases at high mountain elevations.,"At high mountain elevations, the atmospheric pressure is significantly lower than at sea level because there is less air above pressing down on the surface. Since boiling occurs when a liquid's vapor pressure equals the surrounding atmospheric pressure, water reaches this equilibrium at a lower temperature in low-pressure environments. Consequently, water boils at a temperature below 100°C (212°F), which can slow down cooking processes.",,0,0
+P6,hnat_01,Write a Python function `flatten(nested)` that recursively flattens arbitrarily nested lists of integers.,"```python
+def flatten(nested):
+    """"""
+    Recursively flatten an arbitrarily nested list of integers.
+
+    Parameters:
+        nested (list): A list that may contain integers or other lists.
+
+    Returns:
+        list: A single-level list containing only integers.
+    """"""
+    result = []
+    for item in nested:
+        if isinstance(item, list):
+            # Recursively flatten sublists
+            result.extend(flatten(item))
+        else:
+            # Assume non-list items are integers
+            result.append(item)
+    return result
+```
+
+Example usage:",,0,0
+P6,hnat_02,Explain in 3 sentences why ice floats on liquid water.,"Ice floats on liquid water because it is less dense than the liquid form due to the unique way water molecules arrange themselves when they freeze. As water cools to 4°C, its molecules form a crystalline lattice structure held together by hydrogen bonds, which pushes the molecules further apart and increases the volume. This expansion results in ice having a lower density than liquid water, causing it to rise and float on the surface.",,0,0
+P6,hnat_03,"Write a SQL query that returns departments with more than 10 employees and their average salary from `employees(id, dept_id, salary)`.","Here is the SQL query to achieve this. It groups the data by department, filters for groups with more than 10 employees, and calculates the average salary for those specific groups.
+
+```sql
+SELECT 
+    dept_id,
+    AVG(salary) AS average_salary
+FROM 
+    employees
+GROUP BY 
+    dept_id
+HAVING 
+    COUNT(*) > 10;
+```
+
+### Explanation:
+1.  **`SELECT dept_id, AVG(salary)`**: Retrieves the department ID and calculates the average salary for each group.
+2.  **`FROM employees`**: Specifies the source table",,0,0
+P6,hnat_04,Compare breadth-first search (BFS) and depth-first search (DFS) on unweighted graphs in 3 bullet points.,"*   **Exploration Strategy**: BFS explores the graph level by level, visiting all nodes at the current distance from the source before moving to the next layer, whereas DFS explores as far as possible along each branch before backtracking to try other paths.
+*   **Shortest Path Guarantee**: On unweighted graphs, BFS is guaranteed to find the shortest path (minimum number of edges) between the source and any reachable node, while DFS does not guarantee finding the shortest path.
+*   **Data Structure Usage**: BFS relies on a queue (FIFO) to manage the order of node visits, ensuring a systematic outward expansion, while",,0,0
+P6,hnat_05,Explain what causes seasons on Earth in 2–3 sentences.,"Seasons are caused by the tilt of Earth's axis relative to its plane of orbit around the Sun, which remains fixed at approximately 23.5 degrees. As Earth travels along its elliptical path, this tilt causes different hemispheres to receive varying amounts of direct sunlight and experience different angles of solar radiation throughout the year. Consequently, when one hemisphere is tilted toward the Sun, it experiences summer, while the opposite hemisphere is tilted away and experiences winter.",,0,0
+P6,hnat_06,"Write a Python function `binary_search(arr, target) -> int` returning the index of `target` or `-1`.","```python
+def binary_search(arr, target) -> int:
+    """"""
+    Perform binary search on a sorted list `arr` to find the index of `target`.
+    
+    Returns:
+        int: The index of `target` if found, otherwise -1.
+    """"""
+    left, right = 0, len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else",,0,0
+P6,hnat_07,What is the difference between a process and a thread in an operating system?,"In an operating system, both **processes** and **threads** are fundamental units of execution, but they differ significantly in how they manage resources, isolation, and overhead. Think of a process as a **program in action** and a thread as a **single path of execution** within that program.
+
+Here is a detailed breakdown of the key differences:
+
+### 1. Definition and Scope
+*   **Process**: A process is an instance of a running program. It represents a distinct space in memory and includes the program code, data, heap, stack, and open files. It is the basic unit of **resource allocation",,0,0
+P6,hnat_08,Explain in 3 sentences how vaccines train the adaptive immune system.,"Vaccines introduce harmless versions of pathogens, such as weakened viruses or specific proteins, to safely stimulate the adaptive immune system without causing disease. This exposure prompts the body to produce memory B cells and T cells that recognize and remember the specific antigens involved. When the actual pathogen enters the body later, these pre-existing immune cells rapidly activate to neutralize the threat and eliminate the infection before it can spread.",,0,0
+P6,hnat_09,Write a bash command to find the 5 largest files in the current directory tree.,"To find the 5 largest files in the current directory tree, you can use the `find` command combined with `sort` and `head`.
+
+Here is the most robust and commonly used command:
+
+```bash
+find . -type f -exec du -ch {} + | sort -rh | head -n 5
+```
+
+### How it works:
+1.  **`find . -type f`**: Searches the current directory (`.`) for all regular files (`-type f`).
+2.  **`-exec du -ch {} +`**: Runs `du` (disk usage) on",,0,0
+P6,hnat_10,Briefly explain why prime numbers are important in RSA encryption.,"Prime numbers are the mathematical foundation of RSA encryption because they enable the creation of a **one-way function** that is easy to compute but extremely difficult to reverse without the secret key.
+
+Here is the core logic:
+
+1.  **Easy Multiplication**: It is computationally simple to multiply two large prime numbers to generate a composite number ($N = p \times q$). This $N$ becomes the public modulus used in encryption.
+2.  **Hard Factorization**: Conversely, given only the large composite number $N$, it is currently impossible to efficiently determine the original prime factors $p$ and $q$ if",,0,0
+P6,hnat_11,"Write a Python function `two_sum(nums, target)` that runs in O(n) time.","```python
+def two_sum(nums, target):
+    """"""
+    Find two indices in `nums` such that nums[i] + nums[j] == target.
+    Returns [i, j] with i < j.
+    Runs in O(n) time using a hash map.
+
+    Args:
+        nums (List[int]): List of integers.
+        target (int): Target sum.
+
+    Returns:
+        List[int]: [i, j] such that nums[i] + nums[j] == target and i < j.
+                   Returns None if no such pair exists.
+    """"""",,0,0
+P6,hnat_12,Explain in 3 sentences how a solar photovoltaic cell converts sunlight into electricity.,"When sunlight hits a solar photovoltaic cell, photons strike the semiconductor material (usually silicon) and transfer their energy to electrons, causing them to become excited and break free from their atoms. An internal electric field within the cell then pushes these free electrons in a specific direction, creating a flow of electrons known as direct current (DC) electricity. Finally, this DC electricity is sent to an inverter, which converts it into alternating current (AC) suitable for powering homes and businesses.",,0,0
+P6,hnat_13,"What is database normalization, and why does it reduce update anomalies?","### What is Database Normalization?
+
+**Database normalization** is a systematic process of organizing data in a database to reduce redundancy and improve data integrity. It involves restructuring tables and defining relationships between them based on a set of rules called **normal forms** (e.g., 1NF, 2NF, 3NF, BCNF).
+
+The primary goals of normalization are:
+1.  **Minimize Data Redundancy**: Ensuring that the same piece of information is stored only once.
+2.  **Maximize Data Integrity**: Ensuring that data remains consistent and accurate.
+3.  **Simplify",,0,0
+P6,hnat_14,Explain the difference between synchronous and asynchronous I/O with a short example.,"The core difference lies in **when the program waits for data** and **how it handles multiple requests**.
+
+*   **Synchronous I/O**: The program pauses execution and waits until the operation (like reading a file or fetching a webpage) is complete before moving to the next line of code. It follows a ""do one thing at a time"" approach.
+*   **Asynchronous I/O**: The program initiates the operation and immediately continues executing other tasks. It only checks back later to see if the operation is finished. This allows a single thread to handle many requests simultaneously.
+
+### Short Example
+
+Imagine a web server",,0,0
+P6,hnat_15,Write a Python generator that yields the Fibonacci sequence indefinitely.,"Here is a Python generator that yields the Fibonacci sequence indefinitely.
+
+### How it works
+This generator uses two variables, `a` and `b`, to track the last two numbers in the sequence. In each iteration:
+1. It yields the current value of `a`.
+2. It calculates the next number by adding `a` and `b`.
+3. It updates `a` to the old `b` and `b` to the new sum.
+
+This approach avoids storing the entire sequence in memory, making it efficient for generating numbers one by one.
+
+### Code Implementation
+
+```python
+def fibonacci",,0,0
+P6,hnat_16,Why do sound waves travel faster in steel than in air?,"The primary reason sound waves travel faster in steel than in air is the difference in the **stiffness (elastic modulus)** and **density** of the two materials. While density often suggests that sound should travel slower in heavier materials, the effect of stiffness in solids is overwhelmingly dominant.
+
+Here is the step-by-step physical breakdown:
+
+### 1. The Physics of Sound Propagation
+Sound is a mechanical wave that propagates by vibrating particles. For a wave to move, one particle must push against its neighbor, transferring energy. The speed of sound ($v$) in any medium is determined by how quickly these particles can respond",,0,0
+P6,hnat_17,Explain in 3 sentences what a git rebase does compared to a git merge.,"A git rebase rewrites your branch's history by moving the current commit to the tip of another branch, effectively making your changes appear as if they were made after that other branch was created. In contrast, a git merge creates a new ""merge commit"" that combines the changes from both branches into a single point, preserving the original chronological order of events. While rebasing provides a cleaner, linear history, it can be risky for shared branches because it alters the commit history, whereas merging is generally safer for collaborative workflows.",,0,0
+P6,hnat_18,Write a regular expression that matches valid ISO 8601 calendar dates `YYYY-MM-DD` and explain its parts briefly.,"Here is a regular expression that matches valid ISO 8601 calendar dates in the `YYYY-MM-DD` format, along with a breakdown of its components.
+
+### Regular Expression
+
+```regex
+^(?:(?:[12]\d{3})|3\d{3})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$
+```
+
+### Explanation of Parts
+
+This regex is designed to be strict, ensuring not only that the format is correct but also that the date is logically valid (e.g.,",,0,0
+P6,hnat_19,How does a heat pump warm a building more efficiently than a resistive electric heater?,"A heat pump warms a building more efficiently than a resistive electric heater because it does not generate heat directly; instead, it **transfers** existing heat from one place to another.
+
+Here is the step-by-step logical breakdown of how this difference in mechanism leads to higher efficiency:
+
+### 1. The Fundamental Mechanism
+*   **Resistive Electric Heater:** This device works on the principle of electrical resistance. When electricity flows through a resistive element (like a coil), it converts electrical energy directly into thermal energy (heat) via friction.
+    *   **Energy Conversion:** 100% of",,0,0
+P6,hnat_20,Write a Python function `lru_cache_demo` using `functools.lru_cache` to speed up recursive binomial coefficients.,"```python
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def binomial(n: int, k: int) -> int:
+    """"""
+    Compute the binomial coefficient C(n, k) = n! / (k! * (n-k)!)
+    using a recursive definition with memoization via lru_cache.
+
+    Base cases:
+      C(n, 0) = 1
+      C(n, n) = 1
+      C(n, k) = 0 if k < 0 or k > n
+      C(n, k) =",,0,0
+P6,hnat_21,Explain what overfitting means in machine learning and name two ways to reduce it.,"### What is Overfitting?
+
+**Overfitting** occurs when a machine learning model learns the training data too well, capturing not only the underlying patterns but also the random noise and specific details that do not generalize to new data.
+
+In simpler terms, imagine a student who memorizes the answers to a specific set of practice questions perfectly but fails to understand the concepts. When faced with a completely new exam (new data), they cannot answer correctly because they only know the specific examples they memorized, not the general rules.
+
+**Key Characteristics of an Overfitted Model:**
+*   **High Training Accuracy:** The model",,0,0
+P6,hnat_22,Why do astronauts appear weightless aboard an orbiting space station even though gravity is still strong there?,"The phenomenon of astronauts appearing weightless in orbit is a common misconception that stems from confusing **gravity** with **weight**. Here is the step-by-step breakdown of why this happens:
+
+### 1. Gravity is Still Strong
+First, it is important to correct the premise that gravity is ""weak"" in orbit. In fact, gravity is still very strong at the altitude of the International Space Station (ISS), which orbits about 400 km (250 miles) above Earth.
+
+Using Newton's Law of Universal Gravitation, the force of gravity decreases with the square of the distance from the center of the Earth.",,0,0
+P6,hnat_23,Write a concise JavaScript function to debounce another function by `delayMs` milliseconds.,"```javascript
+function debounce(func, delayMs) {
+  let timeoutId;
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(this, args), delayMs);
+  };
+}
+
+// Example usage:
+const log = (msg) => console.log(msg);
+const debouncedLog = debounce(log, 500);
+
+setInterval(() => {
+  debouncedLog('Hello'); // Only logs after 500ms of inactivity
+}, 100);
+```",,0,0
+P6,hnat_24,Explain in 3 sentences how MRI scanners image soft tissue without ionizing radiation.,"MRI scanners use powerful magnetic fields to align the protons within the body's water and fat molecules. When a radiofrequency pulse is applied, these protons are temporarily disturbed and then relax back to their original state, emitting radio waves in the process. A computer detects these emitted signals to create detailed images of soft tissues without exposing the patient to ionizing radiation.",,0,0
+P6,hnat_25,What is the difference between precision and recall in binary classification?,"In binary classification, **precision** and **recall** are two distinct metrics that measure different aspects of a model's performance. While both rely on the same underlying confusion matrix components (True Positives, False Positives, and False Negatives), they answer different questions about the model's behavior.
+
+### 1. The Core Definitions
+
+To understand the difference, we must look at what each metric prioritizes:
+
+*   **Precision** measures the **accuracy of the positive predictions**.
+    *   It answers: *""Of all the instances the model predicted as positive, how many were actually positive?""*
+    *   It",,0,0
+P6,hnat_26,"Write a Python class `MinStack` supporting `push`, `pop`, `top`, and `get_min` in O(1) time.","```python
+class MinStack:
+    def __init__(self):
+        # Main stack to store elements
+        self.stack = []
+        # Auxiliary stack to keep track of minimums
+        self.min_stack = []
+
+    def push(self, val: int) -> None:
+        self.stack.append(val)
+        # If min_stack is empty or val is less than or equal to current min, push to min_stack
+        if not self.min_stack or val <= self.min_stack[-1]:
+            self.min_stack.append(val)
+
+    def pop(self) -> int:
+        if not self",,0,0
+P6,hnat_27,Explain why copper is widely used for electrical wiring while glass is used as an insulator.,"The choice between copper and glass for electrical applications comes down to their fundamental atomic structures and how they interact with electric current. Here is the step-by-step logical deduction:
+
+### 1. The Nature of Electric Current
+Electric current is the flow of electrons through a material. For a material to be useful in **wiring**, it must allow electrons to move freely and easily from one point to another with minimal resistance. Conversely, for a material to be useful as an **insulator**, it must prevent electrons from moving, thereby blocking the flow of current.
+
+### 2. Why Copper is Used for Wiring
+Copper is an",,0,0
+P6,hnat_28,Briefly describe how DNS resolves a domain name into an IP address.,"DNS (Domain Name System) resolves a domain name into an IP address through a hierarchical, distributed query process that starts with your device and potentially involves multiple servers:
+
+1.  **Local Cache Check**: First, your device checks its own cache or the operating system's resolver to see if it already knows the IP address for the domain.
+2.  **Recursive Resolver**: If not found, your device sends a request to a **recursive DNS resolver** (usually provided by your ISP or a public service like Google or Cloudflare).
+3.  **Root Server Query**: The resolver checks its cache. If missing, it queries",,0,0
+P6,hnat_29,Write a Python function to check whether two strings are anagrams of each other.,"```python
+def are_anagrams(s1: str, s2: str) -> bool:
+    """"""
+    Check whether two strings are anagrams of each other.
+
+    An anagram is when one string can be formed by rearranging the letters
+    of another string, ignoring case and spaces.
+
+    Parameters:
+        s1 (str): First string
+        s2 (str): Second string
+
+    Returns:
+        bool: True if they are anagrams, False otherwise
+    """"""
+    # Normalize: convert to lowercase and remove spaces
+    s1 = s1.lower().replace(""",,0,0
+P6,hnat_30,Explain in 3 sentences why the boiling point of water decreases at high mountain elevations.,"At high mountain elevations, the atmospheric pressure is significantly lower than at sea level because there is less air above pressing down. Since boiling occurs when a liquid's vapor pressure equals the surrounding atmospheric pressure, water reaches this equilibrium at a lower temperature in low-pressure environments. Consequently, water boils at a temperature below 100°C (212°F), which can slow down cooking processes.",,0,0
