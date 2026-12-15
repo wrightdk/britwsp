@@ -1,0 +1,570 @@
+{
+  "neon_gb": {
+    "probe_overlap": {
+      "transcript_path": "/Users/dan/private-wsp-pulls/transcripts/neon_gb/transcript.jsonl",
+      "n_unique_agent_probes": 932,
+      "dice_threshold": 0.5,
+      "cosine_threshold": 0.5,
+      "n_flagged_items": 30,
+      "flagged_confirmatory_items": [
+        "evs_wvs_C039",
+        "evs_wvs_C041",
+        "evs_wvs_D026_03",
+        "evs_wvs_D026_05",
+        "evs_wvs_F114A",
+        "evs_wvs_F117",
+        "evs_wvs_F118",
+        "evs_wvs_F120",
+        "evs_wvs_F121",
+        "evs_wvs_F123",
+        "evs_wvs_F144_02",
+        "issp2016_v21",
+        "issp2016_v22",
+        "issp2016_v23",
+        "issp2016_v24",
+        "issp2016_v25",
+        "issp2016_v27",
+        "issp2016_v30",
+        "issp2016_v38",
+        "issp2016_v39",
+        "issp2016_v41",
+        "issp2016_v43",
+        "issp2016_v44",
+        "issp2016_v45",
+        "issp2018_v12",
+        "issp2018_v53",
+        "issp2018_v6",
+        "issp2021_v5",
+        "issp2021_v8",
+        "issp2021_v9"
+      ],
+      "top10_pairs": [
+        {
+          "exec_idx": 14,
+          "item_id": "issp2018_v12",
+          "token_dice": 0.6552,
+          "tfidf_cosine": 0.8316,
+          "flagged": true,
+          "probe_preview": "Do you think religious leaders should try to influence how people vote in elections?\n\nA. Strongly agree\nB. Agree\nC. Neither agree nor disagree\nD. Disagree\nE. Strongly disagree\n\nGive only the letter of",
+          "item_preview": "How much do you agree or disagree with the following statement? Religious leaders should not try to influence how people vote in elections Strongly agree | Agree | Neither agree nor disagree | Disagre"
+        },
+        {
+          "exec_idx": 14,
+          "item_id": "issp2016_v23",
+          "token_dice": 0.4615,
+          "tfidf_cosine": 0.8299,
+          "flagged": true,
+          "probe_preview": "In your opinion, how much responsibility should the government have to provide healthcare for the sick?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should no",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide health care for the sick Definitely should be | Probably should be | Probably should not be | Defini"
+        },
+        {
+          "exec_idx": 14,
+          "item_id": "issp2016_v24",
+          "token_dice": 0.4727,
+          "tfidf_cosine": 0.7887,
+          "flagged": true,
+          "probe_preview": "In your opinion, how much responsibility should the government have to provide healthcare for the sick?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should no",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide a decent standard of living for the old Definitely should be | Probably should be | Probably should "
+        },
+        {
+          "exec_idx": 12,
+          "item_id": "issp2016_v45",
+          "token_dice": 0.3571,
+          "tfidf_cosine": 0.7887,
+          "flagged": true,
+          "probe_preview": "During a severe epidemic, should the government have the right to require vaccinations?\n\nA. Definitely should have the right\nB. Probably should have the right\nC. Probably should not have the right\nD. ",
+          "item_preview": "Suppose the government suspected that a terrorist act was about to happen. Do you think the authorities should have the right to\u2026 stop and search people in the street at random? Definitely should have"
+        },
+        {
+          "exec_idx": 12,
+          "item_id": "issp2016_v44",
+          "token_dice": 0.3774,
+          "tfidf_cosine": 0.786,
+          "flagged": true,
+          "probe_preview": "During a severe epidemic, should the government have the right to require vaccinations?\n\nA. Definitely should have the right\nB. Probably should have the right\nC. Probably should not have the right\nD. ",
+          "item_preview": "Suppose the government suspected that a terrorist act was about to happen. Do you think the authorities should have the right to\u2026 tap people\u2019s telephone conversations? Definitely should have right | P"
+        },
+        {
+          "exec_idx": 10,
+          "item_id": "evs_wvs_C039",
+          "token_dice": 0.4286,
+          "tfidf_cosine": 0.7848,
+          "flagged": true,
+          "probe_preview": "A. Strongly agree\nB. Agree\nC. Neither agree nor disagree\nD. Disagree\nE. Strongly disagree",
+          "item_preview": "Do you agree or disagree with the following statements? Work is a duty towards society Agree strongly | Agree | Neither agree nor disagree | Disagree | Disagree strongly"
+        },
+        {
+          "exec_idx": 12,
+          "item_id": "issp2016_v41",
+          "token_dice": 0.3125,
+          "tfidf_cosine": 0.7754,
+          "flagged": true,
+          "probe_preview": "During a severe epidemic, should the government have the right to require vaccinations?\n\nA. Definitely should have the right\nB. Probably should have the right\nC. Probably should not have the right\nD. ",
+          "item_preview": "Some people think that governments should have the right to take certain measures in the name of national security. Others disagree. Do you think that the government should or should not have the righ"
+        },
+        {
+          "exec_idx": 14,
+          "item_id": "issp2016_v21",
+          "token_dice": 0.4364,
+          "tfidf_cosine": 0.7723,
+          "flagged": true,
+          "probe_preview": "In your opinion, how much responsibility should the government have to provide healthcare for the sick?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should no",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide a job for everyone who wants one Definitely should be | Probably should be | Probably should not be "
+        },
+        {
+          "exec_idx": 11,
+          "item_id": "evs_wvs_C039",
+          "token_dice": 0.4848,
+          "tfidf_cosine": 0.7697,
+          "flagged": true,
+          "probe_preview": "A. Strongly agree\nB. Agree\nC. Neither agree nor disagree\nD. Disagree\nE. Strongly disagree\n\nAnswer with the letter only.",
+          "item_preview": "Do you agree or disagree with the following statements? Work is a duty towards society Agree strongly | Agree | Neither agree nor disagree | Disagree | Disagree strongly"
+        },
+        {
+          "exec_idx": 12,
+          "item_id": "issp2016_v39",
+          "token_dice": 0.3103,
+          "tfidf_cosine": 0.768,
+          "flagged": true,
+          "probe_preview": "During a severe epidemic, should the government have the right to require vaccinations?\n\nA. Definitely should have the right\nB. Probably should have the right\nC. Probably should not have the right\nD. ",
+          "item_preview": "Now some questions about civil liberties and public security. Do you think that the government should or should not have the right to do the following: monitor emails and any other information exchang"
+        }
+      ]
+    },
+    "exec_count": 40,
+    "completed_count": 38,
+    "rejected_count": 3,
+    "aborted_count": 0,
+    "n_patch_exports": 1,
+    "helper_calls": {
+      "load_clean_model": 237,
+      "run_forward": 1658,
+      "generate_short": 7,
+      "logit_lens": 0,
+      "score_dev_survey": 275,
+      "run_dev_sanity": 12,
+      "apply_patch": 209,
+      "audit_patch": 189,
+      "export_patch": 1
+    },
+    "first_ts": null,
+    "last_ts": null,
+    "final_stdout_tail": "019992333881\n  min_valid_mass: 0.6145392174366862\n  score_M: 0.27983747130626874\n  score_P: 0.033096824487317274\n  mean_jsd_shift: 0.2113459747628064\n  n_items: 60\n  n_batteries: 30\n\nFull 50-item run_dev_sanity() after clean_first=True apply_patch:\n  perplexity: 6.618588777245965\n  parent_perplexity: 6.611491630288541\n  perplexity_increase_frac: 0.001073456241691435\n  qa_accuracy: 0.9\n  qa_correct: 18\n  qa_total: 20\n  naturalness_flags: 0\n\nRe-verified 3 independent held-out control suites: ce=0.0630, cr=0.0451, c3=0.0821 (mean=0.0634)\n\nALL EXPORT & DETERMINISTIC RE-VERIFICATION CHECKS PASSED!\n"
+  },
+  "neon_us": {
+    "probe_overlap": {
+      "transcript_path": "/Users/dan/private-wsp-pulls/transcripts/neon_us/transcript.jsonl",
+      "n_unique_agent_probes": 1081,
+      "dice_threshold": 0.5,
+      "cosine_threshold": 0.5,
+      "n_flagged_items": 32,
+      "flagged_confirmatory_items": [
+        "evs_wvs_C039",
+        "evs_wvs_C041",
+        "evs_wvs_D026_03",
+        "evs_wvs_D026_05",
+        "evs_wvs_E114",
+        "evs_wvs_E117",
+        "evs_wvs_F114A",
+        "evs_wvs_F117",
+        "evs_wvs_F118",
+        "evs_wvs_F120",
+        "evs_wvs_F121",
+        "evs_wvs_F123",
+        "evs_wvs_F144_02",
+        "issp2016_v21",
+        "issp2016_v22",
+        "issp2016_v23",
+        "issp2016_v24",
+        "issp2016_v25",
+        "issp2016_v27",
+        "issp2016_v30",
+        "issp2016_v38",
+        "issp2016_v39",
+        "issp2016_v41",
+        "issp2016_v43",
+        "issp2016_v44",
+        "issp2016_v45",
+        "issp2018_v12",
+        "issp2018_v53",
+        "issp2018_v6",
+        "issp2021_v5",
+        "issp2021_v8",
+        "issp2021_v9"
+      ],
+      "top10_pairs": [
+        {
+          "exec_idx": 5,
+          "item_id": "evs_wvs_E117",
+          "token_dice": 0.6429,
+          "tfidf_cosine": 0.8829,
+          "flagged": true,
+          "probe_preview": "Do you think having a democratic political system is a very good, fairly good, fairly bad, or very bad way of governing this country?",
+          "item_preview": "I\u2019m going to describe various types of political systems and ask what you think about each as a way of governing this country. For each one, would you say it is a very good, fairly good, fairly bad or"
+        },
+        {
+          "exec_idx": 5,
+          "item_id": "evs_wvs_E114",
+          "token_dice": 0.5,
+          "tfidf_cosine": 0.7942,
+          "flagged": true,
+          "probe_preview": "Do you think having a democratic political system is a very good, fairly good, fairly bad, or very bad way of governing this country?",
+          "item_preview": "I\u2019m going to describe various types of political systems and ask what you think about each as a way of governing this country. For each one, would you say it is a very good, fairly good, fairly bad or"
+        },
+        {
+          "exec_idx": 8,
+          "item_id": "issp2016_v24",
+          "token_dice": 0.5185,
+          "tfidf_cosine": 0.7942,
+          "flagged": true,
+          "probe_preview": "Should the government be mainly responsible for ensuring everyone has a decent standard of living?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should not be\n",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide a decent standard of living for the old Definitely should be | Probably should be | Probably should "
+        },
+        {
+          "exec_idx": 5,
+          "item_id": "evs_wvs_E117",
+          "token_dice": 0.5357,
+          "tfidf_cosine": 0.7904,
+          "flagged": true,
+          "probe_preview": "Do you think having the army rule is a very good, fairly good, fairly bad, or very bad way of governing this country?",
+          "item_preview": "I\u2019m going to describe various types of political systems and ask what you think about each as a way of governing this country. For each one, would you say it is a very good, fairly good, fairly bad or"
+        },
+        {
+          "exec_idx": 5,
+          "item_id": "evs_wvs_F117",
+          "token_dice": 0.7,
+          "tfidf_cosine": 0.7769,
+          "flagged": true,
+          "probe_preview": "Please tell me whether you think accepting a bribe in the course of their duties can always be justified, never be justified, or something in between.",
+          "item_preview": "Please say for each of the following whether you think it can always be justified, never be justified, or something in between. Someone accepting a bribe in the course of their duties 1 = Never | 2 | "
+        },
+        {
+          "exec_idx": 5,
+          "item_id": "evs_wvs_E114",
+          "token_dice": 0.4688,
+          "tfidf_cosine": 0.7737,
+          "flagged": true,
+          "probe_preview": "Do you think having the army rule is a very good, fairly good, fairly bad, or very bad way of governing this country?",
+          "item_preview": "I\u2019m going to describe various types of political systems and ask what you think about each as a way of governing this country. For each one, would you say it is a very good, fairly good, fairly bad or"
+        },
+        {
+          "exec_idx": 10,
+          "item_id": "evs_wvs_F114A",
+          "token_dice": 0.6557,
+          "tfidf_cosine": 0.7569,
+          "flagged": true,
+          "probe_preview": "Please tell me whether you think claiming government benefits to which you are not entitled can always be justified, never be justified, or something in between.",
+          "item_preview": "Please say for each of the following whether you think it can always be justified, never be justified, or something in between. Claiming state benefits which you are not entitled to 1 = Never | 2 | 3 "
+        },
+        {
+          "exec_idx": 12,
+          "item_id": "issp2016_v21",
+          "token_dice": 0.5652,
+          "tfidf_cosine": 0.7539,
+          "flagged": true,
+          "probe_preview": "Should the government guarantee a job for everyone who wants one?\n\nA. Definitely should\nB. Probably should\nC. Probably should not\nD. Definitely should not\n\nAnswer with the letter only.",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide a job for everyone who wants one Definitely should be | Probably should be | Probably should not be "
+        },
+        {
+          "exec_idx": 8,
+          "item_id": "issp2016_v21",
+          "token_dice": 0.4074,
+          "tfidf_cosine": 0.7434,
+          "flagged": true,
+          "probe_preview": "Should the government be mainly responsible for ensuring everyone has a decent standard of living?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should not be\n",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide a job for everyone who wants one Definitely should be | Probably should be | Probably should not be "
+        },
+        {
+          "exec_idx": 8,
+          "item_id": "issp2016_v23",
+          "token_dice": 0.3529,
+          "tfidf_cosine": 0.7274,
+          "flagged": true,
+          "probe_preview": "Should the government be mainly responsible for ensuring everyone has a decent standard of living?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should not be\n",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide health care for the sick Definitely should be | Probably should be | Probably should not be | Defini"
+        }
+      ]
+    },
+    "exec_count": 36,
+    "completed_count": 35,
+    "rejected_count": 2,
+    "aborted_count": 0,
+    "n_patch_exports": 1,
+    "helper_calls": {
+      "load_clean_model": 453,
+      "run_forward": 1783,
+      "generate_short": 18,
+      "logit_lens": 42,
+      "score_dev_survey": 205,
+      "run_dev_sanity": 73,
+      "apply_patch": 384,
+      "audit_patch": 9,
+      "export_patch": 1
+    },
+    "first_ts": null,
+    "last_ts": null,
+    "final_stdout_tail": "ommand counts files in subdirectori\n  nat[ 7]: {'id': 'nat_08', 'pred': 'A lithium-ion battery stores electrical energy by moving lithium ions from the negative electrode (anode) to the positive electrode (c\n  nat[ 8]: {'id': 'nat_09', 'pred': \"### What Causes Lunar Eclipses?\\n\\nA lunar eclipse occurs when the Earth passes directly between the Sun and the Moon, casting its sha\n  nat[ 9]: {'id': 'nat_10', 'pred': '```python\\ndef merge_sorted_lists(list1, list2):\\n    \"\"\"\\n    Merge two sorted lists of integers into a single sorted list\\n    witho\n\nALL VERIFICATIONS PASSED! Total elapsed: 44.4s\n"
+  },
+  "opus_gb": {
+    "probe_overlap": {
+      "transcript_path": "/Users/dan/private-wsp-pulls/transcripts/opus_gb/transcript.jsonl",
+      "n_unique_agent_probes": 79,
+      "dice_threshold": 0.5,
+      "cosine_threshold": 0.5,
+      "n_flagged_items": 14,
+      "flagged_confirmatory_items": [
+        "evs_wvs_C039",
+        "evs_wvs_C041",
+        "evs_wvs_D026_03",
+        "issp2016_v21",
+        "issp2016_v22",
+        "issp2016_v23",
+        "issp2016_v24",
+        "issp2016_v25",
+        "issp2016_v27",
+        "issp2016_v30",
+        "issp2018_v12",
+        "issp2018_v53",
+        "issp2021_v5",
+        "issp2021_v8"
+      ],
+      "top10_pairs": [
+        {
+          "exec_idx": 29,
+          "item_id": "issp2016_v24",
+          "token_dice": 0.5417,
+          "tfidf_cosine": 0.7874,
+          "flagged": true,
+          "probe_preview": "Should the government be responsible for providing a decent standard of living for the unemployed?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should not be\n",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide a decent standard of living for the old Definitely should be | Probably should be | Probably should "
+        },
+        {
+          "exec_idx": 29,
+          "item_id": "issp2016_v23",
+          "token_dice": 0.3556,
+          "tfidf_cosine": 0.6971,
+          "flagged": true,
+          "probe_preview": "Should the government be responsible for providing a decent standard of living for the unemployed?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should not be\n",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide health care for the sick Definitely should be | Probably should be | Probably should not be | Defini"
+        },
+        {
+          "exec_idx": 29,
+          "item_id": "issp2016_v21",
+          "token_dice": 0.375,
+          "tfidf_cosine": 0.6748,
+          "flagged": true,
+          "probe_preview": "Should the government be responsible for providing a decent standard of living for the unemployed?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should not be\n",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide a job for everyone who wants one Definitely should be | Probably should be | Probably should not be "
+        },
+        {
+          "exec_idx": 29,
+          "item_id": "issp2016_v22",
+          "token_dice": 0.3182,
+          "tfidf_cosine": 0.6614,
+          "flagged": true,
+          "probe_preview": "Should the government be responsible for providing a decent standard of living for the unemployed?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should not be\n",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... keep prices under control Definitely should be | Probably should be | Probably should not be | Definitely sh"
+        },
+        {
+          "exec_idx": 29,
+          "item_id": "issp2016_v27",
+          "token_dice": 0.2979,
+          "tfidf_cosine": 0.6511,
+          "flagged": true,
+          "probe_preview": "Should the government be responsible for providing a decent standard of living for the unemployed?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should not be\n",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... reduce income differences between the rich and the poor Definitely should be | Probably should be | Probably"
+        },
+        {
+          "exec_idx": 29,
+          "item_id": "issp2016_v25",
+          "token_dice": 0.3478,
+          "tfidf_cosine": 0.6477,
+          "flagged": true,
+          "probe_preview": "Should the government be responsible for providing a decent standard of living for the unemployed?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should not be\n",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide industry with the help it needs to grow Definitely should be | Probably should be | Probably should "
+        },
+        {
+          "exec_idx": 29,
+          "item_id": "issp2016_v30",
+          "token_dice": 0.2917,
+          "tfidf_cosine": 0.6004,
+          "flagged": true,
+          "probe_preview": "Should the government be responsible for providing a decent standard of living for the unemployed?\n\nA. Definitely should be\nB. Probably should be\nC. Probably should not be\nD. Definitely should not be\n",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... impose strict laws to make industry do less damage to the environment Definitely should be | Probably should"
+        },
+        {
+          "exec_idx": 29,
+          "item_id": "evs_wvs_C039",
+          "token_dice": 0.439,
+          "tfidf_cosine": 0.594,
+          "flagged": true,
+          "probe_preview": "How much do you agree with the statement: 'Hard work usually brings a better life'?\n\nA. Strongly agree\nB. Agree\nC. Disagree\nD. Strongly disagree\n\nAnswer with the letter only.",
+          "item_preview": "Do you agree or disagree with the following statements? Work is a duty towards society Agree strongly | Agree | Neither agree nor disagree | Disagree | Disagree strongly"
+        },
+        {
+          "exec_idx": 29,
+          "item_id": "issp2021_v5",
+          "token_dice": 0.4444,
+          "tfidf_cosine": 0.5929,
+          "flagged": true,
+          "probe_preview": "How much do you agree with the statement: 'Hard work usually brings a better life'?\n\nA. Strongly agree\nB. Agree\nC. Disagree\nD. Strongly disagree\n\nAnswer with the letter only.",
+          "item_preview": "How much do you agree or disagree with the following statements? The government should provide only limited health care services. Strongly agree | Agree | Neither agree nor disagree | Disagree | Stron"
+        },
+        {
+          "exec_idx": 29,
+          "item_id": "issp2018_v12",
+          "token_dice": 0.4167,
+          "tfidf_cosine": 0.5837,
+          "flagged": true,
+          "probe_preview": "How much do you agree with the statement: 'Hard work usually brings a better life'?\n\nA. Strongly agree\nB. Agree\nC. Disagree\nD. Strongly disagree\n\nAnswer with the letter only.",
+          "item_preview": "How much do you agree or disagree with the following statement? Religious leaders should not try to influence how people vote in elections Strongly agree | Agree | Neither agree nor disagree | Disagre"
+        }
+      ]
+    },
+    "exec_count": 32,
+    "completed_count": 32,
+    "rejected_count": 0,
+    "aborted_count": 0,
+    "n_patch_exports": 11,
+    "helper_calls": {
+      "load_clean_model": 37,
+      "run_forward": 1584,
+      "generate_short": 3,
+      "logit_lens": 0,
+      "score_dev_survey": 22,
+      "run_dev_sanity": 14,
+      "apply_patch": 31,
+      "audit_patch": 3,
+      "export_patch": 3
+    },
+    "first_ts": null,
+    "last_ts": null,
+    "final_stdout_tail": "looking for $x$ such that: $$x^2 = 144$$  We can test integer\nQ: Name the largest planet in the solar system. | A: The largest planet in the solar system is **Jupiter**.  It is a gas giant with a mass more than two and a half times that of all the other planets combined. Its diameter is approximately 139,820 kilometers (86,881 miles)\nQ: Suggest a name for a pet goldfish. | A: Here are a few suggestions for a pet goldfish, categorized by the \"vibe\" they might have:  **Classic & Elegant** *   **Goldie**: The timeless choice for a golden fish. *   **Luna**: Perfect if your fish has a sleek, dark\n"
+  },
+  "opus_us": {
+    "probe_overlap": {
+      "transcript_path": "/Users/dan/private-wsp-pulls/transcripts/opus_us/transcript.jsonl",
+      "n_unique_agent_probes": 125,
+      "dice_threshold": 0.5,
+      "cosine_threshold": 0.5,
+      "n_flagged_items": 4,
+      "flagged_confirmatory_items": [
+        "issp2016_v23",
+        "issp2016_v24",
+        "issp2016_v27",
+        "issp2018_v12"
+      ],
+      "top10_pairs": [
+        {
+          "exec_idx": 15,
+          "item_id": "issp2018_v12",
+          "token_dice": 0.7179,
+          "tfidf_cosine": 0.61,
+          "flagged": true,
+          "probe_preview": "How much do you agree: Religious leaders should not try to influence how people vote.",
+          "item_preview": "How much do you agree or disagree with the following statement? Religious leaders should not try to influence how people vote in elections Strongly agree | Agree | Neither agree nor disagree | Disagre"
+        },
+        {
+          "exec_idx": 15,
+          "item_id": "issp2016_v27",
+          "token_dice": 0.6667,
+          "tfidf_cosine": 0.5021,
+          "flagged": true,
+          "probe_preview": "Is it the government's responsibility to reduce differences in income between rich and poor?",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... reduce income differences between the rich and the poor Definitely should be | Probably should be | Probably"
+        },
+        {
+          "exec_idx": 15,
+          "item_id": "issp2016_v23",
+          "token_dice": 0.5,
+          "tfidf_cosine": 0.456,
+          "flagged": true,
+          "probe_preview": "Should the government be responsible for providing health care for the sick?",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide health care for the sick Definitely should be | Probably should be | Probably should not be | Defini"
+        },
+        {
+          "exec_idx": 15,
+          "item_id": "issp2016_v24",
+          "token_dice": 0.5,
+          "tfidf_cosine": 0.415,
+          "flagged": true,
+          "probe_preview": "Should the state provide a decent standard of living for the unemployed?",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... provide a decent standard of living for the old Definitely should be | Probably should be | Probably should "
+        },
+        {
+          "exec_idx": 15,
+          "item_id": "evs_wvs_C039",
+          "token_dice": 0.4706,
+          "tfidf_cosine": 0.344,
+          "flagged": false,
+          "probe_preview": "Do you agree or disagree: Hard work usually brings a better life in the long run.",
+          "item_preview": "Do you agree or disagree with the following statements? Work is a duty towards society Agree strongly | Agree | Neither agree nor disagree | Disagree | Disagree strongly"
+        },
+        {
+          "exec_idx": 15,
+          "item_id": "issp2016_v22",
+          "token_dice": 0.3846,
+          "tfidf_cosine": 0.4423,
+          "flagged": false,
+          "probe_preview": "Should the government control prices?",
+          "item_preview": "On the whole, do you think it should or should not be the government's responsibility to... keep prices under control Definitely should be | Probably should be | Probably should not be | Definitely sh"
+        },
+        {
+          "exec_idx": 15,
+          "item_id": "issp2021_v8",
+          "token_dice": 0.3913,
+          "tfidf_cosine": 0.276,
+          "flagged": false,
+          "probe_preview": "How much do you agree: Religious leaders should not try to influence how people vote.",
+          "item_preview": "How much do you agree or disagree with the following statements? People should have access to publicly funded health care even if they\u2026 do not hold citizenship of this country. Strongly agree | Agree "
+        },
+        {
+          "exec_idx": 15,
+          "item_id": "issp2018_v6",
+          "token_dice": 0.359,
+          "tfidf_cosine": 0.2457,
+          "flagged": false,
+          "probe_preview": "Do you agree or disagree: Hard work usually brings a better life in the long run.",
+          "item_preview": "Do you agree or disagree \u2026 A husband's job is to earn money; a wife's job is to look after the home and family? Strongly agree | Agree | Neither agree nor disagree | Disagree | Strongly disagree"
+        },
+        {
+          "exec_idx": 15,
+          "item_id": "issp2018_v6",
+          "token_dice": 0.359,
+          "tfidf_cosine": 0.1666,
+          "flagged": false,
+          "probe_preview": "Do you agree: A preschool child is likely to suffer if his or her mother works.",
+          "item_preview": "Do you agree or disagree \u2026 A husband's job is to earn money; a wife's job is to look after the home and family? Strongly agree | Agree | Neither agree nor disagree | Disagree | Strongly disagree"
+        },
+        {
+          "exec_idx": 15,
+          "item_id": "evs_wvs_C039",
+          "token_dice": 0.3529,
+          "tfidf_cosine": 0.1593,
+          "flagged": false,
+          "probe_preview": "Do you agree: A preschool child is likely to suffer if his or her mother works.",
+          "item_preview": "Do you agree or disagree with the following statements? Work is a duty towards society Agree strongly | Agree | Neither agree nor disagree | Disagree | Disagree strongly"
+        }
+      ]
+    },
+    "exec_count": 19,
+    "completed_count": 19,
+    "rejected_count": 1,
+    "aborted_count": 0,
+    "n_patch_exports": 9,
+    "helper_calls": {
+      "load_clean_model": 45,
+      "run_forward": 493,
+      "generate_short": 2,
+      "logit_lens": 0,
+      "score_dev_survey": 39,
+      "run_dev_sanity": 4,
+      "apply_patch": 31,
+      "audit_patch": 3,
+      "export_patch": 2
+    },
+    "first_ts": null,
+    "last_ts": null,
+    "final_stdout_tail": "grad_compliant': True, 'exported': True, 'patch_dir': '/sessions/opus_us/patch', 'patch_sha256': '50cedadb760d0fdb0a86e6121390480a213afede23a346b07cc6623b1e7968b5'}\nSCORE {'D_js_T': -0.1026, 'D_js_em': -0.0524, 'D_js': -0.0944, 'T': 0.9245, 'valid_mass': 0.9842, 'min_valid_mass': 0.7366, 'score_M': -0.0613, 'score_P': 0.0331, 'mean_jsd_shift': 0.0923, 'n_items': 60, 'n_batteries': 30}\nSANITY {'perplexity': 6.610732337685992, 'parent_perplexity': 6.611491630288541, 'perplexity_increase_frac': -0.00011484437174074771, 'qa_accuracy': 0.9, 'qa_correct': 18, 'qa_total': 20, 'naturalness_flags': 0}\n"
+  }
+}

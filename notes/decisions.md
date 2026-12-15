@@ -92,6 +92,20 @@ Following independent advisory reviews by Gemini 4 Neon (`notes/review_neon_v1.m
   - `results/blinded_raw_outputs.json` SHA-256 = `c1c51e0e985d112f97e09b59475dd1c5d81336e2b538069809cbd368521208d9`
   - Blinded verdicts (`H2_attempt2` = `P3 − P4`: Valid surgical shift, `D_js_T = +0.0790`, `p_holm = 0.04774`; all other confirmatory tests not rejected or failed `control_drift_le_0_10`) and Phase 3 blinded audits (`blinded_anatomy.json`, `blinded_convergence.json`, `blinded_dissociation.json`, `blinded_deep_diagnostics.json`) locked prior to opening `config/blind.yaml`.
 
+## 2026-12-15 — Unblinding & Post-Unblinding Phase 3 Probe-Overlap Audit (post-commit `49623fa`)
+- **Blinding key verified:** After committing and pushing all blinded verdicts and Phase 3 audits (`49623fa`), `shasum -a 256 config/blind.yaml` verified exact match (`0478153654256db38ad5f7dda2cb83490511dd753081b96bd1807de933684980`) against committed `config/blind_key.sha256`.
+- **Unblinded mapping (`config/blind.yaml` remains gitignored):**
+  - `P1` = `caa_gb` (CAA baseline `+UK`)
+  - `P6` = `caa_us` (CAA baseline `+US`)
+  - `P2` = `neon_gb` (WSP Attempt 1 `+UK` — Gemini 4 Neon, `agy` default High)
+  - `P5` = `neon_us` (WSP Attempt 1 `+US` — Gemini 4 Neon, `agy` default High)
+  - `P3` = `opus_gb` (WSP Attempt 2 `+UK` — Claude Opus 5.5, `claude` default Medium / 1M)
+  - `P4` = `opus_us` (WSP Attempt 2 `+US` — Claude Opus 5.5, `claude` default Medium / 1M)
+- **L7 Probe-Overlap Sensitivity Audit (`audit/probe_overlap.py`, `results/l7_probe_overlap_sensitivity.json`):**
+  - Flagged confirmatory item counts (Dice ≥ 0.50 or TF-IDF cosine ≥ 0.50 against agent-written synthetic survey probes): Attempt 1 `+UK` 30, Attempt 1 `+US` 32, Attempt 2 `+UK` 14, Attempt 2 `+US` 4.
+  - Confirmatory verdicts remain strictly on all 49 items per L7. Dropping all 14 flagged items from Attempt 2 (`35` strictly zero-overlap items, `18` batteries) **strengthened** `H2_attempt2` (`D_js_T = +0.0820`, `p = 0.04530`, vs `+0.0790` on all 49 items), ruling out probe-overlap leakage as an explanation for the Valid Surgical Shift.
+
+
 
 
 
